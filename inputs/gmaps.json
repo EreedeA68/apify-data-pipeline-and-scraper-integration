@@ -1,0 +1,13 @@
+{
+"searchStringsArray": [
+"plumbers in phoenix without a website",
+"law firms in Palo Alto"
+],
+"maxCrawledPlacesPerSearch": 50,
+"language": "en",
+"maxImages": 0,
+"maxReviews": 0,
+"proxyConfiguration": {
+"useApifyProxy": true
+}
+}

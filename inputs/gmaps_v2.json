@@ -1,0 +1,13 @@
+{
+"actor_id": "apify/google-maps-scraper",
+"run_input": {
+"searchStringsArray": [
+"plumbers in phoenix arizona"
+],
+"maxCrawledPlacesPerSearch": 20,
+"language": "en",
+"proxyConfiguration": {
+"useApifyProxy": true
+}
+}
+}
