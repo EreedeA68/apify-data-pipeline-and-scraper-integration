@@ -1,8 +1,32 @@
-Apify Task Runner (Advanced)This project provides a scalable and powerful way to run Apify tasks using Python. The logic is fully separated from the configuration, allowing you to define and execute complex, multi-step jobs (including real-time monitoring and webhook management) from a central JSON file.Project Structureapify_client.py: A reusable, advanced class that handles all communication with the Apify API, including actor runs, websockets, and webhooks.tasks.json: The main task configuration file. It defines all available jobs, the action to perform, and the parameters for that action.run_task.py: The main script to execute a specific task defined in tasks.json.inputs/: A directory to store JSON files that contain the parameters for your tasks.results/: The directory where any scraped data will be saved.SetupInstall Python Libraries:pip install apify-client websockets
-Set Your Apify API Token:This script reads your API token from an environment variable for security. The official variable name is APIFY_TOKEN.macOS / Linux:export APIFY_TOKEN="your_token_here"
-Windows (Command Prompt):set APIFY_TOKEN="your_token_here"
-You can find your token in your Apify account settings under the "Integrations" tab.How It WorksInstead of calling a script with an actor name, you now call it with a Task Name. The tasks.json file maps this task name to a specific function in the apify_client.py and provides the necessary parameters.tasks.json Structure:Each key in tasks.json is a unique task name. The value is an object with two properties:action: The name of the method to call in the ApifyClientWrapper class (e.g., run_actor_and_get_results).params_file: The path to a JSON file containing the arguments for that action.How to Run a TaskThe script now takes a single argument: the Task Name from tasks.json.Example 1: Basic Scraper Run (JSON)This task runs the Google Maps scraper and saves the results to a JSON file.python run_task.py "Scrape Google Maps for Plumbers"
-Example 2: Real-time Run Monitoring (Websockets)This task runs a simple "Hello World" actor and prints its status updates to your console in real-time.python run_task.py "Listen to Hello World Run"
-Example 3: Create a WebhookThis task programmatically creates a new webhook for the Google Maps Scraper.python run_task.py "Create Webhook for Google Maps Scraper"
-Example 4: Get Last Run's Results (New)This task fetches the dataset from the last successfully completed run of the Google Maps Scraper and saves it as a CSV file.python run_task.py "Get Last Successful Google Maps Run"
-
+Scalable Apify Task RunnerThis framework provides a scalable and configurable way to run and manage Apify scraping jobs. Instead of hard-coding actor IDs and inputs, all tasks are defined in simple JSON files, allowing you to add, remove, or modify scraping jobs without touching the core Python code.How It Works: The 3-Step ProcessThe entire workflow is designed to be simple and repeatable:Configure: Define the specific arguments for your scraper (e.g., search terms, location) in a dedicated JSON file inside the inputs/ folder.Register: Link a human-readable name (like "Scrape Yelp for Restaurants") to your configuration file and an action (like "run a scraper") in the main tasks.json file.Execute: Run the task from your terminal using the name you just registered.Project Structure.
+├── inputs/               # Directory for all scraper-specific argument files
+│   ├── README.md         # Documentation on how to create input files
+│   └── ... (your .json parameter files)
+│
+├── README.md             # This file: Project overview and setup
+├── apify_client.py       # The "engine" - handles all communication with Apify
+├── run_task.py           # The "entry point" - the script you run from the terminal
+├── tasks.json            # The "task registry" - links names to actions and configs
+└── actors.json           # A helpful reference list of available Apify actors
+Setup InstructionsInstall Dependencies:pip install apify-client python-dotenv
+Set Your API Token:Create a new file in this directory named .env and add your Apify API token to it:# .env file
+APIFY_TOKEN="your_secret_api_token_here"
+The script will automatically load this token.Step-by-Step Guide: Running a New ScraperLet's walk through the process of adding and running a new job to scrape Yelp.Step 1: Find an ActorFirst, you need the Actor's ID. You can browse the Apify Store or use the provided actors.json file as a reference. For this example, we'll use the Yelp Scraper.From actors.json, we find the line:{ "name": "Yelp Scraper", "actor_id": "apify/yelp-scraper" }Our Actor ID is apify/yelp-scraper.Step 2: Create the Input FileNow, we define the arguments for this specific job.Create a new file in the inputs/ directory. Let's name it inputs/yelp_restaurants_phoenix.json.Go to the actor's page on Apify: https://apify.com/apify/yelp-scraperClick the "Input" tab and copy the JSON structure.Paste this structure into your new file and fill in the details. The final file should look like this:File: inputs/yelp_restaurants_phoenix.json{
+  "actor_id": "apify/yelp-scraper",
+  "run_input": {
+    "searchTerms": ["restaurants"],
+    "location": "Phoenix, AZ",
+    "maxResults": 25
+  },
+  "output_format": "csv"
+}
+(For more details on creating these files, see inputs/README.md)Step 3: Register the New TaskNext, we give our job a friendly name in the main tasks.json file. Open tasks.json and add a new JSON object to the list:File: tasks.json[
+  // ... other tasks can be here ...
+  {
+    "task_name": "Scrape Yelp for Phoenix Restaurants",
+    "action": "run_actor_and_get_results",
+    "params_file": "inputs/yelp_restaurants_phoenix.json"
+  }
+]
+This tells the system that the task named "Scrape Yelp for Phoenix Restaurants" should run a scraper using the parameters we just defined.Step 4: Execute the TaskFinally, run the job from your terminal using the task_name you registered:python run_task.py "Scrape Yelp for Phoenix Restaurants"
+The script will now start the Apify run. When it's finished, you will find the results saved in the output/ directory as a CSV file, because we specified "output_format": "csv" in our input file.
