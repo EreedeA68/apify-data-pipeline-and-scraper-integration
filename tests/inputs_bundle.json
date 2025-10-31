@@ -1,0 +1,223 @@
+[
+  {
+    "id": "input_01",
+    "name": "instagram_directurl",
+    "filename": "input_01.json",
+    "payload": {
+      "addParentData": false,
+      "directUrls": [
+        "https://www.instagram.com/humansofny/"
+      ],
+      "enhanceUserSearchWithFacebookPage": false,
+      "isUserReelFeedURL": false,
+      "isUserTaggedFeedURL": false,
+      "resultsLimit": 200,
+      "resultsType": "posts",
+      "searchLimit": 1,
+      "searchType": "hashtag"
+    }
+  },
+  {
+    "id": "input_02",
+    "name": "tiktok_hashtags",
+    "filename": "input_02.json",
+    "payload": {
+      "excludePinnedPosts": false,
+      "hashtags": [
+        "fyp"
+      ],
+      "proxyCountryCode": "None",
+      "resultsPerPage": 100,
+      "scrapeRelatedVideos": false,
+      "shouldDownloadAvatars": false,
+      "shouldDownloadCovers": false,
+      "shouldDownloadMusicCovers": false,
+      "shouldDownloadSlideshowImages": false,
+      "shouldDownloadSubtitles": false,
+      "shouldDownloadVideos": false
+    }
+  },
+  {
+    "id": "input_03",
+    "name": "facebook_starturl",
+    "filename": "input_03.json",
+    "payload": {
+      "captionText": false,
+      "resultsLimit": 20,
+      "startUrls": [
+        {
+          "url": "https://www.facebook.com/humansofnewyork/"
+        }
+      ]
+    }
+  },
+  {
+    "id": "input_04",
+    "name": "places_restaurant",
+    "filename": "input_04.json",
+    "payload": {
+      "includeWebResults": false,
+      "language": "en",
+      "locationQuery": "New York, USA",
+      "maxCrawledPlacesPerSearch": 50,
+      "maxImages": 0,
+      "maximumLeadsEnrichmentRecords": 0,
+      "scrapeContacts": false,
+      "scrapeDirectories": false,
+      "scrapeImageAuthors": false,
+      "scrapePlaceDetailPage": false,
+      "scrapeReviewsPersonalData": true,
+      "scrapeTableReservationProvider": false,
+      "searchStringsArray": [
+        "restaurant"
+      ],
+      "skipClosedPlaces": false
+    }
+  },
+  {
+    "id": "input_05",
+    "name": "business_search",
+    "filename": "input_05.json",
+    "payload": {
+      "business_type": "All",
+      "country": "All",
+      "has_email": false,
+      "max_results": 100
+    }
+  },
+  {
+    "id": "input_06",
+    "name": "business_opening_date",
+    "filename": "input_06.json",
+    "payload": {
+      "business_type": "All",
+      "country": "All",
+      "max_results": 100,
+      "opening_date": "All"
+    }
+  },
+  {
+    "id": "input_07",
+    "name": "search_queries",
+    "filename": "input_07.json",
+    "payload": {
+      "focusOnPaidAds": false,
+      "forceExactMatch": false,
+      "includeIcons": false,
+      "includeUnfilteredResults": false,
+      "maxPagesPerQuery": 1,
+      "maximumLeadsEnrichmentRecords": 0,
+      "mobileResults": false,
+      "queries": "javascript\ntypescript\npython",
+      "resultsPerPage": 100,
+      "saveHtml": false,
+      "saveHtmlToKeyValueStore": true
+    }
+  },
+  {
+    "id": "input_08",
+    "name": "empty_1",
+    "filename": "input_08.json",
+    "payload": {}
+  },
+  {
+    "id": "input_09",
+    "name": "company_email_status",
+    "filename": "input_09.json",
+    "payload": {
+      "company_include_unknown_founded_year": true,
+      "contact_email_exclude_catch_all_domains": false,
+      "email_status": [
+        "verified"
+      ],
+      "max_result": 1000
+    }
+  },
+  {
+    "id": "input_10",
+    "name": "jobs_sf",
+    "filename": "input_10.json",
+    "payload": {
+      "country": "US",
+      "followApplyRedirects": false,
+      "location": "San Francisco",
+      "maxItems": 50,
+      "parseCompanyDetails": false,
+      "position": "web developer",
+      "saveOnlyUniqueItems": true
+    }
+  },
+  {
+    "id": "input_11",
+    "name": "linkedin_jobs_urls",
+    "filename": "input_11.json",
+    "payload": {
+      "count": 100,
+      "scrapeCompany": true,
+      "urls": [
+        "https://www.linkedin.com/jobs/search/?position=1&pageNum=0"
+      ]
+    }
+  },
+  {
+    "id": "input_12",
+    "name": "empty_2",
+    "filename": "input_12.json",
+    "payload": {}
+  },
+  {
+    "id": "input_13",
+    "name": "linkedin_postids",
+    "filename": "input_13.json",
+    "payload": {
+      "postIds": [
+        "7289521182721093633",
+        "https://www.linkedin.com/posts/satyanadella_big-day-for-microsoft-365-copilot-im-really-activity-7320867199693246465-BAA0/"
+      ]
+    }
+  },
+  {
+    "id": "input_14",
+    "name": "linkedin_usernames",
+    "filename": "input_14.json",
+    "payload": {
+      "includeEmail": false,
+      "usernames": [
+        "satyanadella",
+        "https://www.linkedin.com/in/neal-mohan",
+        "linkedin.com/in/mangabeira"
+      ]
+    }
+  },
+  {
+    "id": "input_15",
+    "name": "jobs_sf_dup",
+    "filename": "input_15.json",
+    "payload": {
+      "country": "US",
+      "followApplyRedirects": false,
+      "location": "San Francisco",
+      "maxItems": 50,
+      "parseCompanyDetails": false,
+      "position": "web developer",
+      "saveOnlyUniqueItems": true
+    }
+  },
+  {
+    "id": "input_16",
+    "name": "jobs_query_analyst",
+    "filename": "input_16.json",
+    "payload": {
+      "country": "us",
+      "enableUniqueJobs": false,
+      "maxRows": 100,
+      "query": "Analyst"
+    }
+  },
+  {
+    "id": "input_17",
+    "name": "empty_3",
+    "filename": "input_17.json",
+    "payload": {}
+  }
+]

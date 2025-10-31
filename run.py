@@ -25,14 +25,19 @@ def load_input_json(filepath: str) -> Union[dict, None]:
 def main():
     """Main function to parse arguments and call the wrapper."""
     
-    # Main parser
+    # main parser
     parser = argparse.ArgumentParser(description="CLI Driver for the ApifyClientWrapper.")
     subparsers = parser.add_subparsers(dest="command", required=True, help="The command to execute.")
 
     # --- 'run' command ---
-    run_parser = subparsers.add_parser("run", help="Run an actor and get results.")
-    run_parser.add_argument("--actor_id", help="The ID of the actor to run (e.g., 'username/actor-name').",required=True)
-    run_parser.add_argument("--input_json", help="Path to the input JSON file for the actor run.",required=True)
+    # new behavior: run by job name using a mapping file (jobs.json by default).
+    run_parser = subparsers.add_parser("run", help="Run a named job from a jobs file and get results.")
+    run_parser.add_argument("--job", help="The job name as defined in the jobs file (e.g., 'input_01_instagram_hashtag').")
+    run_parser.add_argument("--jobs-file", default='jobs.json', help="Path to the jobs mapping file (default: jobs.json)")
+    # backwards-compatible direct mode (actor_id + input_json). if provided, these will be used
+    # when --job is not supplied.
+    run_parser.add_argument("--actor_id", help="(Backwards-compatible) The ID of the actor to run (e.g., 'username/actor-name').")
+    run_parser.add_argument("--input_json", help="(Backwards-compatible) Path to the input JSON file for the actor run.")
     run_parser.add_argument("--format", choices=['json', 'csv'], default='json', help="Output format for results (default: json).")
     run_parser.add_argument("--dir", default='results', help="Directory to save results (default: results).")
 
@@ -55,37 +60,83 @@ def main():
     wh_parser.add_argument("--events", nargs='+', required=True, 
                              help="List of event types (e.g., 'ACTOR.RUN.SUCCEEDED' 'ACTOR.RUN.FAILED').")
 
+    # --- 'catalog' command ---
+    # this replaces a simple --list flag. it lists job names from a jobs mapping file.
+    catalog_parser = subparsers.add_parser("catalog", help="Show available jobs from a jobs file.")
+    catalog_parser.add_argument("--jobs-file", default='jobs.json', help="Path to the jobs mapping file (default: jobs.json)")
+    catalog_parser.add_argument("--show-actors", action='store_true', help="Also show actor ids alongside job names.")
+
     return parser.parse_args()
 
 
 if __name__ == "__main__":
-    # 1. Get API Token
-    api_token = os.getenv("APIFY_TOKEN")
+    # 1. get api token (accept either APIFY_TOKEN or APIFY_API_TOKEN)
+    api_token = os.getenv("APIFY_TOKEN") or os.getenv("APIFY_API_TOKEN")
     if not api_token:
-        print("❌ Error: APIFY_TOKEN environment variable is not set.", file=sys.stderr)
+        print("❌ Error: APIFY_TOKEN or APIFY_API_TOKEN environment variable is not set.", file=sys.stderr)
         print("Please set it before running the script:", file=sys.stderr)
         print("  (Linux/macOS) export APIFY_TOKEN='your_token_here'", file=sys.stderr)
         print("  (Windows)     set APIFY_TOKEN='your_token_here'", file=sys.stderr)
         sys.exit(1)
+    else:
+        used = 'APIFY_TOKEN' if os.getenv('APIFY_TOKEN') else 'APIFY_API_TOKEN'
+        print(f"Using {used} for Apify authentication")
 
-    # 2. Initialize Client
+    # 2. initialize client
     try:
         client = ApifyClientWrapper(token=api_token)
     except ValueError as e:
         print(f"❌ Error initializing client: {e}", file=sys.stderr)
         sys.exit(1)
 
-    # 3. Parse arguments
+    # 3. parse arguments
     args = main()
     result = None
 
-    # 4. Execute the correct command
+    # 4. execute the correct command
     try:
         if args.command == "run":
-            run_input = load_input_json(args.input_json)
-            if run_input is not None:
+                # Load the jobs mapping and lookup the requested job
+                try:
+                    with open(args.jobs_file, 'r', encoding='utf-8') as jf:
+                        jobs_map = json.load(jf)
+                except FileNotFoundError:
+                    print(f"❌ Error: Jobs file not found at '{args.jobs_file}'", file=sys.stderr)
+                    sys.exit(1)
+                except json.JSONDecodeError:
+                    print(f"❌ Error: Could not decode JSON from '{args.jobs_file}'", file=sys.stderr)
+                    sys.exit(1)
+
+                # Determine mode: mapped job (preferred) or direct mode (backwards-compatible)
+                if args.job:
+                    job_name = args.job
+                    job = jobs_map.get(job_name)
+                    if not job:
+                        print(f"❌ Error: Job '{job_name}' not found in '{args.jobs_file}'", file=sys.stderr)
+                        sys.exit(1)
+
+                    actor_id = job.get('actor_id')
+                    params_file = job.get('params_file')
+                    if not actor_id or not params_file:
+                        print(f"❌ Error: Job '{job_name}' must contain 'actor_id' and 'params_file' fields.", file=sys.stderr)
+                        sys.exit(1)
+
+                    run_input = load_input_json(params_file)
+                    if run_input is None:
+                        sys.exit(1)
+                else:
+                    # Backwards-compatible path: require both actor_id and input_json
+                    if not args.actor_id or not args.input_json:
+                        print("❌ Error: Either --job or both --actor_id and --input_json must be provided.", file=sys.stderr)
+                        sys.exit(1)
+                    actor_id = args.actor_id
+                    run_input = load_input_json(args.input_json)
+                    if run_input is None:
+                        sys.exit(1)
+
+                # Execute the run
                 result = client.run_actor_and_get_results(
-                    actor_id=args.actor_id,
+                    actor_id=actor_id,
                     run_input=run_input,
                     output_format=args.format,
                     results_dir=args.dir

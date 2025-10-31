@@ -1,0 +1,9 @@
+{
+  "country": "US",
+  "followApplyRedirects": false,
+  "location": "San Francisco",
+  "maxItems": 50,
+  "parseCompanyDetails": false,
+  "position": "web developer",
+  "saveOnlyUniqueItems": true
+}

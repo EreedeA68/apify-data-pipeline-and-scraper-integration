@@ -1,0 +1,13 @@
+{
+  "focusOnPaidAds": false,
+  "forceExactMatch": false,
+  "includeIcons": false,
+  "includeUnfilteredResults": false,
+  "maxPagesPerQuery": 1,
+  "maximumLeadsEnrichmentRecords": 0,
+  "mobileResults": false,
+  "queries": "javascript\ntypescript\npython",
+  "resultsPerPage": 100,
+  "saveHtml": false,
+  "saveHtmlToKeyValueStore": true
+}

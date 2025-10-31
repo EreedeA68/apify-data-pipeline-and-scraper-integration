@@ -2,31 +2,97 @@ Scalable Apify Task RunnerThis framework provides a scalable and configurable wa
 ├── inputs/               # Directory for all scraper-specific argument files
 │   ├── README.md         # Documentation on how to create input files
 │   └── ... (your .json parameter files)
-│
-├── README.md             # This file: Project overview and setup
-├── apify_client.py       # The "engine" - handles all communication with Apify
-├── run_task.py           # The "entry point" - the script you run from the terminal
-├── tasks.json            # The "task registry" - links names to actions and configs
-└── actors.json           # A helpful reference list of available Apify actors
-Setup InstructionsInstall Dependencies:pip install apify-client python-dotenv
-Set Your API Token:Create a new file in this directory named .env and add your Apify API token to it:# .env file
+```markdown
+Apify_Handler — Task runner and test utilities for Apify actors
+
+This repository contains a small Python framework and utilities to run Apify actors (scrapers) using JSON-configured inputs and a job-mapping file. It also includes test helpers and local generators so you can develop and validate runs without calling the real Apify API.
+
+Highlights
+- Primary runtime mapping: `jobs.json` — maps friendly job names to an actor id and an input file.
+- CLI entry point: `run.py` — unified runner supporting mapped jobs and direct actor runs.
+- Test helpers: `tests/conftest.py` provides a `mock_apify_client` fixture (FakeApifyClient) so tests run offline and deterministically.
+- Dev tools: `tools/generate_inputs.py` and `tools/generate_results.py` help create or split inputs and produce deterministic fake results for development.
+
+Quick start
+1) Install dependencies (recommended in a venv):
+
+```powershell
+pip install apify-client python-dotenv pytest
+```
+
+2) Set your API token (for live runs) in `.env` in the repo root — either `APIFY_TOKEN` or `APIFY_API_TOKEN` are accepted:
+
+```text
 APIFY_TOKEN="your_secret_api_token_here"
-The script will automatically load this token.Step-by-Step Guide: Running a New ScraperLet's walk through the process of adding and running a new job to scrape Yelp.Step 1: Find an ActorFirst, you need the Actor's ID. You can browse the Apify Store or use the provided actors.json file as a reference. For this example, we'll use the Yelp Scraper.From actors.json, we find the line:{ "name": "Yelp Scraper", "actor_id": "apify/yelp-scraper" }Our Actor ID is apify/yelp-scraper.Step 2: Create the Input FileNow, we define the arguments for this specific job.Create a new file in the inputs/ directory. Let's name it inputs/yelp_restaurants_phoenix.json.Go to the actor's page on Apify: https://apify.com/apify/yelp-scraperClick the "Input" tab and copy the JSON structure.Paste this structure into your new file and fill in the details. The final file should look like this:File: inputs/yelp_restaurants_phoenix.json{
-  "actor_id": "apify/yelp-scraper",
-  "run_input": {
-    "searchTerms": ["restaurants"],
-    "location": "Phoenix, AZ",
-    "maxResults": 25
-  },
-  "output_format": "csv"
-}
-(For more details on creating these files, see inputs/README.md)Step 3: Register the New TaskNext, we give our job a friendly name in the main tasks.json file. Open tasks.json and add a new JSON object to the list:File: tasks.json[
-  // ... other tasks can be here ...
-  {
-    "task_name": "Scrape Yelp for Phoenix Restaurants",
-    "action": "run_actor_and_get_results",
-    "params_file": "inputs/yelp_restaurants_phoenix.json"
+```
+
+3) Run a mapped job (preferred):
+
+```powershell
+python run.py run --job "<job_name>" --dir results
+```
+
+4) Run a direct actor run (alternate mode):
+
+```powershell
+python run.py run --actor_id apify/some-actor --input_json tests/inputs/input_01.json --dir results
+```
+
+Jobs mapping (`jobs.json`)
+ - `jobs.json` is the canonical registry used by `run.py`. Each entry maps a friendly `job_name` to an `actor_id` and `params_file` (path to a JSON payload in `tests/inputs/` or elsewhere). Example entry:
+
+```json
+{
+  "job_scraper_sf": {
+    "actor_id": "apify/instagram-scraper",
+    "params_file": "tests/inputs/input_01_instagram_hashtag.json"
   }
-]
-This tells the system that the task named "Scrape Yelp for Phoenix Restaurants" should run a scraper using the parameters we just defined.Step 4: Execute the TaskFinally, run the job from your terminal using the task_name you registered:python run_task.py "Scrape Yelp for Phoenix Restaurants"
-The script will now start the Apify run. When it's finished, you will find the results saved in the output/ directory as a CSV file, because we specified "output_format": "csv" in our input file.
+}
+```
+
+Inputs
+- Inputs live under `tests/inputs/` as individual JSON files (we keep them there for easy editing and test parametrization).
+- Optional: `tools/generate_inputs.py` can merge/split a canonical bundle (`tests/inputs_bundle.json`) if you prefer a single-file source of truth.
+
+Tests and fixtures
+- The test suite uses pytest. `tests/conftest.py` provides the `mock_apify_client` fixture which monkeypatches the wrapper to use a `FakeApifyClient` (no network calls).
+- To run the tests:
+
+```powershell
+pytest -q
+```
+
+- If you want lighter CI, keep a small smoke test and mark the larger, parametrized tests with `@pytest.mark.slow` so they run manually or on-demand.
+
+Developer tools
+- `tools/generate_results.py` — creates deterministic fake result JSONs for inputs referenced in `jobs.json` (useful for local testing without network).
+- `tools/generate_inputs.py` — helpers to generate or split input bundles (optional).
+
+Legacy files and cleanup notes
+- This project previously used `tasks.json` and contains an older `Apify_Handler-claude-revision/` directory with generators and docs that reference `tasks.json`.
+- We now standardize on `jobs.json`. If you plan to remove `tasks.json` or the `claude-revision/` folder, back them up first. See `backups/` where the original README is stored.
+
+Safe removal checklist (recommended before deleting legacy files):
+1. Back up files: copy `tasks.json`, `Apify_Handler-claude-revision/`, and any long `results/` artifacts into `backups/removed_files/<timestamp>/`.
+2. Search for references: `Select-String -Path . -Pattern 'tasks.json' -SimpleMatch -List` and update scripts/docs.
+3. Update scripts to use `jobs.json` or archive the old scripts with a clear deprecation note.
+
+Notes on tests you may want to delete
+- `tests/test_all_inputs.py` and `tests/test_inputs.py` exercised many input variants. If you remove them, consider keeping at least a small smoke test that covers the main run path (the FakeApifyClient fixture in `conftest.py` makes that easy).
+
+Where to look next
+- Runtime wrapper: `apify_wrapper.py`
+- CLI: `run.py`
+- Jobs mapping: `jobs.json`
+- Inputs: `tests/inputs/`
+- Dev tools: `tools/`
+- Tests & fixtures: `tests/` (see `conftest.py`)
+
+Contact / changes
+If you'd like me to:
+- backup and remove legacy files, I can prepare a branch with the removals and run tests locally, or
+- replace long parametrized tests with a small smoke test and archive the originals.
+
+Pick the action you want and I will prepare the backups and edits.
+
+```

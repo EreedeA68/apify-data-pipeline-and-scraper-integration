@@ -1,0 +1,18 @@
+{
+  "includeWebResults": false,
+  "language": "en",
+  "locationQuery": "New York, USA",
+  "maxCrawledPlacesPerSearch": 50,
+  "maxImages": 0,
+  "maximumLeadsEnrichmentRecords": 0,
+  "scrapeContacts": false,
+  "scrapeDirectories": false,
+  "scrapeImageAuthors": false,
+  "scrapePlaceDetailPage": false,
+  "scrapeReviewsPersonalData": true,
+  "scrapeTableReservationProvider": false,
+  "searchStringsArray": [
+    "restaurant"
+  ],
+  "skipClosedPlaces": false
+}

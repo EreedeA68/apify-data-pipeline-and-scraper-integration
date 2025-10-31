@@ -2,7 +2,28 @@ import os
 import json
 import csv
 import asyncio
-from apify_client import ApifyClient
+import sys
+import importlib
+
+# import the installed 'apify_client' package while avoiding local shadowing.
+# if a local 'apify_client.py' file exists in the repo root it would normally
+# shadow the installed package. temporarily remove the repo root from sys.path
+# while importing to ensure we get the package from the environment.
+_cwd = os.path.abspath(os.path.dirname(__file__))
+_removed_cwd = False
+if _cwd in sys.path:
+    try:
+        sys.path.remove(_cwd)
+        _removed_cwd = True
+    except ValueError:
+        _removed_cwd = False
+
+try:
+    _apify_pkg = importlib.import_module('apify_client')
+    ApifyClient = getattr(_apify_pkg, 'ApifyClient')
+finally:
+    if _removed_cwd:
+        sys.path.insert(0, _cwd)
 
 class ApifyClientWrapper:
     """
@@ -12,12 +33,12 @@ class ApifyClientWrapper:
     def __init__(self, token: str):
         if not token:
             raise ValueError("Apify API token is required.")
-        # The client automatically reads the APIFY_TOKEN env var if token is None,
-        # but we check for it explicitly in the run script for better error messages.
+    # the client automatically reads the APIFY_TOKEN env var if token is none,
+    # but we check for it explicitly in the run script for better error messages.
         self.sync_client = ApifyClient(token)
         # Async client is needed for websockets
         self.async_client = ApifyClient(token)
-        #self.async_client = ApifyClient(token, api_url=self.sync_client.api_url)
+    #self.async_client = ApifyClient(token, api_url=self.sync_client.api_url)
 
     def _save_results(self, dataset_items: list, base_filename: str, output_format: str = 'json', results_dir: str = 'results'):
         """Helper function to save dataset items to a file."""
@@ -31,7 +52,7 @@ class ApifyClientWrapper:
         filepath = os.path.join(results_dir, f"{base_filename}.{output_format}")
 
         if output_format == 'csv':
-            # For CSV, we need to handle potentially nested data
+            # for csv, we need to handle potentially nested data
             headers = set()
             for item in dataset_items:
                 headers.update(item.keys())
@@ -40,12 +61,12 @@ class ApifyClientWrapper:
                 writer = csv.DictWriter(f, fieldnames=sorted(list(headers)))
                 writer.writeheader()
                 for item in dataset_items:
-                    # Stringify nested JSON/lists for CSV compatibility
+                    # stringify nested json/lists for csv compatibility
                     for key, value in item.items():
                         if isinstance(value, (dict, list)):
                             item[key] = json.dumps(value)
                     writer.writerow(item)
-        else: # Default to JSON
+        else: # default to json
             with open(filepath, 'w', encoding='utf-8') as f:
                 json.dump(dataset_items, f, indent=4)
         

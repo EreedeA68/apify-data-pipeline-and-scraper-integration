@@ -1,0 +1,16 @@
+{
+  "run_input_signals": [
+    "keywords", "location", "maxItems", "limit", "max_result", "position",
+    "directUrls", "startUrls", "hashtags", "searchStringsArray", "queries",
+    "postIds", "usernames", "resultsLimit", "resultsPerPage", "resultsType",
+    "searchLimit", "locationQuery", "includeWebResults", "country", "count",
+    "urls", "captionText", "maxRows", "query", "followApplyRedirects",
+    "parseCompanyDetails", "saveOnlyUniqueItems", "business_type", "opening_date"
+  ],
+  "required_signals": [
+    "keywords", "location", "maxItems", "limit", "max_result", "position",
+    "directUrls", "startUrls", "hashtags", "searchStringsArray", "queries",
+    "postIds", "usernames", "resultsLimit", "resultsPerPage", "query", "urls",
+    "count", "maxRows", "business_type", "opening_date"
+  ]
+}
