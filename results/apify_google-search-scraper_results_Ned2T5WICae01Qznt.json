@@ -1,0 +1,767 @@
+[
+    {
+        "#debug": {
+            "requestId": "344TBCWDfxTnlmP",
+            "url": "http://www.google.com/search?q=typescript",
+            "loadedUrl": "http://www.google.com/search?q=typescript",
+            "method": "GET",
+            "retryCount": 0,
+            "errorMessages": [],
+            "statusCode": 200
+        },
+        "#error": false,
+        "searchQuery": {
+            "term": "typescript",
+            "url": "http://www.google.com/search?q=typescript",
+            "device": "DESKTOP",
+            "page": 1,
+            "type": "SEARCH",
+            "domain": "google.com",
+            "countryCode": "US",
+            "languageCode": null,
+            "locationUule": null,
+            "resultsPerPage": 10
+        },
+        "url": "http://www.google.com/search?q=typescript",
+        "hasNextPage": true,
+        "serpProviderCode": "L",
+        "resultsTotal": null,
+        "relatedQueries": [
+            {
+                "title": "TypeScript vs JavaScript",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+vs+JavaScript&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhGEAE"
+            },
+            {
+                "title": "TypeScript operator",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+operator&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhUEAE"
+            },
+            {
+                "title": "TypeScript download",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+download&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhTEAE"
+            },
+            {
+                "title": "TypeScript npm",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+npm&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhPEAE"
+            },
+            {
+                "title": "TypeScript github",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+github&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhLEAE"
+            },
+            {
+                "title": "TypeScript 7",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+7&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhJEAE"
+            },
+            {
+                "title": "TypeScript 6",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+6&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhIEAE"
+            },
+            {
+                "title": "TypeScript vs React",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+vs+React&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhHEAE"
+            },
+            {
+                "title": "TypeScript vs JavaScript",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+vs+JavaScript&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhGEAE"
+            },
+            {
+                "title": "TypeScript operator",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+operator&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhUEAE"
+            },
+            {
+                "title": "TypeScript download",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+download&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhTEAE"
+            },
+            {
+                "title": "TypeScript npm",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+npm&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhPEAE"
+            },
+            {
+                "title": "TypeScript github",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+github&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhLEAE"
+            },
+            {
+                "title": "TypeScript 7",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+7&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhJEAE"
+            },
+            {
+                "title": "TypeScript 6",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+6&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhIEAE"
+            },
+            {
+                "title": "TypeScript vs React",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=TypeScript+vs+React&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQ1QJ6BAhHEAE"
+            }
+        ],
+        "paidResults": [],
+        "paidProducts": [],
+        "organicResults": [
+            {
+                "title": "TypeScript: JavaScript With Syntax For Types.",
+                "url": "https://www.typescriptlang.org/",
+                "displayedUrl": "https://www.typescriptlang.org",
+                "description": "TypeScript is a strongly typed programming language that builds on JavaScript, giving you better tooling at any scale.",
+                "emphasizedKeywords": [
+                    "TypeScript"
+                ],
+                "siteLinks": [
+                    {
+                        "title": "Documentation",
+                        "url": "https://www.typescriptlang.org/docs/handbook/typescript-in-5-minutes.html",
+                        "description": "With TypeScript, you can create complex types by combining ..."
+                    },
+                    {
+                        "title": "Playground",
+                        "url": "https://www.typescriptlang.org/play/",
+                        "description": "The Playground lets you write TypeScript or JavaScript online ..."
+                    },
+                    {
+                        "title": "TypeScript Documentation",
+                        "url": "https://www.typescriptlang.org/docs/",
+                        "description": "New to Programming\u00a0- Handbook\u00a0- The Basics\u00a0- Utility Types\u00a0- JSX"
+                    },
+                    {
+                        "title": "Download Install TypeScript",
+                        "url": "https://www.typescriptlang.org/download/",
+                        "description": "TypeScript can be installed through three installation routes ..."
+                    },
+                    {
+                        "title": "Handbook",
+                        "url": "https://www.typescriptlang.org/docs/handbook/intro.html",
+                        "description": "The TypeScript Handbook is intended to be a comprehensive ..."
+                    },
+                    {
+                        "title": "More results from typescriptlang.org\u00a0\u00bb",
+                        "url": "https://www.google.com/search?q=typescript+site:typescriptlang.org&sca_esv=2369d6cd51414d5b&hl=en&sa=X&ved=2ahUKEwiGnriC986QAxU3SzABHZyLDHUQrAN6BAgcEAE",
+                        "description": ""
+                    }
+                ],
+                "productInfo": {},
+                "type": "organic",
+                "position": 1
+            },
+            {
+                "title": "TypeScript Introduction",
+                "url": "https://www.w3schools.com/typescript/typescript_intro.php",
+                "displayedUrl": "https://www.w3schools.com \u203a typescript_intro",
+                "description": "TypeScript is a syntactic superset of JavaScript which adds static typing. This basically means that TypeScript adds syntax on top of JavaScript, allowing\u00a0...",
+                "emphasizedKeywords": [
+                    "TypeScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "personalInfo": {
+                    "location": "TypeScript is a syntactic superset of JavaScript which adds static typing. This basically means that TypeScript adds syntax on top of JavaScript, allowing\u00a0...",
+                    "companyName": "",
+                    "rawText": "TypeScript is a syntactic superset of JavaScript which adds static typing. This basically means that TypeScript adds syntax on top of JavaScript, allowing\u00a0..."
+                },
+                "type": "organic",
+                "position": 2
+            },
+            {
+                "title": "TypeScript",
+                "url": "https://en.wikipedia.org/wiki/TypeScript",
+                "displayedUrl": "https://en.wikipedia.org \u203a wiki \u203a TypeScript",
+                "description": "TypeScript (TS) is a high-level programming language that adds static typing with optional type annotations to JavaScript. It is designed for developing large\u00a0...",
+                "emphasizedKeywords": [
+                    "TypeScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "personalInfo": {
+                    "location": "TypeScript (TS) is a high-level programming language that adds static typing with optional type annotations to JavaScript. It is designed for developing large\u00a0...",
+                    "companyName": "",
+                    "rawText": "TypeScript (TS) is a high-level programming language that adds static typing with optional type annotations to JavaScript. It is designed for developing large\u00a0..."
+                },
+                "type": "organic",
+                "position": 3
+            },
+            {
+                "title": "TypeScript is a superset of JavaScript that compiles ...",
+                "url": "https://github.com/microsoft/TypeScript",
+                "displayedUrl": "https://github.com \u203a microsoft \u203a TypeScript",
+                "description": "TypeScript is a language for application-scale JavaScript. TypeScript adds optional types to JavaScript that support tools for large-scale JavaScript\u00a0...",
+                "emphasizedKeywords": [
+                    "TypeScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "personalInfo": {
+                    "location": "TypeScript is a language for application-scale JavaScript. TypeScript adds optional types to JavaScript that support tools for large-scale JavaScript\u00a0...",
+                    "companyName": "",
+                    "rawText": "TypeScript is a language for application-scale JavaScript. TypeScript adds optional types to JavaScript that support tools for large-scale JavaScript\u00a0..."
+                },
+                "type": "organic",
+                "position": 4
+            },
+            {
+                "title": "Using TypeScript",
+                "url": "https://react.dev/learn/typescript",
+                "displayedUrl": "https://react.dev \u203a learn \u203a typescript",
+                "description": "TypeScript is a popular way to add type definitions to JavaScript codebases. Out of the box, TypeScript supports JSX and you can get full React Web support.",
+                "emphasizedKeywords": [
+                    "TypeScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "personalInfo": {
+                    "location": "TypeScript is a popular way to add type definitions to JavaScript codebases. Out of the box, TypeScript supports JSX and you can get full React Web support.",
+                    "companyName": "",
+                    "rawText": "TypeScript is a popular way to add type definitions to JavaScript codebases. Out of the box, TypeScript supports JSX and you can get full React Web support."
+                },
+                "type": "organic",
+                "position": 5
+            },
+            {
+                "title": "What is TypeScript and why should I use it instead ...",
+                "url": "https://stackoverflow.com/questions/12694530/what-is-typescript-and-why-should-i-use-it-instead-of-javascript",
+                "displayedUrl": "5 answers  \u00b7  13 years ago",
+                "description": "TypeScript is a superset of JavaScript which primarily provides optional static typing, classes and interfaces.",
+                "emphasizedKeywords": [
+                    "TypeScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "personalInfo": {
+                    "location": "TypeScript is a superset of JavaScript which primarily provides optional static typing, classes and interfaces.",
+                    "companyName": "",
+                    "rawText": "TypeScript is a superset of JavaScript which primarily provides optional static typing, classes and interfaces."
+                },
+                "type": "organic",
+                "position": 6
+            }
+        ],
+        "suggestedResults": [],
+        "peopleAlsoAsk": [
+            {
+                "answer": "TypeScript (TS) is a high-level programming language that adds static typing with optional type annotations to JavaScript. It is designed for developing large applications. It transpiles to JavaScript. It is developed by Microsoft as free and open-source software released under an Apache License 2.0.",
+                "question": "What is TypeScript and why is it used?",
+                "title": "TypeScript - Wikipedia",
+                "url": "https://en.wikipedia.org/wiki/TypeScript#:~:text=TypeScript%20(TS)%20is%20a%20high,under%20an%20Apache%20License%202.0.",
+                "date": null
+            },
+            {
+                "answer": "They can both be used to create stunning UI and UX for websites and apps. However, they're not interchangeable. JavaScript is interpreted, easier to learn, and the best choice for smaller projects. Meanwhile, TypeScript is compiled, harder to learn, and best used for complex and large-scale projects.",
+                "question": "Is TypeScript better than JavaScript?",
+                "title": "TypeScript vs. JavaScript: Which is Right For You? - Revelo",
+                "url": "https://www.revelo.com/blog/typescript-vs-javascript#:~:text=They%20can%20both%20be%20used,complex%20and%20large%2Dscale%20projects.",
+                "date": null
+            },
+            {
+                "answer": "In August 2025, TypeScript overtook both Python and JavaScript. Its rise illustrates how developers are shifting toward typed languages that make agent-assisted coding more reliable in production. It doesn't hurt that nearly every major frontend framework now scaffolds with TypeScript by default.",
+                "question": "Is TypeScript still relevant in 2025?",
+                "title": "Octoverse: A new developer joins GitHub every second as AI leads ...",
+                "url": "https://github.blog/news-insights/octoverse/octoverse-a-new-developer-joins-github-every-second-as-ai-leads-typescript-to-1/#:~:text=In%20August%202025%2C%20TypeScript%20overtook,scaffolds%20with%20TypeScript%20by%20default.",
+                "date": "3 days ago"
+            },
+            {
+                "answer": "If you're working on machine learning, data analysis, or backend services, Python is the better option. But for frontend development and large-scale web applications, TypeScript is the preferred choice due to its type safety and scalability.",
+                "question": "Is TypeScript better than Python?",
+                "title": null,
+                "url": "https://www.youtube.com/shorts/WuPMz8zCXTY",
+                "date": null
+            }
+        ],
+        "aiOverview": {
+            "type": "static",
+            "content": "TypeScript is an open-source programming language developed and maintained by Microsoft. It is a superset of JavaScript, meaning it builds upon JavaScript and adds features, primarily static typing, which allows developers to define types for variables, function parameters, and return values.                 Key characteristics and benefits of TypeScript:     Static Typing: This is the core feature of TypeScript. By adding type annotations, developers can catch type-related errors during development (at compile time) rather than at runtime, leading to more robust and maintainable code. TypeScript    function greet(name: string): string {        return \"Hello, \" + name;    }    let message: string = greet(\"Alice\");    // greet(123); // This would cause a type error in TypeScriptCode copied!Superset of JavaScript: Any valid JavaScript code is also valid TypeScript code. This allows for gradual adoption and integration into existing JavaScript projects.",
+            "sources": []
+        },
+        "customData": null,
+        "htmlSnapshotUrl": "https://api.apify.com/v2/key-value-stores/o8hVyMyBdxPslEtAf/records/344TBCWDfxTnlmP-0.html?signature=10vh5XQXvI6aVt0pIbI9r"
+    },
+    {
+        "#debug": {
+            "requestId": "qg3lBBpZLoDJVWS",
+            "url": "http://www.google.com/search?q=python",
+            "loadedUrl": "http://www.google.com/search?q=python",
+            "method": "GET",
+            "retryCount": 0,
+            "errorMessages": [],
+            "statusCode": 200
+        },
+        "#error": false,
+        "searchQuery": {
+            "term": "python",
+            "url": "http://www.google.com/search?q=python",
+            "device": "DESKTOP",
+            "page": 1,
+            "type": "SEARCH",
+            "domain": "google.com",
+            "countryCode": "US",
+            "languageCode": null,
+            "locationUule": null,
+            "resultsPerPage": 10
+        },
+        "url": "http://www.google.com/search?q=python",
+        "hasNextPage": true,
+        "serpProviderCode": "L",
+        "resultsTotal": null,
+        "relatedQueries": [
+            {
+                "title": "Python download",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+download&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhREAE"
+            },
+            {
+                "title": "Python online",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+online&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhWEAE"
+            },
+            {
+                "title": "Python snake",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+snake&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhYEAE"
+            },
+            {
+                "title": "Python compiler",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+compiler&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhgEAE"
+            },
+            {
+                "title": "Python code",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+code&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhXEAE"
+            },
+            {
+                "title": "Python - free",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+-+free&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhfEAE"
+            },
+            {
+                "title": "Python tutorial",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+tutorial&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhbEAE"
+            },
+            {
+                "title": "Python Programiz",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+Programiz&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhSEAE"
+            },
+            {
+                "title": "Python download",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+download&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhREAE"
+            },
+            {
+                "title": "Python online",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+online&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhWEAE"
+            },
+            {
+                "title": "Python snake",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+snake&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhYEAE"
+            },
+            {
+                "title": "Python compiler",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+compiler&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhgEAE"
+            },
+            {
+                "title": "Python code",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+code&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhXEAE"
+            },
+            {
+                "title": "Python - free",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+-+free&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhfEAE"
+            },
+            {
+                "title": "Python tutorial",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+tutorial&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhbEAE"
+            },
+            {
+                "title": "Python Programiz",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=Python+Programiz&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQ1QJ6BAhSEAE"
+            }
+        ],
+        "paidResults": [],
+        "paidProducts": [],
+        "organicResults": [
+            {
+                "title": "Welcome to Python.org",
+                "url": "https://www.python.org/",
+                "displayedUrl": "https://www.python.org",
+                "description": "Python is a programming language that lets you work quickly and integrate systems more effectively. Learn More",
+                "emphasizedKeywords": [
+                    "Python"
+                ],
+                "siteLinks": [
+                    {
+                        "title": "Download the latest version",
+                        "url": "https://www.python.org/downloads/",
+                        "description": "The official home of the Python Programming Language."
+                    },
+                    {
+                        "title": "Python Releases for Windows",
+                        "url": "https://www.python.org/downloads/windows/",
+                        "description": "The official home of the Python Programming Language."
+                    },
+                    {
+                        "title": "Python For Beginners",
+                        "url": "https://www.python.org/about/gettingstarted/",
+                        "description": "An experienced programmer in any programming language ..."
+                    },
+                    {
+                        "title": "Documentation",
+                        "url": "https://www.python.org/doc/",
+                        "description": "Browse the docs online or download a copy of your own ..."
+                    },
+                    {
+                        "title": "The Python Tutorial",
+                        "url": "https://docs.python.org/3/tutorial/index.html",
+                        "description": "Python is an easy to learn, powerful programming ..."
+                    },
+                    {
+                        "title": "More results from python.org\u00a0\u00bb",
+                        "url": "https://www.google.com/search?q=python+site:python.org&sca_esv=2369d6cd51414d5b&hl=en&sa=X&ved=2ahUKEwjZ3_yC986QAxVVnpUCHVnqOOkQrAN6BAglEAE",
+                        "description": ""
+                    }
+                ],
+                "productInfo": {},
+                "type": "organic",
+                "position": 1
+            },
+            {
+                "title": "Python Tutorial",
+                "url": "https://www.w3schools.com/python/",
+                "displayedUrl": "https://www.w3schools.com \u203a python",
+                "description": "Learn Python. Python is a popular programming language. Python can be used on a server to create web applications. Start learning Python now.See more",
+                "emphasizedKeywords": [
+                    "Python"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 2
+            },
+            {
+                "title": "Python (programming language)",
+                "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
+                "displayedUrl": "https://en.wikipedia.org \u203a wiki \u203a Python_(programming...",
+                "description": "Python is a high-level, general-purpose programming language. Its design philosophy emphasizes code readability with the use of significant indentation.See more",
+                "emphasizedKeywords": [
+                    "Python"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 3
+            },
+            {
+                "title": "Real Python: Python Tutorials",
+                "url": "https://realpython.com/",
+                "displayedUrl": "https://realpython.com",
+                "description": "Learn Python online: Python tutorials for developers of all skill levels, Python books and courses, Python news, code examples, articles, and more.",
+                "emphasizedKeywords": [
+                    "Python tutorials for developers of all skill levels"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 4
+            },
+            {
+                "title": "Online Python Compiler (Interpreter)",
+                "url": "https://www.programiz.com/python-programming/online-compiler/",
+                "displayedUrl": "https://www.programiz.com \u203a python-programming \u203a o...",
+                "description": "Write and run your Python code using our online compiler. Enjoy additional features like code sharing, dark mode, and support for multiple programming\u00a0...",
+                "emphasizedKeywords": [
+                    "Write and run your Python code using our online compiler"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 5
+            },
+            {
+                "title": "Best Python Courses + Tutorials",
+                "url": "https://www.codecademy.com/catalog/language/python",
+                "displayedUrl": "https://www.codecademy.com \u203a catalog \u203a language \u203a p...",
+                "description": "Python is a general-purpose, versatile, and powerful programming language. It's a great first language because Python code is concise and easy to read.See more",
+                "emphasizedKeywords": [
+                    "Python"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 6
+            }
+        ],
+        "suggestedResults": [],
+        "peopleAlsoAsk": [
+            {
+                "answer": null,
+                "question": "What is Python mainly used for?",
+                "title": null,
+                "url": null,
+                "date": null
+            },
+            {
+                "answer": "Is Python Hard to Learn? While Python is considered one of the easiest programming languages for a beginner to learn, it can be hard to master. Anyone can learn Python if they work hard enough at it, but becoming a Python Developer will require a lot of practice and patience.",
+                "question": "Is Python very difficult to learn?",
+                "title": "How Long Does it Take to Learn Python? (2025 Guide) - BrainStation",
+                "url": "https://brainstation.io/career-guides/how-long-does-it-take-to-learn-python#:~:text=Is%20Python%20Hard%20to%20Learn,lot%20of%20practice%20and%20patience.",
+                "date": null
+            },
+            {
+                "answer": null,
+                "question": "Is Python a snake or not?",
+                "title": null,
+                "url": null,
+                "date": null
+            },
+            {
+                "answer": null,
+                "question": "Is Python easy or C++?",
+                "title": null,
+                "url": null,
+                "date": null
+            }
+        ],
+        "customData": null,
+        "htmlSnapshotUrl": "https://api.apify.com/v2/key-value-stores/o8hVyMyBdxPslEtAf/records/qg3lBBpZLoDJVWS-0.html?signature=kxs3QtpRQjlCpjdre3KM"
+    },
+    {
+        "#debug": {
+            "requestId": "OhVC3xcySgFNeyk",
+            "url": "http://www.google.com/search?q=javascript",
+            "loadedUrl": "http://www.google.com/search?q=javascript",
+            "method": "GET",
+            "retryCount": 0,
+            "errorMessages": [],
+            "statusCode": 200
+        },
+        "#error": false,
+        "searchQuery": {
+            "term": "javascript",
+            "url": "http://www.google.com/search?q=javascript",
+            "device": "DESKTOP",
+            "page": 1,
+            "type": "SEARCH",
+            "domain": "google.com",
+            "countryCode": "US",
+            "languageCode": null,
+            "locationUule": null,
+            "resultsPerPage": 10
+        },
+        "url": "http://www.google.com/search?q=javascript",
+        "hasNextPage": true,
+        "serpProviderCode": "L",
+        "resultsTotal": null,
+        "relatedQueries": [
+            {
+                "title": "JavaScript download",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+download&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhcEAE"
+            },
+            {
+                "title": "JavaScript tutorial",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+tutorial&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhuEAE"
+            },
+            {
+                "title": "JavaScript code",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+code&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhtEAE"
+            },
+            {
+                "title": "JavaScript compiler",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+compiler&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhmEAE"
+            },
+            {
+                "title": "JavaScript website",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+website&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhkEAE"
+            },
+            {
+                "title": "JavaScript install",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+install&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhjEAE"
+            },
+            {
+                "title": "JavaScript vs Java",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+vs+Java&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhiEAE"
+            },
+            {
+                "title": "JavaScript operator",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+operator&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhdEAE"
+            },
+            {
+                "title": "JavaScript download",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+download&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhcEAE"
+            },
+            {
+                "title": "JavaScript tutorial",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+tutorial&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhuEAE"
+            },
+            {
+                "title": "JavaScript code",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+code&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhtEAE"
+            },
+            {
+                "title": "JavaScript compiler",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+compiler&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhmEAE"
+            },
+            {
+                "title": "JavaScript website",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+website&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhkEAE"
+            },
+            {
+                "title": "JavaScript install",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+install&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhjEAE"
+            },
+            {
+                "title": "JavaScript vs Java",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+vs+Java&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhiEAE"
+            },
+            {
+                "title": "JavaScript operator",
+                "url": "https://www.google.com/search?sca_esv=2369d6cd51414d5b&hl=en&q=JavaScript+operator&sa=X&ved=2ahUKEwjJ4eKC986QAxWqlFYBHeY7KLkQ1QJ6BAhdEAE"
+            }
+        ],
+        "paidResults": [],
+        "paidProducts": [],
+        "organicResults": [
+            {
+                "title": "JavaScript - MDN Web Docs - Mozilla",
+                "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
+                "displayedUrl": "https://developer.mozilla.org \u203a en-US \u203a Web \u203a JavaScript",
+                "description": "JavaScript (JS) is a lightweight interpreted (or just-in-time compiled) programming language with first-class functions.",
+                "date": "2025-10-02T12:00:00.000Z",
+                "emphasizedKeywords": [
+                    "JavaScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 1
+            },
+            {
+                "title": "Javascript en espa\u00f1ol",
+                "url": "https://lenguajejs.com/javascript/",
+                "displayedUrl": "https://lenguajejs.com \u203a javascript",
+                "description": "Lenguaje de programaci\u00f3n interpretado utilizado en el lado del cliente (front-end) para dotar de mejoras din\u00e1micas e interactivas a las p\u00e1ginas web.",
+                "emphasizedKeywords": [
+                    "Lenguaje de programaci\u00f3n interpretado utilizado en el lado del cliente"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 2
+            },
+            {
+                "title": "Learn JavaScript Online - Courses for Beginners - javascript ...",
+                "url": "https://www.javascript.com/",
+                "displayedUrl": "https://www.javascript.com",
+                "description": "JavaScript.com is a resource for the JavaScript community. You will find resources and examples for JavaScript beginners as well as support for JavaScript\u00a0...",
+                "emphasizedKeywords": [
+                    "JavaScript.com"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 3
+            },
+            {
+                "title": "JavaScript - Wikipedia, la enciclopedia libre",
+                "url": "https://es.wikipedia.org/wiki/JavaScript",
+                "displayedUrl": "https://es.wikipedia.org \u203a wiki \u203a Ja...",
+                "description": "JavaScript (abreviado com\u00fanmente JS) es un lenguaje de programaci\u00f3n interpretado, dialecto del est\u00e1ndar ECMAScript. Se define como orientado a objetos,\u200b\u00a0...",
+                "emphasizedKeywords": [
+                    "JavaScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 4
+            },
+            {
+                "title": "\u00bfQu\u00e9 es JavaScript (JS)?",
+                "url": "https://aws.amazon.com/es/what-is/javascript/",
+                "displayedUrl": "https://aws.amazon.com \u203a what-is",
+                "description": "JavaScript es un lenguaje de programaci\u00f3n que los desarrolladores utilizan para hacer p\u00e1ginas web interactivas. Desde actualizar fuentes de redes sociales a\u00a0...",
+                "emphasizedKeywords": [
+                    "JavaScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 5
+            },
+            {
+                "title": "JavaScript - MDN Web Docs - Mozilla",
+                "url": "https://developer.mozilla.org/es/docs/Web/JavaScript",
+                "displayedUrl": "https://developer.mozilla.org \u203a docs",
+                "description": "Un excelente recurso para aspirantes a desarrollador web \u2014 Aprende JavaScript en un entorno interactivo, con lecciones cortas y pruebas\u00a0...",
+                "date": "2025-07-21T12:00:00.000Z",
+                "emphasizedKeywords": [
+                    "Aprende JavaScript en un entorno interactivo"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 6
+            },
+            {
+                "title": "JavaScript Tutorial",
+                "url": "https://www.w3schools.com/js/",
+                "displayedUrl": "https://www.w3schools.com \u203a ...",
+                "description": "Learn JavaScript. The programming language of the Web. JavaScript is easy to learn. This tutorial covers everything from basic JavaScript up to the latest 2025\u00a0...",
+                "emphasizedKeywords": [
+                    "Learn JavaScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 7
+            },
+            {
+                "title": "The Modern JavaScript Tutorial",
+                "url": "https://javascript.info/",
+                "displayedUrl": "https://javascript.info",
+                "description": "Here we learn JavaScript, starting from scratch and go on to advanced concepts like OOP. We concentrate on the language itself here, with the minimum of\u00a0...",
+                "emphasizedKeywords": [
+                    "JavaScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 8
+            },
+            {
+                "title": "JavaScript",
+                "url": "https://en.wikipedia.org/wiki/JavaScript",
+                "displayedUrl": "https://en.wikipedia.org \u203a wiki \u203a JavaScript",
+                "description": "JavaScript is a high-level, often just-in-time\u2013compiled language that conforms to the ECMAScript standard.",
+                "emphasizedKeywords": [
+                    "JavaScript"
+                ],
+                "siteLinks": [],
+                "productInfo": {},
+                "type": "organic",
+                "position": 9
+            }
+        ],
+        "suggestedResults": [],
+        "peopleAlsoAsk": [
+            {
+                "answer": "JavaScript is a text-based scripting language or programming language used on both the server-side and client-side to create engaging website elements, fully featured web applications, CLI applications and even web servers. In short, JavaScript is extremely versatile.",
+                "question": "What is JavaScript and what is used for?",
+                "title": "What Is JavaScript Used For? (2025 Tutorial & Examples) - BrainStation",
+                "url": "https://brainstation.io/learn/javascript/what-is-javascript-used-for#:~:text=JavaScript%20is%20a%20text%2Dbased,short%2C%20JavaScript%20is%20extremely%20versatile.",
+                "date": null
+            },
+            {
+                "answer": "Chrome - Windows and Mac JavaScript is enabled by default. Under Privacy, click on the Content settings... button. Under the JavaScript section, verify that Allow all sites to run JavaScript (recommended) is selected.",
+                "question": "How to tell if JavaScript is enabled?",
+                "title": "Web - Enabling JavaScript for your browser - TeamDynamix",
+                "url": "https://uwplatt.teamdynamix.com/TDClient/111/Portal/KB/ArticleDet?ID=7010#:~:text=Chrome%20%2D%20Windows%20and%20Mac,JavaScript%20is%20enabled%20by%20default.&text=Under%20Privacy%2C%20click%20on%20the,JavaScript%20(recommended)%20is%20selected.",
+                "date": null
+            },
+            {
+                "answer": "Should you enable JavaScript or not? For most users, JavaScript is pretty safe. If you're doing something that makes you particularly concerned about security, you can turn JavaScript off, then easily turn it back on. But to get the most out of the modern web, it's best to leave it on.",
+                "question": "Should I enable JavaScript?",
+                "title": "Is it safe to enable JavaScript? - Quora",
+                "url": "https://www.quora.com/Is-it-safe-to-enable-JavaScript",
+                "date": "Dec 25, 2020"
+            },
+            {
+                "answer": "JavaScript is a scripting language that enables you to create dynamically updating content, control multimedia, animate images, and pretty much everything else. (Okay, not everything, but it is amazing what you can achieve with a few lines of JavaScript code.)",
+                "question": "What is JavaScript in your browser?",
+                "title": null,
+                "url": null,
+                "date": "Jun 23, 2025"
+            }
+        ],
+        "aiOverview": {
+            "type": "live",
+            "content": "JavaScript (JS) is a lightweight, interpreted, or just-in-time compiled programming language primarily known as the scripting language for web pages. It is a core technology of the Web, alongside HTML and CSS, and is used to create dynamic and interactive content.                 Key characteristics of JavaScript:     Multi-paradigm: It supports various programming styles, including imperative, functional, and object-oriented programming. Dynamic: It is a dynamic language with features like runtime object construction, variable parameter lists, and dynamic script creation. Client-side and Server-side: While commonly used on the client-side (in web browsers) to enhance user interaction, it can also be used on the server-side with environments like Node.js for backend development. Prototype-based: It utilizes a prototype-based object model rather than traditional class-based inheritance. First-class functions: Functions are treated as first-class citizens, meaning they can be assigned to variables, passed as arguments, and returned from other functions.             Common uses of JavaScript:     Web interactivity: Creating dynamic content, handling user events (like button clicks), form validation, and animations on web pages. Web applications: Building full-featured web applications with frameworks and libraries such as React, Angular, and Vue.js. Server-side development: Developing backend services and APIs using Node.js. Mobile applications: Building cross-platform mobile apps with frameworks like React Native. Desktop applications: Creating desktop applications with frameworks like Electron.",
+            "sources": []
+        },
+        "customData": null,
+        "htmlSnapshotUrl": "https://api.apify.com/v2/key-value-stores/o8hVyMyBdxPslEtAf/records/OhVC3xcySgFNeyk-0.html?signature=1agRrR26V1T8K2SUrWvfJ"
+    }
+]

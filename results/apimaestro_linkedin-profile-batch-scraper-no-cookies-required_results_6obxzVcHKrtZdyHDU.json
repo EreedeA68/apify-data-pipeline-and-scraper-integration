@@ -1,0 +1,514 @@
+[
+    {
+        "basic_info": {
+            "fullname": "Satya Nadella",
+            "first_name": "Satya",
+            "last_name": "Nadella",
+            "headline": "Chairman and CEO at Microsoft",
+            "public_identifier": "satyanadella",
+            "profile_url": "https://linkedin.com/in/satyanadella",
+            "profile_picture_url": "https://media.licdn.com/dms/image/v2/C5603AQHHUuOSlRVA1w/profile-displayphoto-shrink_800_800/profile-displayphoto-shrink_800_800/0/1579726625483?e=1763596800&v=beta&t=fXwDPWsHkfmWiJWixA_AZsuqdJ0XHLOUfguGa8g1tMs",
+            "about": "As chairman and CEO of Microsoft, I define my mission and that of my company as empowering every person and every organization on the planet to achieve more.",
+            "location": {
+                "country": "United States",
+                "city": "Redmond, Washington",
+                "full": "Redmond, Washington, United States",
+                "country_code": "US"
+            },
+            "creator_hashtags": [],
+            "is_creator": true,
+            "is_influencer": true,
+            "is_premium": true,
+            "open_to_work": false,
+            "created_timestamp": 1197664502000,
+            "show_follower_count": true,
+            "background_picture_url": "https://media.licdn.com/dms/image/v2/D5616AQFuhBYf-ocZug/profile-displaybackgroundimage-shrink_350_1400/B56ZeD5uqRGQAc-/0/1750264638752?e=1763596800&v=beta&t=Ns7sCH3Klmo6GAm9herwizDv0JaEJvEOMkVdUOwk_cw",
+            "urn": "ACoAAAEkwwAB9KEc2TrQgOLEQ-vzRyZeCDyc6DQ",
+            "follower_count": 11680095,
+            "connection_count": 826,
+            "current_company": "Microsoft",
+            "current_company_urn": "1035",
+            "current_company_url": "https://www.linkedin.com/company/microsoft",
+            "email": null
+        },
+        "experience": [
+            {
+                "title": "Chairman and CEO",
+                "company": "Microsoft",
+                "location": "Greater Seattle Area",
+                "duration": "Feb 2014 - Present \u00b7 11 yrs 9 mos",
+                "start_date": {
+                    "year": 2014,
+                    "month": "Feb"
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/1035/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D560BAQH32RJQCl3dDQ/company-logo_400_400/B56ZYQ0mrGGoAc-/0/1744038948046/microsoft_logo?e=1763596800&v=beta&t=YmcMtbF_0UzHd1rQdZk8sPCnFjhsPAPSZ2uyhL_-d0s",
+                "company_id": "1035"
+            },
+            {
+                "title": "Member Board Of Trustees",
+                "company": "University of Chicago",
+                "duration": "2018 - Present \u00b7 7 yrs 10 mos",
+                "start_date": {
+                    "year": 2018
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/3881/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/C4D0BAQHbp_dv8CAlpQ/company-logo_400_400/company-logo_400_400/0/1630577480920/uchicago_logo?e=1763596800&v=beta&t=V2F-wSNyHZeHLccawATEY6tkT7ASpLqnqOL5hys3kbs",
+                "company_id": "3881"
+            },
+            {
+                "title": "Board Member",
+                "company": "Starbucks",
+                "duration": "2017 - 2024 \u00b7 7 yrs",
+                "start_date": {
+                    "year": 2017
+                },
+                "end_date": {
+                    "year": 2024
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/2271/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/C4D0BAQEQxk9y2rk7Hw/company-logo_400_400/company-logo_400_400/0/1631316692276?e=1763596800&v=beta&t=7kNtHiHPTXtsTY7O873bO7txP5KlQe517FKB51Q2B2g",
+                "company_id": "2271"
+            },
+            {
+                "title": "Chairman",
+                "company": "The Business Council U.S.",
+                "duration": "2021 - 2023 \u00b7 2 yrs",
+                "start_date": {
+                    "year": 2021
+                },
+                "end_date": {
+                    "year": 2023
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/5301945/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/C4D0BAQGcnaZNpjMvrw/company-logo_400_400/company-logo_400_400/0/1630557702704/the_business_council_us_logo?e=1763596800&v=beta&t=2mBGj91qHgbFkcKEp-fm01zYhi_nTzjBmw6ibCM_o3g",
+                "company_id": "5301945"
+            },
+            {
+                "title": "Board Member",
+                "company": "Fred Hutch",
+                "duration": "2016 - 2022 \u00b7 6 yrs",
+                "start_date": {
+                    "year": 2016
+                },
+                "end_date": {
+                    "year": 2022
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/7158/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQGF4eOou62nvQ/company-logo_400_400/company-logo_400_400/0/1664795263764/fredhutch_logo?e=1763596800&v=beta&t=0MoiuJFZuT-vEhHyVA0hgZHF28X5g-klEvcyMj4BVtw",
+                "company_id": "7158"
+            }
+        ],
+        "education": [
+            {
+                "school": "The University of Chicago Booth School of Business",
+                "duration": "1994 - 1996",
+                "school_linkedin_url": "https://www.linkedin.com/company/8398/",
+                "school_logo_url": "https://media.licdn.com/dms/image/v2/D560BAQFZO05jhYKSkw/company-logo_400_400/company-logo_400_400/0/1692627816910/universityofchicagoboothschoolofbusiness_logo?e=1763596800&v=beta&t=XD58UBDSavfLLGH-8UuQX3fh8LLRYNUdT736D9R75Ig",
+                "start_date": {
+                    "year": 1994
+                },
+                "end_date": {
+                    "year": 1996
+                },
+                "school_id": "8398"
+            },
+            {
+                "school": "Manipal Institute of Technology",
+                "degree": "Bachelor\u2019s Degree, Electrical Engineering",
+                "degree_name": "Bachelor\u2019s Degree",
+                "field_of_study": "Electrical Engineering",
+                "school_linkedin_url": "https://www.linkedin.com/company/577550/",
+                "school_logo_url": "https://media.licdn.com/dms/image/v2/C510BAQH66KkTTZFJ2A/company-logo_400_400/company-logo_400_400/0/1630615963889/manipal_institute_of_technology_logo?e=1763596800&v=beta&t=yq5n7ulN72j7gyczxPXQq4Hu2hbT654-UcFH3NamTaM",
+                "school_id": "577550"
+            }
+        ],
+        "profileUrl": "satyanadella"
+    },
+    {
+        "basic_info": {
+            "fullname": "Neal Mohan",
+            "first_name": "Neal",
+            "last_name": "Mohan",
+            "headline": "CEO at YouTube",
+            "public_identifier": "neal-mohan",
+            "profile_url": "https://linkedin.com/in/neal-mohan",
+            "profile_picture_url": "https://media.licdn.com/dms/image/v2/D5603AQHldX9TXvrFdA/profile-displayphoto-shrink_800_800/B56ZOVdKC8HYAc-/0/1733379269184?e=1763596800&v=beta&t=WWzC6k-rj0K-l9_r44UR-gIvEfbd27OLaBFPSlRThTs",
+            "about": "",
+            "location": {
+                "country": "United States",
+                "city": "San Francisco Bay Area",
+                "full": "San Francisco Bay Area",
+                "country_code": "US"
+            },
+            "creator_hashtags": [],
+            "is_creator": true,
+            "is_influencer": true,
+            "is_premium": true,
+            "open_to_work": false,
+            "created_timestamp": 1085922092000,
+            "show_follower_count": true,
+            "background_picture_url": "https://media.licdn.com/dms/image/v2/C5616AQEefcn1MzaYCQ/profile-displaybackgroundimage-shrink_350_1400/profile-displaybackgroundimage-shrink_350_1400/0/1629176203782?e=1763596800&v=beta&t=OXwhaGbycPk65GkubLFXIzdHjfMJ_kVRcs-vHSwSI14",
+            "urn": "ACoAAAAKB-gBpB38VafJmh4hcINUmxIfckEqKV0",
+            "follower_count": 157318,
+            "connection_count": 2119,
+            "current_company": "YouTube",
+            "current_company_urn": "16140",
+            "current_company_url": "https://www.linkedin.com/company/youtube",
+            "email": null
+        },
+        "experience": [
+            {
+                "title": "CEO",
+                "company": "YouTube",
+                "duration": "Feb 2023 - Present \u00b7 2 yrs 9 mos",
+                "start_date": {
+                    "year": 2023,
+                    "month": "Feb"
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/16140/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1763596800&v=beta&t=kLEadX_pDZA6nyrkclt6F6K0esloBaj9_rWOe36AJKc",
+                "company_id": "16140"
+            },
+            {
+                "title": "Chief Product Officer ",
+                "company": "YouTube",
+                "duration": "Nov 2015 - Feb 2023 \u00b7 7 yrs 4 mos",
+                "start_date": {
+                    "year": 2015,
+                    "month": "Nov"
+                },
+                "end_date": {
+                    "year": 2023,
+                    "month": "Feb"
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/16140/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQGyUKaYgsO3cg/company-logo_400_400/B4EZb.zwGgGQAY-/0/1748031701722/youtube_logo?e=1763596800&v=beta&t=kLEadX_pDZA6nyrkclt6F6K0esloBaj9_rWOe36AJKc",
+                "company_id": "16140"
+            },
+            {
+                "title": "Member Board of Directors",
+                "company": "Starbucks",
+                "duration": "Jan 2024 - Present \u00b7 1 yr 10 mos",
+                "start_date": {
+                    "year": 2024,
+                    "month": "Jan"
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/2271/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/C4D0BAQEQxk9y2rk7Hw/company-logo_400_400/company-logo_400_400/0/1631316692276?e=1763596800&v=beta&t=7kNtHiHPTXtsTY7O873bO7txP5KlQe517FKB51Q2B2g",
+                "company_id": "2271"
+            },
+            {
+                "title": "Member Board of Trustees",
+                "company": "The Paley Center for Media",
+                "duration": "Nov 2023 - Present \u00b7 2 yrs",
+                "start_date": {
+                    "year": 2023,
+                    "month": "Nov"
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/47009/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQED1gppBGHWcQ/company-logo_400_400/B4EZnkBxszGcAk-/0/1760467295635/the_paley_center_for_media_logo?e=1763596800&v=beta&t=LTOPf1WkKeoBI9N0C-PpCa-p5w9gluxJL2l8k9tZJXk",
+                "company_id": "47009"
+            },
+            {
+                "title": "Advisory Council Member",
+                "company": "Stanford University Graduate School of Business",
+                "duration": "Oct 2023 - Present \u00b7 2 yrs 1 mo",
+                "start_date": {
+                    "year": 2023,
+                    "month": "Oct"
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/1791/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/C4D0BAQGyTHJCehyEuA/company-logo_400_400/company-logo_400_400/0/1630537027992/stanford_graduate_school_of_business_logo?e=1763596800&v=beta&t=p2oLGmfyjwIBDA88XOxHOBDqe8MNkJEQgIEjXLK1hsQ",
+                "company_id": "1791"
+            },
+            {
+                "title": "Member",
+                "company": "Council on Foreign Relations",
+                "duration": "Feb 2022 - Present \u00b7 3 yrs 9 mos",
+                "start_date": {
+                    "year": 2022,
+                    "month": "Feb"
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/12271/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQEgfVGGx9cuZQ/company-logo_400_400/B4EZaH0RD9HkAc-/0/1746035348391/council_on_foreign_relations_logo?e=1763596800&v=beta&t=wap0yvat_rZmSApfmFursYdiWajMx-CtVnpF9jRIf94",
+                "company_id": "12271"
+            }
+        ],
+        "education": [
+            {
+                "school": "Stanford University",
+                "degree": "BS, Electrical Engineering",
+                "degree_name": "BS",
+                "field_of_study": "Electrical Engineering",
+                "duration": "1992 - 1996",
+                "school_linkedin_url": "https://www.linkedin.com/company/1792/",
+                "description": "Tau Beta Pi: Engineering Honor Society",
+                "school_logo_url": "https://media.licdn.com/dms/image/v2/C560BAQHr9suxyJBXMw/company-logo_400_400/company-logo_400_400/0/1635534378870/stanford_university_logo?e=1763596800&v=beta&t=vv2m1f874Uz7ABojhqB6CRu6eg2robO3qFQmHSqW_zw",
+                "start_date": {
+                    "year": 1992
+                },
+                "end_date": {
+                    "year": 1996
+                },
+                "school_id": "1792"
+            },
+            {
+                "school": "Stanford University Graduate School of Business",
+                "degree": "MBA, General Management",
+                "degree_name": "MBA",
+                "field_of_study": "General Management",
+                "duration": "2003 - 2005",
+                "school_linkedin_url": "https://www.linkedin.com/company/1791/",
+                "description": "Arjay Miller Scholar",
+                "school_logo_url": "https://media.licdn.com/dms/image/v2/C4D0BAQGyTHJCehyEuA/company-logo_400_400/company-logo_400_400/0/1630537027992/stanford_graduate_school_of_business_logo?e=1763596800&v=beta&t=p2oLGmfyjwIBDA88XOxHOBDqe8MNkJEQgIEjXLK1hsQ",
+                "start_date": {
+                    "year": 2003
+                },
+                "end_date": {
+                    "year": 2005
+                },
+                "school_id": "1791"
+            }
+        ],
+        "profileUrl": "https://www.linkedin.com/in/neal-mohan"
+    },
+    {
+        "basic_info": {
+            "fullname": "Gabriel Mangabeira",
+            "first_name": "Gabriel",
+            "last_name": "Mangabeira",
+            "headline": "Scaling Web3 Brands with AI-Driven Growth Strategies | Olympian Turned Digital Innovator",
+            "public_identifier": "mangabeira",
+            "profile_url": "https://linkedin.com/in/mangabeira",
+            "profile_picture_url": "https://media.licdn.com/dms/image/v2/D4D03AQFoLZLsX7ZXbg/profile-displayphoto-shrink_800_800/B4DZOzxVXjGoAg-/0/1733887875057?e=1763596800&v=beta&t=WXgHLLvJ6UbAqRiSRwxXem1iuwTxSV3dsMHhLBGQFpE",
+            "about": "AI + Web3 growth is broken. Most projects burn cash on marketing that doesn\u2019t scale. I help Web3 brands automate user acquisition, retention, and community growth using AI-driven frameworks that deliver results.\n\nWith experience managing $1M+ in marketing budgets, I\u2019ve helped major brands like Binance and Zaros Finance drive user acquisition, optimize conversion funnels, and achieve top SEO rankings in the crypto space.\n\n\ud83c\udfaf What I Do:\n- Lead Growth Strategies for Web3, DeFi, and blockchain projects\n- Launch & Scale Token Ecosystems, including IDO/ICO and TGE campaigns\n- Optimize Paid Media & Community Growth, reducing CAC while increasing engagement\n- Develop On-Chain Marketing Playbooks using Galxe, Zealy & Web3 analytics\n- SEO & Content Growth \u2013 Driving millions of organic visits with high-impact strategies\n\n\ud83d\udca1 What I Share:\n- Deep Dives into Web3 Marketing Tactics \u2013 Proven growth experiments and insights\n- Behind-the-Scenes Case Studies \u2013 Breaking down how I\u2019ve grown Web3 audiences to 150K+ users\n- Step-by-Step Playbooks \u2013 Automating community growth, lead generation & content distribution\n- Growth Frameworks \u2013 Combining Web2 & Web3 tactics for sustainable marketing success\n\n\ud83c\udf0d My Journey:\nFrom Olympic swimming to digital marketing, I\u2019ve worked across LATAM, the U.S., and Europe, leading teams and executing high-impact campaigns for crypto and tech. I\u2019ve helped Web3 startups raise over $6M in crowdfunding, designed viral user acquisition campaigns, and learned\u2014through experience\u2014what truly drives growth in this space.\n\nNow, I\u2019m focused on helping Web3 projects build scalable, automated growth machines.\n\n\u2192 Follow me for Web3 growth insights, marketing automation strategies, and behind-the-scenes breakdowns of successful crypto campaigns.\n\n\ud83d\udce9 For consulting or speaking inquiries, email gmangabeira@gmail.com",
+            "location": {
+                "country": "Brazil",
+                "city": "Florian\u00f3polis, Santa Catarina",
+                "full": "Florian\u00f3polis, Santa Catarina, Brazil",
+                "country_code": "BR"
+            },
+            "creator_hashtags": [
+                "blockchain",
+                "crypto",
+                "growthmarketing",
+                "sportsmarketing",
+                "web3"
+            ],
+            "is_creator": true,
+            "is_influencer": false,
+            "is_premium": false,
+            "open_to_work": false,
+            "created_timestamp": 1390917383591,
+            "show_follower_count": true,
+            "background_picture_url": "https://media.licdn.com/dms/image/v2/D4D16AQEke8Dc7Ot2VQ/profile-displaybackgroundimage-shrink_350_1400/B4DZUj8qSkHIAg-/0/1740064859991?e=1763596800&v=beta&t=-ZMBq2yDKbXki9lBVQb3UF9GotSqTqVWi_vt9YnCMqo",
+            "urn": "ACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk",
+            "follower_count": 5948,
+            "connection_count": 5781,
+            "current_company": "Gabriel Mangabeira | Growth Marketing",
+            "current_company_urn": "100766405",
+            "current_company_url": "https://www.linkedin.com/company/gabriel-mangabeira-growth-marketing",
+            "email": "gmangabeira@gmail.com"
+        },
+        "experience": [
+            {
+                "title": "Founder",
+                "company": "Gabriel Mangabeira | Growth Marketing",
+                "location": "Florian\u00f3polis, Santa Catarina, Brazil",
+                "description": "Helping Brands Navigate the Web3 Space",
+                "duration": "Oct 2023 - Present \u00b7 2 yrs 1 mo",
+                "start_date": {
+                    "year": 2023,
+                    "month": "Oct"
+                },
+                "is_current": true,
+                "company_linkedin_url": "https://www.linkedin.com/company/100766405/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQF2bnQ4jJoVlA/company-logo_400_400/company-logo_400_400/0/1697543704998/gabriel_mangabeira_growth_marketing_logo?e=1763596800&v=beta&t=y3Z8Vu9THx0CqNYhI-UkZj6JTdZaAC6qKZksk8uHCOg",
+                "employment_type": "Self-employed",
+                "location_type": "Remote",
+                "skills": [
+                    "Crowdfunding",
+                    "AI Builder"
+                ],
+                "company_id": "100766405",
+                "skills_url": "https://www.linkedin.com/in/mangabeira/overlay/urn:li:fsd_profilePosition:(ACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk,2274122598)/skill-associations-details?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk"
+            },
+            {
+                "title": "Growth Marketing Manager",
+                "company": "Binance",
+                "location": "Remote",
+                "description": "At Binance, we believe that everyone should have the freedom to earn, hold, spend, share and give their money - no matter who you are or where you come from.",
+                "duration": "Oct 2022 - Oct 2023 \u00b7 1 yr 1 mo",
+                "start_date": {
+                    "year": 2022,
+                    "month": "Oct"
+                },
+                "end_date": {
+                    "year": 2023,
+                    "month": "Oct"
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/13336409/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4E0BAQHO84AUYFfPWA/company-logo_400_400/company-logo_400_400/0/1704706393136/binance_logo?e=1763596800&v=beta&t=AZfRHfvdlRHP5oXbO1R0_vIJ0LrCFcP3A-WV4VhyYLA",
+                "employment_type": "Full-time",
+                "skills": [
+                    "Performance Marketing",
+                    "Web3"
+                ],
+                "company_id": "13336409",
+                "skills_url": "https://www.linkedin.com/in/mangabeira/overlay/urn:li:fsd_profilePosition:(ACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk,2101569685)/skill-associations-details?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk"
+            },
+            {
+                "title": "Growth Manager",
+                "company": "Russell Marketing",
+                "location": "Remote",
+                "description": "We're a product launch marketing agency. Helping entrepreneurs to create and scale powerful marketing systems. From crowdfunding and pre-order to Amazon and e-commerce.\n\nResponsible for:\n- Implement and manage a Growth Framework across all clients\n- Launch new experiments and monitor in-progress experiments\n- Analyze data and report on Experiments, implementing winning experiments.\n- Ideate and prioritize new experiments \n- Setup integrations and tracking across platforms (Facebook / Google / Shopify / Klaviyo / Hubspot / ActiveCampaign / Mailchimp / Manychat)\n\nI worked together with a cross-functional team (Designer, Copywriter, Advertisers, and PM) to establish growth strategies and coordinate experiments.\n\nMy work revolved around driving user growth and engagement, and I used various tools to achieve this. From SEO to paid media, I constantly explored new avenues to reach our target audience. I was also responsible for managing our social media presence, creating engaging content that resonated with our audience, and building a strong online community.\n\nBut it wasn't just about creating and launching campaigns. I was also deeply involved in market research and competitor analysis. I closely monitored industry trends and used these insights to inform our marketing strategies. This proactive approach allowed us to stay ahead of the curve and consistently deliver innovative campaigns.\n\nData played a crucial role in my work. I used analytics to measure our campaigns' impact, identify improvement areas, and inform future strategies. This data-driven approach ensured our marketing efforts were always optimized for the best possible results.\n\nKeywords: Growth Marketing, SEO, Paid Media, Social Media Management, Market Research, Competitor Analysis, Data-Driven Decision Making, Campaign Development and Execution, Cross-Functional Collaboration, User Growth, User Engagement.",
+                "duration": "May 2021 - Sep 2022 \u00b7 1 yr 5 mos",
+                "start_date": {
+                    "year": 2021,
+                    "month": "May"
+                },
+                "end_date": {
+                    "year": 2022,
+                    "month": "Sep"
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/18338032/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/C560BAQGZe_brcIRQrQ/company-logo_400_400/company-logo_400_400/0/1676337081501/russell_marketing_logo?e=1763596800&v=beta&t=A9Uutkjtz8sTuyzXMgMSpgTJSTUT4137G_vZXkLIGEA",
+                "company_id": "18338032"
+            },
+            {
+                "title": "Crowdfunding Strategist | Indiegogo & Kickstarter | Sports, Health & Tech Products",
+                "company": "Russell Marketing",
+                "location": "Remote Work",
+                "description": "Creating targeted crowdfunding campaigns, from start to finish. Managing communications channels (email and Facebook Messenger) together with paid advertising (Facebook & Instagram) to create awareness, build trust and generate sales.\n\n\u2022 Raised over $1M in crowdfunding campaigns\n\u2022 Building crowdfunding campaign strategy for multiple clients on Indiegogo.com\n\u2022 Copywriting for email marketing\n\u2022 Managing Facebook Ads to generate Pre-Launch Leads and Backers\n\u2022 Creating Chatbot automation on Facebook Messenger to secure early backers\n\nPast campaigns\n\u2022 All4Cure - A platform that dramatically accelerates medical progress and empowers patients.  $79,777\n\u2022 ryfi: the smart way to limit kids' time online - $20,910\n\u2022 Kurrent The Ultimate Charging Alarm Clock - $34,791\n\u2022 GoRide: Next Gen eBoard That Fits In Your Backpack - $55,657\n\u2022 VastStick: World's Largest Capacity USB Stick 4TB - $89,257\n\u2022 Roost: Smart Garage Door Sensor - $25,907\n\u2022 Sheets & Giggles: Absurdly Soft Eucalyptus Bedding - $265,294",
+                "duration": "Nov 2017 - May 2021 \u00b7 3 yrs 7 mos",
+                "start_date": {
+                    "year": 2017,
+                    "month": "Nov"
+                },
+                "end_date": {
+                    "year": 2021,
+                    "month": "May"
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/18338032/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/C560BAQGZe_brcIRQrQ/company-logo_400_400/company-logo_400_400/0/1676337081501/russell_marketing_logo?e=1763596800&v=beta&t=A9Uutkjtz8sTuyzXMgMSpgTJSTUT4137G_vZXkLIGEA",
+                "company_id": "18338032"
+            },
+            {
+                "title": "Search Engine Optimization Consultant",
+                "company": "NP Digital",
+                "location": "Brazil",
+                "description": "My role at Neil Patel Digital was all about using SEO and content marketing to drive organic traffic to our client's websites. It was a challenging and rewarding role that required a deep understanding of SEO, a knack for content creation, and a strategic mindset.\n\nCreating content outlines for blog posts was another key aspect of my role. Armed with the right keywords, I would craft a detailed outline for each blog post, ensuring the content was both SEO-friendly and engaging for the audience. These outlines guided our copywriters, helping them create content that resonated with our audience and ranked well on search engines.\n\nIn addition to these, I conducted SEO audits for new clients. This involved thoroughly analyzing their websites to identify any issues impacting their SEO performance. I examined everything, from site architecture and page loading speeds to meta tags and internal linking. Post-audit, I would devise an action plan to address these issues, often leading to significant improvements in our clients' visibility on Google search results.\n\nMy role at Neil Patel Digital was leveraging SEO and content marketing to boost organic traffic to our client's websites. It was a challenging yet rewarding role that honed my SEO, content creation, and strategic planning skills.\n\nKeywords: SEO, Keyword Research, Content Outlining, SEO Audits, Action Plan, Google Search Results, Organic Traffic, Content Marketing, Site Architecture, Meta Tags, Internal Linking, Page Loading Speeds.",
+                "duration": "Jan 2019 - Jan 2021 \u00b7 2 yrs 1 mo",
+                "start_date": {
+                    "year": 2019,
+                    "month": "Jan"
+                },
+                "end_date": {
+                    "year": 2021,
+                    "month": "Jan"
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/2663195/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D560BAQH5HHgbEVPcoA/company-logo_400_400/B56ZbVNSY8GoAk-/0/1747333752622/npdigital_logo?e=1763596800&v=beta&t=nnRnZRWuDGi2Fymj_oQnZqg0EPeNHr4yTjS-IBu9kJY",
+                "employment_type": "Part-time",
+                "location_type": "Remote",
+                "skills": [
+                    "M\u00e9tricas de desempenho",
+                    "Digital Marketing"
+                ],
+                "company_id": "2663195",
+                "skills_url": "https://www.linkedin.com/in/mangabeira/overlay/urn:li:fsd_profilePosition:(ACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk,2205900841)/skill-associations-details?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk"
+            },
+            {
+                "title": "Digital Marketing | Inbound Marketing Consultant",
+                "company": "Resultados Digitais",
+                "location": "Florian\u00f3polis e Regi\u00e3o, Brasil",
+                "description": "Resultados Digitais is the Brazillian leader of Digital Marketing and Automation. Through our software, we help over 6.000 clients to achieve results and create new business. \n\n\u2022 Responsible for Inbound Sales of Marketing Automation Software.\n\u2022 Build Inbound Marketing strategies for future clients.\n\u2022 Managing Account-Based B2B Sales to clients in Brazil and Latin America",
+                "duration": "Nov 2016 - Mar 2017 \u00b7 5 mos",
+                "start_date": {
+                    "year": 2016,
+                    "month": "Nov"
+                },
+                "end_date": {
+                    "year": 2017,
+                    "month": "Mar"
+                },
+                "is_current": false,
+                "company_linkedin_url": "https://www.linkedin.com/company/25025481/",
+                "company_logo_url": "https://media.licdn.com/dms/image/v2/D4D0BAQFuFR3WmHXFHQ/company-logo_400_400/B4DZd7RgByGsAY-/0/1750119875130/rd_station_logo?e=1763596800&v=beta&t=5plVgAQkaRkrdFD8G7S0lQcwsCF-yv5aPFkHikhEoag",
+                "employment_type": "Full-time",
+                "location_type": "On-site",
+                "skills": [
+                    "Otimiza\u00e7\u00e3o para mecanismos de busca (SEO)",
+                    "Marketing de conte\u00fado"
+                ],
+                "company_id": "25025481",
+                "skills_url": "https://www.linkedin.com/in/mangabeira/overlay/urn:li:fsd_profilePosition:(ACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk,878588331)/skill-associations-details?profileUrn=urn%3Ali%3Afsd_profile%3AACoAABMKpIABmbeIGSOI3vH4kQyzmIpVk0YKCJk"
+            }
+        ],
+        "education": [
+            {
+                "school": "University of Florida",
+                "degree": "Food and Resources Economics, Agribusiness Management",
+                "degree_name": "Food and Resources Economics",
+                "field_of_study": "Agribusiness Management",
+                "school_linkedin_url": "https://www.linkedin.com/company/4282/",
+                "activities": "Swim Team",
+                "school_logo_url": "https://media.licdn.com/dms/image/v2/C560BAQEEUHxMAR-Q6w/company-logo_400_400/company-logo_400_400/0/1671048448447/uflorida_logo?e=1763596800&v=beta&t=0CTCraMKf3oS_tD-mqw5ZiqnX_96n2n66wfAE9GnNIw",
+                "school_id": "4282"
+            }
+        ],
+        "projects": [
+            {
+                "name": "Brasileir\u00e3o NFT (Brazilian Football Tournament NFT)",
+                "description": "Binance, the world's largest cryptocurrency exchange, has partnered with the Brazilian Football Confederation (CBF) to launch the first NFT (non-fungible token) for the Brasileir\u00e3o Assa\u00ed football championship. This NFT, known as the \"Season Pass\", provides holders with an advanced fan experience offering exclusive benefits. These perks include access to Fanverso, a gamified platform launched in partnership with Brasileir\u00e3o Assa\u00ed, lower trading fees on Binance, and discounts on courses from the CBF Academy. The NFT also enables participation in match prediction, voting in polls, and other gamified experiences, with high-performing participants able to redeem exclusive prizes and experiences\u200b.",
+                "associated_with": "Binance",
+                "is_current": false
+            },
+            {
+                "name": "\u27a8 Campanha Riopower.me de Crowdfunding, patrocinada pela Powerade em parceria com Sponsorise.me",
+                "description": "Powerade, um dos patrocinadores oficiais da Rio 2016, atrav\u00e9s de campanhas de Crowdfunding, apoiou mais de 50 atletas rumo \u00e0 Rio 2016. Com mais de $250,000 arreacadados, em 5 pa\u00edses, para cobrir custos de viagens e equipamentos, dando apoio financeiro para mais de 100 atletas.",
+                "associated_with": "Sponsorise.me",
+                "is_current": false
+            }
+        ],
+        "certifications": [
+            {
+                "name": "Advanced Google Ads",
+                "issuer": "LinkedIn",
+                "issued_date": "Issued Jul 2023"
+            },
+            {
+                "name": "Advanced Google Analytics 4 (GA4)",
+                "issuer": "LinkedIn",
+                "issued_date": "Issued Jun 2023"
+            }
+        ],
+        "languages": [
+            {
+                "language": "English",
+                "proficiency": "Native or bilingual proficiency"
+            },
+            {
+                "language": "Portuguese",
+                "proficiency": "Native or bilingual proficiency"
+            }
+        ],
+        "profileUrl": "linkedin.com/in/mangabeira"
+    }
+]
