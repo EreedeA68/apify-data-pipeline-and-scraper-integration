@@ -88,11 +88,4 @@ Where to look next
 - Dev tools: `tools/`
 - Tests & fixtures: `tests/` (see `conftest.py`)
 
-Contact / changes
-If you'd like me to:
-- backup and remove legacy files, I can prepare a branch with the removals and run tests locally, or
-- replace long parametrized tests with a small smoke test and archive the originals.
 
-Pick the action you want and I will prepare the backups and edits.
-
-```
