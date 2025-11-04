@@ -1,0 +1,12 @@
+{
+  "query": "product manager",
+  "location": "Austin, TX",
+  "distance_km": 50,
+  "language": "en",
+  "max_results": 400,
+  "company": null,
+  "salary_range": {"min": 80000, "max": 150000},
+  "roles": ["Product Manager", "Associate Product Manager"],
+  "require_remote": false,
+  "filters": {"employment_type": ["FULL_TIME"]}
+}

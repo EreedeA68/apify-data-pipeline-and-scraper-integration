@@ -1,0 +1,17 @@
+{
+  "query": "software engineer",
+  "location": "San Francisco, CA",
+  "radius": 25,
+  "experience_levels": ["ENTRY_LEVEL", "ASSOCIATE", "MID_SENIOR"],
+  "remote": "hybrid",
+  "posted_within_days": 14,
+  "max_results": 500,
+  "sort_by": "relevance",
+  "filters": {
+    "company_size": ["51-200", "201-500"],
+    "industries": ["Information Technology & Services", "Computer Software"]
+  },
+  "proxy_configuration": {
+    "use_proxy": false
+  }
+}

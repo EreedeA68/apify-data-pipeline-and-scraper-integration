@@ -1,0 +1,402 @@
+"""Single CLI entrypoint exposing repository tooling as subcommands.
+
+Usage examples:
+  python tools/cli.py merge-inputs
+  python tools/cli.py validate-inputs
+  python tools/cli.py generate-api-payloads
+  python tools/cli.py inspect-api-payloads
+  python tools/cli.py generate-inputs
+  python tools/cli.py generate-results --name sample --count 5
+  python tools/cli.py combined-tests
+
+This file contains standalone implementations so the archived originals
+(`archive/tools/*.py`) may be removed at any time without breaking the CLI.
+If an archived version exists and you prefer to run it, pass `--use-archived`.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from pathlib import Path
+from glob import glob
+from typing import Any, Dict
+
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+INPUTS_DIR = REPO_ROOT / 'tests' / 'inputs'
+DOCS_DIR = REPO_ROOT / 'docs'
+ARCHIVE_TOOLS = REPO_ROOT / 'archive' / 'tools'
+
+
+def _load_json(path: Path) -> Any:
+    with path.open('r', encoding='utf-8') as fh:
+        return json.load(fh)
+
+
+def _write_json(path: Path, data: Any) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open('w', encoding='utf-8') as fh:
+        json.dump(data, fh, indent=2, ensure_ascii=False)
+
+
+def run_archived(script_name: str, argv: list[str]) -> int:
+    """If an archived tool exists, run it as a script, passing argv.
+
+    Returns script exit code or 2 if archived script missing.
+    """
+    import runpy
+    import os
+
+    arch = ARCHIVE_TOOLS / f"{script_name}.py"
+    if not arch.exists():
+        print(f"Archived tool not found: {arch}")
+        return 2
+    # set argv for the archived script
+    old_argv = sys.argv
+    try:
+        sys.argv = [str(arch)] + argv
+        runpy.run_path(str(arch), run_name='__main__')
+    finally:
+        sys.argv = old_argv
+    return 0
+
+
+def cmd_merge_inputs(args: argparse.Namespace) -> int:
+    """Merge all JSON files in `tests/inputs` into single inputs_bundle.json.
+
+    By default this preserves existing keys in the current bundle and updates
+    or appends entries from per-file JSONs. Use --preserve-existing False to
+    rebuild the bundle from files only.
+    """
+    if args.use_archived:
+        return run_archived('merge_inputs', [])
+
+    INPUTS_DIR.mkdir(parents=True, exist_ok=True)
+    bundle_path = INPUTS_DIR / 'inputs_bundle.json'
+
+    # Start from existing bundle if requested
+    bundle: Dict[str, Any] = {}
+    if args.preserve_existing and bundle_path.exists():
+        try:
+            bundle = _load_json(bundle_path) or {}
+        except Exception as e:
+            print('Failed to read existing bundle, starting from empty:', e)
+    # Determine source directory for per-file inputs (allows staging folders)
+    if getattr(args, 'source_dir', None):
+        source_dir = Path(args.source_dir)
+        if not source_dir.exists() or not source_dir.is_dir():
+            print('Source directory not found:', source_dir)
+            return 8
+    else:
+        source_dir = INPUTS_DIR
+
+    # Iterate files and update bundle
+    for p in sorted(source_dir.glob('*.json')):
+        # avoid reading the bundle file if source_dir is the inputs dir
+        try:
+            if p.resolve() == bundle_path.resolve():
+                continue
+        except Exception:
+            pass
+        try:
+            data = _load_json(p)
+        except Exception as e:
+            print(f"Skipping {p}: {e}")
+            continue
+
+        key = p.stem
+        if key in bundle:
+            if args.auto_rename:
+                # find a unique key
+                base = key
+                i = 1
+                while f"{base}_{i}" in bundle:
+                    i += 1
+                key = f"{base}_{i}"
+                print(f"Renaming {p.name} -> {key} to avoid collision")
+            else:
+                print(f"Overwriting bundle entry for key: {key}")
+
+        bundle[key] = data
+
+    out = bundle_path
+    _write_json(out, bundle)
+    print('Wrote', out)
+    return 0
+
+
+def _find_params_keys(obj: Any, keys: set[str]) -> None:
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            if k == 'params_key' and isinstance(v, str):
+                keys.add(v)
+            else:
+                _find_params_keys(v, keys)
+    elif isinstance(obj, list):
+        for item in obj:
+            _find_params_keys(item, keys)
+
+
+def cmd_validate_inputs(args: argparse.Namespace) -> int:
+    """Validate that jobs.json references params_key entries present in the bundle."""
+    if args.use_archived:
+        return run_archived('validate_inputs', [])
+
+    bundle_path = INPUTS_DIR / 'inputs_bundle.json'
+    if not bundle_path.exists():
+        print('Bundle not found. Run merge-inputs first.')
+        return 3
+    bundle = _load_json(bundle_path)
+
+    jobs_path = REPO_ROOT / 'jobs.json'
+    if not jobs_path.exists():
+        print('jobs.json not found at repository root. Nothing to validate.')
+        return 4
+
+    jobs = _load_json(jobs_path)
+    found_keys: set[str] = set()
+    _find_params_keys(jobs, found_keys)
+
+    missing = [k for k in sorted(found_keys) if k not in bundle]
+    if missing:
+        print('Missing params_key entries in bundle:')
+        for k in missing:
+            print(' -', k)
+        return 5
+
+    print('All params_key entries present in bundle.')
+    return 0
+
+
+def cmd_generate_api_payloads(args: argparse.Namespace) -> int:
+    if args.use_archived:
+        return run_archived('generate_api_payloads', [])
+
+    try:
+        from openpyxl import Workbook
+        from openpyxl.utils import get_column_letter
+    except Exception:
+        print('openpyxl is required for this command. Install with: pip install openpyxl')
+        return 6
+
+    DOCS_DIR.mkdir(parents=True, exist_ok=True)
+    bundle_path = INPUTS_DIR / 'inputs_bundle.json'
+    if not bundle_path.exists():
+        print('Inputs bundle not found. Run merge-inputs first.')
+        return 3
+    bundle = _load_json(bundle_path)
+
+    wb = Workbook()
+    default = wb.active
+    wb.remove(default)
+
+    for name in sorted(bundle):
+        sheet_name = name[:31]
+        ws = wb.create_sheet(title=sheet_name)
+        data = bundle[name]
+        ws.append(['Parameter', 'Type', 'Example'])
+        if isinstance(data, dict):
+            for key, val in data.items():
+                t = type(val).__name__
+                example = json.dumps(val, ensure_ascii=False) if isinstance(val, (dict, list)) else str(val)
+                ws.append([key, t, example])
+        else:
+            ws.append(['<payload>', type(data).__name__, json.dumps(data, ensure_ascii=False)])
+
+        start_row = ws.max_row + 2
+        ws.cell(row=start_row, column=1, value='Sample JSON (pretty printed)')
+        sample_text = json.dumps(data, ensure_ascii=False, indent=2)
+        for i, line in enumerate(sample_text.splitlines(), start=1):
+            ws.cell(row=start_row + i, column=1, value=line)
+
+        for col in range(1, 4):
+            max_length = 0
+            col_letter = get_column_letter(col)
+            for cell in ws[col_letter]:
+                if cell.value:
+                    max_length = max(max_length, len(str(cell.value)))
+            ws.column_dimensions[col_letter].width = min(max(50, max_length + 2), 100)
+
+    out_xlsx = DOCS_DIR / 'api_payloads.xlsx'
+    wb.save(out_xlsx)
+    print('Wrote', out_xlsx)
+    return 0
+
+
+def cmd_inspect_api_payloads(args: argparse.Namespace) -> int:
+    if args.use_archived:
+        return run_archived('inspect_api_payloads', [])
+
+    try:
+        from openpyxl import load_workbook
+    except Exception:
+        print('openpyxl is required for this command. Install with: pip install openpyxl')
+        return 6
+
+    wb_path = DOCS_DIR / 'api_payloads.xlsx'
+    if not wb_path.exists():
+        print('Workbook not found:', wb_path)
+        return 7
+    wb = load_workbook(wb_path)
+    print('Workbook:', wb_path)
+    print('Sheets:')
+    for name in wb.sheetnames:
+        print('- ' + name)
+        ws = wb[name]
+        rows = []
+        for row in ws.iter_rows(values_only=True):
+            if any(cell is not None and str(cell).strip() != '' for cell in row):
+                rows.append(row)
+            if len(rows) >= 3:
+                break
+        for r in rows:
+            print('   ', r)
+    print('\nDone')
+    return 0
+
+
+def cmd_generate_inputs(args: argparse.Namespace) -> int:
+    if args.use_archived:
+        return run_archived('generate_inputs', [])
+
+    bundle_path = INPUTS_DIR / 'inputs_bundle.json'
+    if not bundle_path.exists():
+        print('Bundle not found. Run merge-inputs first.')
+        return 3
+    bundle = _load_json(bundle_path)
+    INPUTS_DIR.mkdir(parents=True, exist_ok=True)
+    for k, v in bundle.items():
+        out = INPUTS_DIR / f"{k}.json"
+        _write_json(out, v)
+        print('Wrote', out)
+    return 0
+
+
+def cmd_clean_inputs(args: argparse.Namespace) -> int:
+    """Delete per-file JSONs in `tests/inputs/` except `inputs_bundle.json`.
+
+    Safety: requires the bundle to exist and be non-empty unless --force is used.
+    Use --dry-run to preview files that would be deleted.
+    """
+    bundle_path = INPUTS_DIR / 'inputs_bundle.json'
+    if not bundle_path.exists():
+        print('Bundle not found. Aborting clean.')
+        return 3
+
+    bundle = _load_json(bundle_path) or {}
+    files = sorted([p for p in INPUTS_DIR.glob('*.json') if p.name != 'inputs_bundle.json'])
+    if not files:
+        print('No per-file inputs found to delete.')
+        return 0
+
+    if args.dry_run:
+        print('Would delete:')
+        for p in files:
+            print(' -', p)
+        return 0
+
+    # only allow delete if bundle non-empty or --force explicitly provided
+    if not bundle and not args.force:
+        print('Bundle is empty. Refusing to delete per-file inputs without --force.')
+        return 10
+
+    if not args.force:
+        print('Pass --force to actually delete the files. Use --dry-run to preview.')
+        return 0
+
+    # proceed to delete
+    deleted = 0
+    for p in files:
+        try:
+            p.unlink()
+            deleted += 1
+            print('Deleted', p)
+        except Exception as e:
+            print('Failed to delete', p, e)
+
+    print(f'Deleted {deleted} files')
+    return 0
+
+
+def cmd_generate_results(args: argparse.Namespace) -> int:
+    if args.use_archived:
+        return run_archived('generate_results', [])
+
+    out_dir = REPO_ROOT / 'outputs'
+    out_dir.mkdir(parents=True, exist_ok=True)
+    name = args.name or 'results'
+    count = int(args.count or 10)
+    out_path = out_dir / f"{name}_results.jsonl"
+    with out_path.open('w', encoding='utf-8') as fh:
+        for i in range(count):
+            item = {'id': f'{name}-{i}', 'index': i}
+            fh.write(json.dumps(item, ensure_ascii=False) + '\n')
+    print('Wrote', out_path)
+    return 0
+
+
+def cmd_combined_tests(args: argparse.Namespace) -> int:
+    import subprocess
+
+    cmd = [sys.executable, '-m', 'pytest'] + (args.pytest_args or [])
+    print('Running:', ' '.join(cmd))
+    return subprocess.run(cmd).returncode
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog='tools/cli.py')
+    p.add_argument('--use-archived', action='store_true', help='If set, attempt to run archived implementations')
+    sub = p.add_subparsers(dest='cmd')
+
+    merge_p = sub.add_parser('merge-inputs')
+    merge_p.add_argument('--preserve-existing', dest='preserve_existing', action='store_true', help='Preserve keys already in the bundle (default)')
+    merge_p.add_argument('--no-preserve-existing', dest='preserve_existing', action='store_false', help='Do not preserve existing bundle keys; rebuild from files only')
+    merge_p.add_argument('--auto-rename', action='store_true', help='Auto-rename keys on collision instead of overwriting')
+    merge_p.add_argument('--source-dir', dest='source_dir', default=None, help='Optional source directory to read per-file inputs from (defaults to tests/inputs/)')
+    merge_p.set_defaults(preserve_existing=True)
+    # add a convenience command to remove per-file inputs (keeps bundle)
+    clean_p = sub.add_parser('clean-inputs')
+    clean_p.add_argument('--dry-run', action='store_true', help='Show which per-file inputs would be deleted')
+    clean_p.add_argument('--force', action='store_true', help='Actually delete per-file inputs (requires bundle present and non-empty)')
+    sub.add_parser('validate-inputs')
+    sub.add_parser('generate-api-payloads')
+    sub.add_parser('inspect-api-payloads')
+    sub.add_parser('generate-inputs')
+
+    genres = sub.add_parser('generate-results')
+    genres.add_argument('--name')
+    genres.add_argument('--count', type=int, default=10)
+
+    ctests = sub.add_parser('combined-tests')
+    ctests.add_argument('pytest_args', nargs='*', help='Extra args passed to pytest')
+
+    args = p.parse_args(argv)
+    if args.cmd is None:
+        p.print_help()
+        return 1
+
+    # dispatch
+    if args.cmd == 'merge-inputs':
+        return cmd_merge_inputs(args)
+    if args.cmd == 'clean-inputs':
+        return cmd_clean_inputs(args)
+    if args.cmd == 'validate-inputs':
+        return cmd_validate_inputs(args)
+    if args.cmd == 'generate-api-payloads':
+        return cmd_generate_api_payloads(args)
+    if args.cmd == 'inspect-api-payloads':
+        return cmd_inspect_api_payloads(args)
+    if args.cmd == 'generate-inputs':
+        return cmd_generate_inputs(args)
+    if args.cmd == 'generate-results':
+        return cmd_generate_results(args)
+    if args.cmd == 'combined-tests':
+        return cmd_combined_tests(args)
+
+    print('Unknown command')
+    return 2
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

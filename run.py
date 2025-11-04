@@ -40,6 +40,7 @@ def main():
     run_parser.add_argument("--input_json", help="(Backwards-compatible) Path to the input JSON file for the actor run.")
     run_parser.add_argument("--format", choices=['json', 'csv'], default='json', help="Output format for results (default: json).")
     run_parser.add_argument("--dir", default='results', help="Directory to save results (default: results).")
+    run_parser.add_argument("--max-items", type=int, default=None, help="Limit number of items to fetch (passed to wrapper).")
 
     # --- 'get-last-run' command ---
     get_parser = subparsers.add_parser("get-last-run", help="Get results from the last run of an actor.")
@@ -47,6 +48,7 @@ def main():
     get_parser.add_argument("--status", default='SUCCEEDED', help="The status of the run to fetch (default: SUCCEEDED).")
     get_parser.add_argument("--format", choices=['json', 'csv'], default='json', help="Output format for results (default: json).")
     get_parser.add_argument("--dir", default='results', help="Directory to save results (default: results).")
+    get_parser.add_argument("--max-items", type=int, default=None, help="Limit number of items to fetch when retrieving last run results.")
     
     # --- 'listen' command ---
     listen_parser = subparsers.add_parser("listen", help="Run an actor and listen to its events in real-time.")
@@ -117,13 +119,44 @@ if __name__ == "__main__":
 
                     actor_id = job.get('actor_id')
                     params_file = job.get('params_file')
-                    if not actor_id or not params_file:
-                        print(f"❌ Error: Job '{job_name}' must contain 'actor_id' and 'params_file' fields.", file=sys.stderr)
-                        sys.exit(1)
+                    run_input = None
+                    if params_file:
+                        if not actor_id or not params_file:
+                            print(f"❌ Error: Job '{job_name}' must contain 'actor_id' and 'params_file' fields.", file=sys.stderr)
+                            sys.exit(1)
 
-                    run_input = load_input_json(params_file)
-                    if run_input is None:
-                        sys.exit(1)
+                        run_input = load_input_json(params_file)
+                        if run_input is None:
+                            sys.exit(1)
+                    else:
+                        # New behavior: support a single inputs bundle referenced by key
+                        params_key = job.get('params_key')
+                        if not actor_id or not params_key:
+                            print(f"❌ Error: Job '{job_name}' must contain either 'params_file' or 'params_key' and 'actor_id'.", file=sys.stderr)
+                            sys.exit(1)
+
+                        # look for a default bundle location
+                        bundle_paths = ['tests/inputs_bundle.json', 'tests/inputs/inputs_bundle.json']
+                        bundle = None
+                        for b in bundle_paths:
+                            if os.path.exists(b):
+                                try:
+                                    with open(b, 'r', encoding='utf-8') as bf:
+                                        bundle = json.load(bf)
+                                except Exception as e:
+                                    print(f"❌ Error: Could not load inputs bundle '{b}': {e}", file=sys.stderr)
+                                    sys.exit(1)
+                                break
+
+                        if bundle is None:
+                            print(f"❌ Error: No inputs bundle found (searched: {bundle_paths}). Either add a bundle or use 'params_file' in '{args.jobs_file}'.", file=sys.stderr)
+                            sys.exit(1)
+
+                        if params_key not in bundle:
+                            print(f"❌ Error: Key '{params_key}' not found in inputs bundle. Available keys: {list(bundle.keys())}", file=sys.stderr)
+                            sys.exit(1)
+
+                        run_input = bundle[params_key]
                 else:
                     # Backwards-compatible path: require both actor_id and input_json
                     if not args.actor_id or not args.input_json:
@@ -139,7 +172,8 @@ if __name__ == "__main__":
                     actor_id=actor_id,
                     run_input=run_input,
                     output_format=args.format,
-                    results_dir=args.dir
+                    results_dir=args.dir,
+                    max_items=args.max_items
                 )
 
         elif args.command == "get-last-run":
@@ -147,7 +181,8 @@ if __name__ == "__main__":
                 actor_id=args.actor_id,
                 status=args.status,
                 output_format=args.format,
-                results_dir=args.dir
+                results_dir=args.dir,
+                max_items=args.max_items
             )
 
         elif args.command == "listen":

@@ -19,6 +19,8 @@ if 'apify_client' not in sys.modules:
     sys.modules['apify_client'] = stub
 
 import apify_wrapper
+import json
+from pathlib import Path
 
 
 class FakeActor:
@@ -73,3 +75,44 @@ def mock_apify_client(monkeypatch):
     """
     monkeypatch.setattr(apify_wrapper, 'ApifyClient', FakeApifyClient)
     yield FakeApifyClient
+
+
+@pytest.fixture(scope='session', autouse=True)
+def ensure_inputs_from_bundle():
+    """Ensure per-input JSON files exist for tests by extracting them from the
+    canonical inputs bundle (if present). Any files created by this fixture
+    are removed after the test session.
+    """
+    created = []
+    bundle_paths = [Path('tests/inputs/inputs_bundle.json'), Path('tests/inputs_bundle.json')]
+    bundle = None
+    for p in bundle_paths:
+        if p.exists():
+            try:
+                bundle = json.loads(p.read_text(encoding='utf-8'))
+            except Exception:
+                bundle = None
+            break
+
+    if bundle:
+        inputs_dir = Path('tests/inputs')
+        inputs_dir.mkdir(parents=True, exist_ok=True)
+        for key, payload in bundle.items():
+            target = inputs_dir / f"{key}.json"
+            if not target.exists():
+                try:
+                    target.write_text(json.dumps(payload, indent=2), encoding='utf-8')
+                    created.append(target)
+                except Exception:
+                    # ignore write errors; tests will fail later if important
+                    pass
+
+    yield
+
+    # cleanup any files we created
+    for p in created:
+        try:
+            if p.exists():
+                p.unlink()
+        except Exception:
+            pass

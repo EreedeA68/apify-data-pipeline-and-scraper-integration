@@ -46,11 +46,18 @@ dev tools
 - `tools/generate_results.py` creates deterministic fake result files from `jobs.json` (useful for local testing).
 - `tools/generate_inputs.py` can split/merge a bundle of inputs (optional).
 
+outputs (local)
+---------------
+- The repo tooling and examples target an `outputs/` directory for generated example outputs (e.g. `outputs/smoke_results.jsonl`).
+- `outputs/` is created locally by CLI/dev tools when generating results. It is not tracked by Git by default and may be empty.
+- Recommendation: keep `outputs/` untracked and add `/outputs/` to `.gitignore` if you want to avoid local clutter. If you prefer to remove it, it's safe to delete; tools will recreate it when needed.
+
 housekeeping & cleanup notes
 ---------------------------
 - legacy: repo included `tasks.json` and an older `Apify_Handler-claude-revision/` folder. we standardized on `jobs.json`.
 - backups: originals are in `backups/` (e.g., `backups/inputs_20251031/`). remove or archive these when ready.
 - comment normalization: repository comments were normalized to lowercase as an internal style choice.
+- validators: validator helpers were moved into `tests/helpers_validators.py` and the top-level `validators.py` was removed; an archive copy is kept under `archive/validators.py`.
 
 branch & push workflow
 ----------------------
