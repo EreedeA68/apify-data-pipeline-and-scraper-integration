@@ -4,6 +4,11 @@ Overview
 
 This repository uses a single canonical inputs bundle and a combined test module to keep the test tree minimal and deterministic. Tools have been consolidated into a single entrypoint at `tools/cli.py` so you only need one file in `tools/` to run all utilities.
 
+Note about archived utilities: to reduce clutter the older standalone helper scripts were moved into
+`backups/tools_backup/`. `tools/cli.py` implements the same functionality and is the canonical
+entrypoint for all dev tooling. Restore any archived script by copying it from
+`backups/tools_backup/` back into `tools/` if you need to run it directly.
+
 Key files
 
 - `tools/cli.py` — the single CLI entrypoint for repository tooling. Subcommands include:

@@ -53,6 +53,11 @@ python run.py run --job override_input_11 --format json --dir results
 
 Result files are written into `results/` and include the actor name and run id in the filename.
 
+Note about repository tools: to keep the `tools/` folder minimal and focused, one-off or older utility
+scripts have been moved to `backups/tools_backup/`. The canonical CLI entrypoint is `tools/cli.py`.
+If you need the originals, copy them from `backups/tools_backup/` back into `tools/` or inspect
+them directly in the backup folder.
+
 ## Canonical inputs bundle
 
 The single source of truth for input payloads used by tests is `tests/inputs/inputs_bundle.json`.
