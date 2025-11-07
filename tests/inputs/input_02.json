@@ -1,0 +1,15 @@
+{
+  "excludePinnedPosts": false,
+  "hashtags": [
+    "fyp"
+  ],
+  "proxyCountryCode": "None",
+  "resultsPerPage": 100,
+  "scrapeRelatedVideos": false,
+  "shouldDownloadAvatars": false,
+  "shouldDownloadCovers": false,
+  "shouldDownloadMusicCovers": false,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadSubtitles": false,
+  "shouldDownloadVideos": false
+}

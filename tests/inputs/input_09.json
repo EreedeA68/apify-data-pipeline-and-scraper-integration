@@ -1,0 +1,8 @@
+{
+  "company_include_unknown_founded_year": true,
+  "contact_email_exclude_catch_all_domains": false,
+  "email_status": [
+    "verified"
+  ],
+  "max_result": 1000
+}

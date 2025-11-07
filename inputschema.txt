@@ -1,0 +1,2865 @@
+------"apify/instagram-scraper" ------
+
+
+"directUrls
+array
+Optional
+
+Add one or more Instagram URLs to scrape. The field is optional, but you need to either use this field or search query below.
+
+What do you want to scrape from each page?
+resultsType
+Enum
+Optional
+
+You can choose to get posts, comments or details from Instagram URLs. Comments can only be scraped from post URLs.
+
+Value options:
+"posts": string
+"comments": string
+"details": string
+"mentions": string
+"stories": string
+Default value of this property is "posts"
+
+Max results per URL
+resultsLimit
+integer
+Optional
+
+How many posts or comments (max 50 comments per post) you want to scrape from each Instagram URL. If you set this to 1, you will get a single post from each page.
+
+Newer than
+onlyPostsNewerThan
+string
+Optional
+
+Limit how far back to the history the scraper should go. The date should be in YYYY-MM-DD or full ISO absolute format or in relative format e.g. 1 days, 2 months, 3 years. All time values are taken in UTC timezone
+
+Tagged posts
+isUserTaggedFeedURL
+boolean
+Optional
+
+Get the tagged posts for each profile
+
+Reels posts
+isUserReelFeedURL
+boolean
+Optional
+
+Get the reels posts for each profile
+
+Search query
+search
+string
+Optional
+
+Provide a search query which will be used to search Instagram for profiles, hashtags or places.
+
+Search type
+searchType
+Enum
+Optional
+
+What type of pages to search for (you can look for hashtags, profiles or places).
+
+Value options:
+"user": string
+"hashtag": string
+"place": string
+Default value of this property is "hashtag"
+
+Search results limit
+searchLimit
+integer
+Optional
+
+How many search results (hashtags, users or places) should be returned.
+
+Enhance user search (top 10) with Facebook page & email if available (higher credit usage)
+enhanceUserSearchWithFacebookPage
+boolean
+Optional
+
+For each user from the top 10, the scraper extracts their Facebook page that sometimes contains their business email. Please keep in mind that you are forbidden to collect personal data in certain jurisdictions. Please see this article for more details.
+
+Add metadata
+addParentData
+boolean
+Optional
+
+Only for feed items - add data source to results, i.e. for profile posts metadata is profile, for tag posts metadata is hashtag
+
+Default value of this property is false"
+
+
+------examples for "apify/instagram-scraper ----- 
+
+ "{
+  "directUrls": [
+    "https://www.instagram.com/humansofny/"
+  ],
+  "resultsType": "posts",
+  "resultsLimit": 200,
+  "searchType": "hashtag",
+  "searchLimit": 1,
+  "addParentData": false
+}"
+
+
+
+
+ ------"clockworks/tiktok-scraper" -------
+ 
+ 
+"#️⃣ Videos with this hashtag
+hashtags
+array
+Optional
+
+Just add one or more TikTok hashtags and the scraper will collect data about videos containing this hashtag: likes, users, followers and more.
+You can enter the hashtags one by one, or use the Bulk edit section to add a prepared list.
+
+💯 Number of videos per hashtag, profile or search
+resultsPerPage
+integer
+Optional
+
+Add the number of tiktoks you want to scrape per hashtag, profile, or search query. This field is applicable to #️⃣ Hashtags, 😎 Profiles, and 🔍 Search.
+
+Default value of this property is 1
+
+Usernames
+profiles
+array
+Optional
+
+Add one or multiple TikTok usernames you want to scrape. You can enter the usernames one by one, or use the Bulk edit section to add a prepared list.
+
+Profile sections to scrape
+profileScrapeSections
+array
+Optional
+
+If a profile has reposted videos, you can scrape them by selecting 'Reposts'
+
+Default value of this property is ["videos"]
+
+Profile video sorting
+profileSorting
+Enum
+Optional
+
+Select Latest to scrape the most recent videos first, Oldest - the oldest videos first, Popular - the most popular videos first. Date filters only work with Latest and Oldest. Only supported for Videos section
+
+Value options:
+"latest": string
+"popular": string
+"oldest": string
+Default value of this property is "latest"
+
+Exclude pinned posts
+excludePinnedPosts
+boolean
+Optional
+
+Tick to exclude pinned posts from profiles. Pinned posts are usually the first videos on a profile's page.
+
+Default value of this property is false
+
+📅 Date filter - scrape profile videos published after [date]
+oldestPostDateUnified
+string
+Optional
+
+Optional charged filter. Only videos uploaded after or on this date will be scraped. Alternatively, specify how old the scraped videos should be in days. Putting 1 will get you only today's posts, 2 - yesterday's and today's, and so on.
+
+📅 Date filter - scrape profile videos published before [date]
+newestPostDate
+string
+Optional
+
+Optional charged filter. Only videos uploaded before or on this date will be scraped.
+
+⭐ Popularity filter - scrape videos with number of hearts < [number]
+mostDiggs
+integer
+Optional
+
+Optional charged filter. Scrapes only videos with less hearts than the number you add. Doesn't work with date filters
+
+⭐ Popularity filter - scrape videos with number of hearts ≥ [number]
+leastDiggs
+integer
+Optional
+
+Optional charged filter. Scrapes only videos with no less hearts than the number you add. Doesn't work with date filters
+
+🗂️ Maximum number of followers profiles
+maxFollowersPerProfile
+integer
+Optional
+
+Optional charged filter. Scrapes only profiles with less followers than the number you add.
+
+🗂️ Maximum number of following profiles
+maxFollowingPerProfile
+integer
+Optional
+
+Optional charged filter. Scrapes only profiles with less following profiles than the number you add.
+
+Search queries
+searchQueries
+array
+Optional
+
+Your keyword will apply to both videos and profiles. Use the Search sorting field below to specify whether you want your search to apply to top content, videos or users.
+As for your query's format, you can use any query that works on TikTok.
+
+Search sorting
+searchSection
+Enum
+Optional
+
+By default, this scraper will sort the search results by whatever shows up in the Top section of TikTok search.
+But you can narrow it down: if you want to apply your search query to just videos, use Video, just profiles - Profile.
+
+Value options:
+"/video": string
+"/user": string
+Default value of this property is ""
+
+Number of profiles per query
+maxProfilesPerQuery
+integer
+Optional
+
+Only applies to profile searches. In this case ignore the 💯 Number of videos section and choose the number of profiles you want to scrape here.
+
+Default value of this property is 10
+
+Direct URLs for scraping specific tiktoks
+postURLs
+array
+Optional
+
+Add the URLs of tiktok videos you want to scrape. You can paste video URLs one by one, or use the Bulk edit section to add a prepared list.
+
+Scrape related videos
+scrapeRelatedVideos
+boolean
+Optional
+
+Tick to scrape related videos for the post URLs you provide.
+
+The maximum number of scraped related videos is set by the resultsPerPage count.
+Note that this only works for direct video URLs from the postURLs field.
+Default value of this property is false
+
+⬇️ Add-on: video download
+shouldDownloadVideos
+boolean
+Optional
+
+This is a charged add-on. Tick to download TikTok videos.
+
+Default value of this property is false
+
+Include thumbnails
+shouldDownloadCovers
+boolean
+Optional
+
+Tick to download TikTok video cover images (thumbnails). Note that this will increase time and costs needed to extract the data.
+
+Default value of this property is false
+
+Include subtitles
+shouldDownloadSubtitles
+boolean
+Optional
+
+Tick to download TikTok video subtitles (only when present on the video). Note that this will increase time and costs needed to extract the data.
+
+Default value of this property is false
+
+Download slideshow images
+shouldDownloadSlideshowImages
+boolean
+Optional
+
+Tick to download TikTok slideshow images. Note that this will increase costs and time required for scraping.
+
+Default value of this property is false
+
+Include profile avatars
+shouldDownloadAvatars
+boolean
+Optional
+
+Tick to download authors' profile pictures. Note that this will increase time and costs needed to extract the data.
+
+Default value of this property is false
+
+Include sound covers
+shouldDownloadMusicCovers
+boolean
+Optional
+
+Tick to download cover images of sounds used in posts. Note that this will increase time and costs needed to extract the data.
+
+Default value of this property is false
+
+✍️ Name your storage for videos
+videoKvStoreIdOrName
+string
+Optional
+
+Name (or ID) of the Key Value Store where the videos and other media like thumbnails will be stored. Omit to store in the default one. Using this option will provide a named Key-Value store can help bypass data retention and store the content forever until the store is manually deleted.
+
+The Key-Value store's name can consist of a versatile combination of uppercase letters, lowercase letters, digits, or hyphens, all without any spaces.
+
+Proxy country
+proxyCountryCode
+Enum
+Optional
+
+Country to use with proxy. Use it in case you want to scrape posts only available for some country.
+
+Value options:
+"None": string
+"AF": string
+"AL": string
+"DZ": string
+"AS": string
+"AD": string
+"AO": string
+"AI": string
+"AG": string
+"AR": string
+"AM": string
+"AU": string
+"AT": string
+"AZ": string
+"BS": string
+"BH": string
+"BD": string
+"BB": string
+"BY": string
+"BE": string
+"BZ": string
+"BJ": string
+"BM": string
+"BT": string
+"BO": string
+"BA": string
+"BW": string
+"BR": string
+"VG": string
+"BN": string
+"BG": string
+"BF": string
+"BI": string
+"KH": string
+"CM": string
+"CA": string
+"CV": string
+"KY": string
+"TD": string
+"CL": string
+"CO": string
+"CK": string
+"CR": string
+"HR": string
+"CY": string
+"CZ": string
+"CD": string
+"DK": string
+
+
+
+Default value of this property is "None""
+
+
+------ example for clockworks/tiktok-scraper -----
+
+
+"{
+  "hashtags": [
+    "fyp"
+  ],
+  "resultsPerPage": 100,
+  "profileScrapeSections": [
+    "videos"
+  ],
+  "profileSorting": "latest",
+  "excludePinnedPosts": false,
+  "searchSection": "",
+  "maxProfilesPerQuery": 10,
+  "scrapeRelatedVideos": false,
+  "shouldDownloadVideos": false,
+  "shouldDownloadCovers": false,
+  "shouldDownloadSubtitles": false,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadAvatars": false,
+  "shouldDownloadMusicCovers": false,
+  "proxyCountryCode": "None"
+}"
+
+
+
+
+------ "apify/facebook-posts-scraper" ----
+
+:
+"Facebook URLs
+startUrls
+array
+Required
+
+Enter a valid Facebook page URL, e.g. https://www.facebook.com/humansofnewyork/. Note that you can only scrape public pages with this Actor, not personal profiles.
+
+Results amount
+resultsLimit
+integer
+Optional
+
+If this limit is not set, only the initial page of results will be extracted.
+
+Include video transcript
+captionText
+boolean
+Optional
+
+Extract video transcript (if available).
+
+Default value of this property is false
+
+Posts newer than
+onlyPostsNewerThan
+string
+Optional
+
+Scrape posts from the provided date to the present day (or date set in 'Older than'). The date should be in YYYY-MM-DD absolute format or in relative format, e.g., 1 day, 2 months, 3 years. The JSON input also supports adding time units (UTC timezone): Full or partial ISO timestamp (e.g., 2025-09-23T10:02:01) as absolute time and relative time, e.g., 1 hour or 2 minutes.
+
+Posts older than
+onlyPostsOlderThan
+string
+Optional
+
+Scrape posts from the provided date to the past (or date set in 'Newer than'). The date should be in YYYY-MM-DD or full ISO absolute format or in relative format e.g. 1 days, 2 months, 3 years. The JSON input also supports adding time units (UTC timezone): Full or partial ISO timestamp (e.g., 2025-09-23T10:02:01) as absolute time and relative time, e.g., 1 hour or 2 minutes. "
+
+
+--------example for apify/facebook-posts-scraper -------
+
+"{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/humansofnewyork/"
+    }
+  ],
+  "resultsLimit": 20,
+  "captionText": false
+}"
+
+
+
+
+---------  "compass/crawler-google-places" -----------
+
+"🔍 Search term(s)
+searchStringsArray
+array
+Optional
+
+Type what you’d normally search for in the Google Maps search bar, like English breakfast or pet shelter. Aim for unique terms for faster processing. Using similar terms (e.g., bar vs. restaurant vs. cafe) may slightly increase your capture rate but is less efficient.
+
+⚠️ Heads up: Adding a location directly to the search, e.g., restaurant Pittsburgh, can limit you to a maximum of 120 results per search term due to Google Maps' scrolling limit.
+
+You can also use direct place IDs here in the format place_id:ChIJ8_JBApXMDUcRDzXcYUPTGUY.See the detailed description.
+
+📍 Location (use only one location per run)
+locationQuery
+string
+Optional
+
+Define location using free text. Simpler formats work best; e.g., use City + Country rather than City + Country + State. Verify with the OpenStreetMap webapp for visual validation of the exact area you want to cover.
+
+⚠️ Automatically defined City polygons may be smaller than expected (e.g., they don't include agglomeration areas). If you need to define the whole city area, head over to the 📡 Geolocation parameters* section instead to select Country, State, County, City, or Postal code.
+For an even more precise location definition (especially when using City name as a starting point), head over to 🛰 Custom search area section to create polygon shapes of the areas you want to scrape. Note that 📍 Location settings always take priority over 📡 Geolocation* (so use either section but not both at the same time).
+
+For guidance and tricks on location definition, check our tutorial.
+
+💯 Number of places to extract (per each search term or URL)
+maxCrawledPlacesPerSearch
+integer
+Optional
+
+Number of results you expect to get per each Search term, Category or URL. The higher the number, the longer it will take.
+
+If you want to scrape all the places available, leave this field empty or use this section 🧭 Scrape all places on the map*.
+
+🌍 Language
+language
+Enum
+Optional
+
+Results details will show in this language.
+
+Value options:
+"en": string
+"af": string
+"az": string
+"id": string
+"ms": string
+"bs": string
+"ca": string
+"cs": string
+"da": string
+"de": string
+"et": string
+"es": string
+
+Default value of this property is "en"
+
+🎢 Place categories ($)
+categoryFilterWords
+array
+Optional
+
+You can limit the places that are scraped based on the Category filter; you can choose as many categories for one flat fee for the whole field. ⚠️ Using categories can sometimes lead to false negatives, as many places do not properly categorize themselves, and there are over 4,000 available categories which Google Maps has. Using categories might filter out places that you’d like to scrape. To avoid this problem, you must list all categories that you want to scrape, including synonyms, e.g., divorce lawyer, divorce attorney, divorce service, etc. See the detailed description.
+
+Get exact name matches (no similar results)($)
+searchMatching
+Enum
+Optional
+
+Restrict what places are scraped based on matching their name with provided 🔍 Search term. E.g., all places that have chicken in their name vs. places called Kentucky Fried Chicken.
+
+Value options:
+"all": string
+"only_includes": string
+"only_exact": string
+Default value of this property is "all"
+
+Set a minimum star rating ($)
+placeMinimumStars
+Enum
+Optional
+
+Scrape only places with a rating equal to or above the selected stars. Places without reviews will also be skipped. Keep in mind, filtering by reviews reduces the number of places found per credit spent, as many will be excluded.
+
+Value options:
+"two": string
+"twoAndHalf": string
+"three": string
+"threeAndHalf": string
+"four": string
+"fourAndHalf": string
+Default value of this property is ""
+
+Scrape places with/without a website($)
+website
+Enum
+Optional
+
+Use this to exclude places without a website, or vice versa. This option is turned off by default.
+
+Value options:
+"allPlaces": string
+"withWebsite": string
+"withoutWebsite": string
+Default value of this property is "allPlaces"
+
+⏩ Skip closed places ($)
+skipClosedPlaces
+boolean
+Optional
+
+Skip places that are marked as temporary or permanently closed. Ideal for focusing on currently open places.
+
+Default value of this property is false
+
+Scrape place detail page ($)
+scrapePlaceDetailPage
+boolean
+Optional
+
+Scrape detail pages of each place the Actor finds. This will slow down the Actor since it needs to open another page for each place individually.
+
+The fields available only when scrapePlaceDetailPage is enabled include: reviewsDistribution, imageCategories, popularTimes fields, openingHours, BusinessConfirmationText, peopleAlsoSearch, reviewsTags, updatesFromCustomers, questionsAndAnswers, tableReservationLinks, orderBy, ownerUpdates, and hotel fields.
+
+This option needs to be enabled if you wish to use any of the options below.
+
+Default value of this property is false
+
+Scrape table reservation provider data ($)
+scrapeTableReservationProvider
+boolean
+Optional
+
+Scrape table reservation provider data like name, address, email or phone. This data is present only in restaurants that have blue "RESERVE A TABLE" button
+
+Default value of this property is false
+
+🌐 Include "Web results" ($)
+includeWebResults
+boolean
+Optional
+
+Extract the "Web results" section located at the bottom of every place listing.
+
+Default value of this property is false
+
+🛍 Scrape inside places (e.g. malls or shopping center) ($)
+scrapeDirectories
+boolean
+Optional
+
+Some places (e.g. malls) can have multiple businesses located inside them. This option will scrape inside the "Directory" or "At this place" as per different categories (example here). Turn this toggle on to include those places in your results.
+
+⚠️ Note that that full place details needs to be scraped in order to scrape directories.
+
+Default value of this property is false
+
+Number of questions to extract ($)
+maxQuestions
+integer
+Optional
+
+Set the number of questions per place you expect to scrape. If you fill in 0 or leave the field empty, only the first question and answer will be scraped. To extract all questions, type 999 into the field.
+
+⚠️ Note that some of the fields contain personal data.
+
+Default value of this property is 0
+
+⏩ Add-on: Company contacts enrichment (from website)
+scrapeContacts
+boolean
+Optional
+
+Enrich Google Maps places with contact details extracted from the business website, including business emails and social media profiles (Meta, LinkedIn, X, etc). Price is charged per place at $2 per 1000 places that have a website.
+
+We exclude contacts of big chains: mcdonalds, starbucks, dominos, pizzahut, burgerking, kfc, subway, wendys, dunkindonuts, tacobell.
+
+Default value of this property is false
+
+⏩ Add-on: Extract business leads information - Maximum leads per place
+maximumLeadsEnrichmentRecords
+integer
+Optional
+
+Enrich your results with detailed contact and company information, including employee names, job titles, emails, phone numbers, LinkedIn profiles, and key company data like industry and number of employees.
+
+This setting allows you to set the maximum number of leads records you want to scrape per each place found on the map (that has a website). By default, it's set to 0 which means that no leads information will be scraped.
+
+⚠️ Note that some of the fields contain personal data. GDPR protects personal data in the European Union and by other regulations around the world. You should not scrape personal data unless you have a legitimate reason to do so. If you're unsure whether your use case is legitimate, please consult an attorney.
+
+We exclude leads of big chains as these are not related to the local places: mcdonalds, starbucks, dominos, pizzahut, burgerking, kfc, subway, wendys, dunkindonuts, tacobell.
+
+⚠️ Cost warning: This is a multiplier. Requesting 10 leads for 1,000 places will attempt to find 10,000 total leads. You are only charged for leads successfully found.
+
+Default value of this property is 0
+
+Leads departments selection
+leadsEnrichmentDepartments
+array
+Optional
+
+You can use this filter to include only specific departments (like Sales, Marketing, or C-Suite). Note: This will only work if the ⏩ Add-on: Extract business leads information - Maximum leads per place (maximumLeadsEnrichmentRecords) option is enabled. Please note that some job titles are sometimes miscategorized in the wrong departments.
+
+Number of reviews to extract ($)
+maxReviews
+integer
+Optional
+
+Set the number of reviews you expect to get per place.
+
+Please be aware that the Add-on: additional place details scraped charge applies to each place you scrape for reviews, as the Actor must access the detail page first. All prices are determined by your subscription plan.
+
+To extract all reviews, leave this field empty.
+
+Each output place item can contain maximum 5,000 reviews so in case more reviews are extracted, a duplicate place is stored with the next 5,000 reviews and so on.
+⚠️ Enabling this feature might slow the search down.
+
+Default value of this property is 0
+
+Extract only reviews posted after [date]
+reviewsStartDate
+string
+Optional
+
+Either absolute date (e.g. 2024-05-03) or relative date from now into the past (e.g. 8 days, 3 months). JSON input also supports adding time in both absolute (ISO standard, e.g. 2024-05-03T20:00:00) and relative (e.g. 3 hours) formats. Absolute time is always interpreted in the UTC timezone, not your local timezone - please convert accordingly. Supported relative date & time units: minutes, hours, days, weeks, months, years.
+
+⚠️ Heads up: If this parameter is specified, you must choose the 'Newest' sort by value. The reason for this is that with this parameter entered, the actor stops scraping reviews as soon as it finds the first review that's older than the specified date. If the sorting is not set to 'Newest', it might encounter a review older than the specified date before it reaches the desired review count and not scrape the desired amount of reviews.
+
+Sort reviews by
+reviewsSort
+Enum
+Optional
+
+Define the order in which reviews should be sorted.
+
+Value options:
+"newest": string
+"mostRelevant": string
+"highestRanking": string
+"lowestRanking": string
+Default value of this property is "newest"
+
+Filter reviews by keywords
+reviewsFilterString
+string
+Optional
+
+If you enter keywords, only reviews containing those keywords will be scraped. Leave it blank to scrape all reviews.
+
+Default value of this property is ""
+
+Reviews origin
+reviewsOrigin
+Enum
+Optional
+
+Select whether you want all reviews (from Google, Tripadvisor, etc.) or only reviews from Google
+
+Value options:
+"all": string
+"google": string
+Default value of this property is "all"
+
+🧛‍♂️ Include reviewers' data
+scrapeReviewsPersonalData
+boolean
+Optional
+
+This setting allows you to get personal data about the reviewer (their ID, name, URL, and photo URL) and about review (ID and URL).
+
+⚠️ Personal data is protected by the GDPR in the European Union and by other regulations around the world. You should not scrape personal data unless you have a legitimate reason to do so. If you're unsure whether your reason is legitimate, consult your lawyers.
+
+Default value of this property is true
+
+Number of additional images to extract ($)
+maxImages
+integer
+Optional
+
+Set the number of images per place you expect to scrape.
+
+Please be aware that the Add-on: additional place details scraped charge applies to each place you scrape for images, as the Actor must access the detail page first. All prices are determined by your subscription plan.
+
+To extract all images, leave this field empty. The higher the number, the slower the search.
+
+🧑‍🎨 Include the image authors
+scrapeImageAuthors
+boolean
+Optional
+
+Include the author name for each image.
+
+⚠️ Enabling this toggle may slow down processing as it requires fetching information for each image individually.
+
+Default value of this property is false
+
+🗺 Country
+countryCode
+Enum
+Optional
+
+Set the country where the data extraction should be carried out, e.g., United States.
+
+Value options:
+"us": string
+"af": string
+"al": string
+"dz": string
+"as": string
+"ad": string
+"ao": string
+"ai": string
+"aq": string
+"ag": string
+"ar": string
+"am": string
+"aw": string
+"au": string
+"at": string
+"az": string
+"bs": string
+"bh": string
+"bd": string
+"bb": string
+"by": string
+"be": string
+"bz": string
+"bj": string
+"bm": string
+"bt": string
+"bo": string
+"ba": string
+"bw": string
+"bv": string
+"br": string
+"io": string
+"bn": string
+"bg": string
+"bf": string
+"bi": string
+"kh": string
+"cm": string
+"ca": string
+"cv": string
+"ky": string
+"cf": string
+"td": string
+"cl": string
+"cn": string
+"cx": string
+"cc": string
+"co": string
+"km": string
+"cg": string
+"cd": string
+"ck": string
+"cr": string
+"ci": string
+"hr": string
+"cu": string
+"cy": string
+"cz": string
+"dk": string
+"dj": string
+"dm": string
+"do": string
+"ec": string
+"eg": string
+"sv": string
+"gq": string
+
+🌇 City
+city
+string
+Optional
+
+Enter the city where the data extraction should be carried out, e.g., Pittsburgh.
+
+⚠️ Do not include State or Country names here.
+
+⚠️ Automatic City polygons may be smaller than expected (e.g., they don't include agglomeration areas). If you need that, set up the location using Country, State, County, City, or Postal code.
+For an even more precise location definition (, head over to 🛰 Custom search area section to create polygon shapes of the areas you want to scrape.
+
+State
+state
+string
+Optional
+
+Set a state where the data extraction should be carried out, e.g., Massachusetts (mainly for the US addresses).
+
+County
+county
+string
+Optional
+
+Set the county where the data extraction should be carried out.
+
+⚠️ Note that county may represent different administrative areas in different countries: a county (e.g., US), regional district (e.g., Canada) or département (e.g., France).
+
+Postal code
+postalCode
+string
+Optional
+
+Set the postal code of the area where the data extraction should be carried out, e.g., 10001.
+
+⚠️ Combine Postal code only with 🗺 Country, never with 🌇 City. You can only input one postal code at a time.
+
+🛰 Custom search area (coordinate order must be: [↕ longitude, ↔ latitude])
+customGeolocation
+object
+Optional
+
+Use this field to define the exact search area if other search area parameters don't work for you. See readme or our guide for details.
+
+Google Maps URLs
+startUrls
+array
+Optional
+
+Max 300 results per search URL. Valid format for URLs contains google.com/maps/. This feature also supports uncommon URL formats such as: google.com?cid=***, goo.gl/maps, and custom place list URL.
+
+🗃 Place IDs
+placeIds
+array
+Optional
+
+List of place IDs. You can add place IDs one by one or upload a list using the Bulk edit option. Place ID has format ChIJreV9aqYWdkgROM_boL6YbwA
+
+Scrape all places
+allPlacesNoSearchAction
+Enum
+Optional
+
+Extract all places visible on the map. Use the Override zoom level parameter to select the level of detail. Higher zoom will scrape more places but will take longer to finish. You can test what place pins are visible with a specific zoom by changing the 16z part of the Google Maps URL.
+
+Value options:
+"all_places_no_search_ocr": string
+"all_places_no_search_mouse": string
+Default value of this property is ""  "
+
+
+
+------- examples for compass/crawler-google-places ----------
+
+
+"
+{
+  "searchStringsArray": [
+    "restaurant"
+  ],
+  "locationQuery": "New York, USA",
+  "maxCrawledPlacesPerSearch": 50,
+  "language": "en",
+  "searchMatching": "all",
+  "placeMinimumStars": "",
+  "website": "allPlaces",
+  "skipClosedPlaces": false,
+  "scrapePlaceDetailPage": false,
+  "scrapeTableReservationProvider": false,
+  "includeWebResults": false,
+  "scrapeDirectories": false,
+  "maxQuestions": 0,
+  "scrapeContacts": false,
+  "maximumLeadsEnrichmentRecords": 0,
+  "maxReviews": 0,
+  "reviewsSort": "newest",
+  "reviewsFilterString": "",
+  "reviewsOrigin": "all",
+  "scrapeReviewsPersonalData": true,
+  "scrapeImageAuthors": false,
+  "allPlacesNoSearchAction": ""
+} "
+
+
+
+
+---------- "xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps" ------------
+
+"Business Type
+business_type
+Enum
+Optional
+
+Select type of business
+
+Value options:
+"All": string
+"Restaurants & Food": string
+"Coffee & Tea Shops": string
+"Bars & Nightlife": string
+"Beauty & Personal Care": string
+"Fitness & Wellness": string
+"Shops & Stores": string
+"Health & Medical": string
+"Other Services": string
+"Real Estate & Housing": string
+"Auto Services": string
+"Education & Childcare": string
+"Pet Services": string
+"Retail & Specialty Shops": string
+Country
+country
+Enum
+Optional
+
+Select the country code
+
+Value options:
+"All": string
+"US": string
+Published after
+last_updated
+string
+Optional
+
+Retrieve only results published after this date (YYYY-MM-DD)
+
+Has Email
+has_email
+boolean
+Optional
+
+Filter only leads with email
+
+Maximum results
+max_results
+integer
+Optional
+
+Maximum number of results to retrieve
+
+Default value of this property is 100"
+
+
+
+-------- examples for xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps ----------
+
+
+"{
+  "business_type": "All",
+  "country": "All",
+  "max_results": 100
+}"
+
+
+
+---------- "xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps"  ---------------
+
+"Business Type
+business_type
+Enum
+Optional
+
+Select type of business
+
+Value options:
+"All": string
+"Restaurants & Food": string
+"Coffee & Tea Shops": string
+"Bars & Nightlife": string
+"Beauty & Personal Care": string
+"Fitness & Wellness": string
+"Shops & Stores": string
+"Health & Medical": string
+"Other Services": string
+"Real Estate & Housing": string
+"Auto Services": string
+"Education & Childcare": string
+"Pet Services": string
+"Retail & Specialty Shops": string
+Opening Date
+opening_date
+Enum
+Optional
+
+Select the expected opening date (Month Year format)
+
+Value options:
+"All": string
+"October 2025": string
+"November 2025": string
+"December 2025": string
+"January 2026": string
+"February 2026": string
+"March 2026": string
+Country
+country
+Enum
+Optional
+
+Select the country code
+
+Value options:
+"All": string
+"US": string
+"GB": string
+"CA": string
+"AU": string
+"DE": string
+"FR": string
+Published after:
+last_updated
+string
+Optional
+
+Select results only published after (YYYY-MM-DD)
+
+Maximum results
+max_results
+integer
+Optional
+
+Maximum number of results to retrieve
+
+Default value of this property is 100"
+
+
+------- examples for xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps ----------
+
+"{
+  "business_type": "All",
+  "opening_date": "All",
+  "country": "All",
+  "max_results": 100
+}"
+
+
+----------------- "apify/google-search-scraper" ----------------------
+
+" Search term(s)
+queries
+string
+Required
+
+Use regular search words or enter Google Search URLs. You can also apply advanced Google search techniques, such as AI site:twitter.com or javascript OR python. You can also define selected search filters as separate fields below (in the Advanced search filters section). Just ensure that your queries do not exceed 32 words to comply with Google Search limits.
+
+Results per page
+resultsPerPage
+integer
+Optional
+
+Specifies the desired number of results per page that is passed to Google Search as the num parameter. However, Google applies its own internal filtering and quality checks, so the actual number of returned results may differ from this value, especially on the first page. To potentially retrieve more results closer to your desired count, consider enabling the "Unfiltered results" option from the "Additional settings" section below, which includes results that Google normally filters out.
+
+Max pages per search
+maxPagesPerQuery
+integer
+Optional
+
+Google AI Mode
+aiMode
+Enum
+Optional
+
+Enable scraping of Google's AI Mode to perform Answer Engine Optimization (AEO), GEO targeting, track brand visibility, and analyze competitors.
+
+This is a premium add-on available only to paying users.
+
+Value options:
+"aiModeOff": string
+"aiModeWithSearchResults": string
+"aiModeOnly": string
+Default value of this property is "aiModeOff"
+
+⏩ Add-on: Extract business leads information - Maximum leads per domain
+maximumLeadsEnrichmentRecords
+integer
+Optional
+
+Enrich your results with detailed contact and company information, including employee names, job titles, emails, phone numbers, LinkedIn profiles, and key company data like industry and number of employees.
+
+This setting allows you to set the maximum number of leads records you want to scrape per each domain found. By default, it's set to 0 which means that no leads information will be scraped.
+
+⚠️ Note that some of the fields contain personal data. GDPR protects personal data in the European Union and by other regulations around the world. You should not scrape personal data unless you have a legitimate reason to do so. If you're unsure whether your use case is legitimate, please consult an attorney.
+
+To keep your leads relevant, we automatically filter out large chains and online platforms (e.g., social media, retail giants, food delivery services).
+
+⚠️ Cost warning: This is a multiplier. Requesting 10 leads for 1,000 domains will attempt to find 10,000 total leads. You are only charged for leads successfully found.
+
+Default value of this property is 0
+
+Leads departments selection
+leadsEnrichmentDepartments
+array
+Optional
+
+You can use this filter to include only specific departments (like Sales, Marketing, or C-Suite). Note: This will only work if the ⏩ Add-on: Extract business leads information - Maximum leads per domain (maximumLeadsEnrichmentRecords) option is enabled. Please note that some job titles are sometimes miscategorized in the wrong departments.
+
+Add-on: Enable paid results (ads) extraction
+focusOnPaidAds
+boolean
+Optional
+
+Enable extraction of paid results (Google Ads). This feature improves ad detection accuracy by using an ad-specialized proxy to perform up to 3 retries for each search query. Best used for queries likely to show ads. An extra cost per search page applies when enabled, regardless of ads found. Pricing depends on your Apify subscription plan.
+
+Default value of this property is false
+
+Country
+countryCode
+Enum
+Optional
+
+Specifies the country used for the search and the Google Search domain (e.g. google.es for Spain). By default, the actor uses United States (google.com).
+
+Value options:
+"af": string
+"al": string
+"dz": string
+"as": string
+"ad": string
+"ao": string
+"ai": string
+"aq": string
+"ag": string
+"ar": string
+"am": string
+"aw": string
+"au": string
+"at": string
+"az": string
+"bs": string
+"bh": string
+"bd": string
+"bb": string
+"by": string
+"be": string
+"bz": string
+"bj": string
+"bm": string
+"bt": string
+"bo": string
+"ba": string
+"bw": string
+"bv": string
+"br": string
+"io": string
+"bn": string
+"bg": string
+"bf": string
+"bi": string
+"kh": string
+"cm": string
+"ca": string
+"cv": string
+"ky": string
+"cf": string
+"td": string
+"cl": string
+"cn": string
+"cx": string
+"cc": string
+"co": string
+"km": string
+"cg": string
+"cd": string
+"ck": string
+"cr": string
+"ci": string
+"hr": string
+"cu": string
+"cy": string
+"cz": string
+"dk": string
+"dj": string
+"dm": string
+"do": string
+"ec": string
+"eg": string
+"sv": string
+"gq": string
+"er": string
+"ee": string
+"et": string
+"fk": string
+"fo": string
+"fj": string
+"fi": string
+"fr": string
+"gf": string
+"pf": string
+"tf": string
+"ga": string
+"gm": string
+"ge": string
+"de": string
+"gh": string
+"gi": string
+"gr": string
+"gl": string
+"gd": string
+"gp": string
+"gu": string
+"gt": string
+"gn": string
+"gw": string
+"gy": string
+"ht": string
+"hm": string
+"va": string
+"hn": string
+"hk": string
+"hu": string
+"is": string
+"in": string
+"id": string
+"ir": string
+"iq": string
+"ie": string
+"il": string
+"it": string
+"jm": string
+"jp": string
+"jo": string
+"kz": string
+"ke": string
+"ki": string
+"kp": string
+"kr": string
+"kw": string
+"kg": string
+"la": string
+"lv": string
+"lb": string
+"ls": string
+"lr": string
+"ly": string
+"li": string
+"lt": string
+"lu": string
+"mo": string
+"mk": string
+"mg": string
+"mw": string
+"my": string
+"mv": string
+"ml": string
+"mt": string
+"mh": string
+"mq": string
+"mr": string
+"mu": string
+"yt": string
+"mx": string
+"fm": string
+"md": string
+"mc": string
+"mn": string
+"ms": string
+"ma": string
+"mz": string
+"mm": string
+"na": string
+"nr": string
+"np": string
+"nl": string
+"an": string
+"nc": string
+"nz": string
+"ni": string
+"ne": string
+"ng": string
+"nu": string
+"nf": string
+"mp": string
+"no": string
+"om": string
+"pk": string
+"pw": string
+"ps": string
+"pa": string
+"pg": string
+"py": string
+"pe": string
+"ph": string
+"pn": string
+"pl": string
+"pt": string
+"pr": string
+"qa": string
+"re": string
+"ro": string
+"ru": string
+"rw": string
+"sh": string
+"kn": string
+"lc": string
+"pm": string
+"vc": string
+"ws": string
+"sm": string
+"st": string
+"sa": string
+"sn": string
+"cs": string
+"sc": string
+"sl": string
+"sg": string
+"sk": string
+"si": string
+"sb": string
+"so": string
+"za": string
+"gs": string
+"es": string
+"lk": string
+"sd": string
+"sr": string
+"sj": string
+"sz": string
+"se": string
+"ch": string
+"sy": string
+"tw": string
+"tj": string
+"tz": string
+"th": string
+"tl": string
+"tg": string
+"tk": string
+"to": string
+"tt": string
+"tn": string
+"tr": string
+"tm": string
+"tc": string
+"tv": string
+"ug": string
+"ua": string
+"ae": string
+"gb": string
+"us": string
+"um": string
+"uy": string
+"uz": string
+"vu": string
+"ve": string
+"vn": string
+"vg": string
+"vi": string
+"wf": string
+"eh": string
+"ye": string
+"zm": string
+"zw": string
+Search language
+searchLanguage
+Enum
+Optional
+
+Restricts search results to pages in a specific language. For example, choosing 'German' results in pages only in German. Passed to Google Search as the lr URL query parameter. Read more here.
+
+Value options:
+"ar": string
+"bg": string
+"ca": string
+"cs": string
+"da": string
+"de": string
+"el": string
+"en": string
+"es": string
+"et": string
+"fi": string
+"fr": string
+"hr": string
+"hu": string
+"id": string
+"is": string
+"it": string
+"iw": string
+"ja": string
+"ko": string
+"lt": string
+"lv": string
+"nl": string
+"no": string
+"pl": string
+"pt": string
+"ro": string
+"ru": string
+"sk": string
+"sl": string
+"sr": string
+"sv": string
+"tr": string
+"zh-CN": string
+"zh-TW": string
+Default value of this property is ""
+
+Interface Language
+languageCode
+Enum
+Optional
+
+Language of the Google Search interface (menus, buttons, etc. - not the search results themselves). Passed to Google Search as the hl URL query parameter. From Google Reference: You can use the hl request parameter to identify the language of your graphical interface. The hl parameter value may affect search results, especially on international queries when language restriction (using the lr parameter) is not explicitly specified. Read more here.
+
+Value options:
+"af": string
+"sq": string
+"sm": string
+"ar": string
+"az": string
+"eu": string
+"be": string
+"bn": string
+"bh": string
+"bs": string
+"bg": string
+"ca": string
+"zh-CN": string
+"zh-TW": string
+"hr": string
+"cs": string
+"da": string
+"nl": string
+"en": string
+"eo": string
+"et": string
+"fo": string
+"fi": string
+"fr": string
+"fy": string
+"gl": string
+"ka": string
+"de": string
+"el": string
+"gu": string
+"iw": string
+"hi": string
+"hu": string
+"is": string
+"id": string
+"ia": string
+"ga": string
+"it": string
+"ja": string
+"jw": string
+"kn": string
+"ko": string
+"la": string
+"lv": string
+"lt": string
+"mk": string
+"ms": string
+"ml": string
+"mt": string
+"mr": string
+"ne": string
+"no": string
+"nn": string
+"oc": string
+"fa": string
+"pl": string
+"pt-BR": string
+"pt-PT": string
+"pa": string
+"ro": string
+"ru": string
+"gd": string
+"sr": string
+"si": string
+"sk": string
+"sl": string
+"es": string
+"su": string
+"sw": string
+"sv": string
+"tl": string
+"ta": string
+"te": string
+"th": string
+"ti": string
+"tr": string
+"uk": string
+"ur": string
+"uz": string
+"vi": string
+"cy": string
+"xh": string
+"zu": string
+Default value of this property is ""
+
+Exact location (Google UULE parameter)
+locationUule
+string
+Optional
+
+The code for the exact location for the Google search. It's passed to Google Search as the uule URL query parameter. You can use the UULE code generator. Learn more about emulating local search.
+
+Force exact match
+forceExactMatch
+boolean
+Optional
+
+If checked, the scraper will search for the exact phrase in the query. This is done by wrapping the query in quotes. Note that this may return fewer results. Also note that if you're using operators such as OR or AND, the whole query will be wrapped in quotes, such as "Windows AND macOS". If you want to search for queries such as "Windows" AND "macOS", you need to specify them directly in the queries field.
+
+Default value of this property is false
+
+Site
+site
+string
+Optional
+
+Limits the search to a specific site, such as: site:example.com. Note that the site filter takes precedence over the relatedToSite filter. If both filters are set, the relatedToSite filter will be ignored and not added to the search queries.
+
+Related to site
+relatedToSite
+string
+Optional
+
+Filters pages related to a specific site, such as: related:example.com. Note that the site filter takes precedence over the relatedToSite filter. If both filters are set, the relatedToSite filter will be ignored and not added to the search queries.
+
+Words in title
+wordsInTitle
+array
+Optional
+
+Filters pages with specific words in the title. The scraper uses the intitle: operator, even for multiple words (e.g. recipe site:allrecipes.com intitle:"easy apple" intitle:pie). There's also a allintitle: operator available, but it's problematic when combined with other search filters, so the scraper avoids using it. If you need to use the allintitle: operator specifically, you can include it in your custom queries from the queries field.
+
+Default value of this property is []
+
+Words in text
+wordsInText
+array
+Optional
+
+Filters pages with specific words in the text. The scraper uses the intext: operator, even for multiple words (e.g. cartoon site:wikipedia.com intext:cat intext:mouse). There's also a allintext: operator available, but it's problematic when combined with other search filters, so the scraper avoids using it. If you need to use the allintext: operator specifically, you can include it in your custom queries from the queries field.
+
+Default value of this property is []
+
+Words in URL
+wordsInUrl
+array
+Optional
+
+Filters pages with specific words in the URL. The scraper uses the inurl: operator, even for multiple words (e.g. recipe site:allrecipes.com inurl:apple inurl:pie). There's also a allinurl: operator available, but it's problematic when combined with other search filters, so the scraper avoids using it. If you need to use the allinurl: operator specifically, you can include it in your custom queries from the queries field.
+
+Default value of this property is []
+
+Quick date range
+quickDateRange
+string
+Optional
+
+Filters results from a specific date range. d[number] specifies the number of past days (e.g. the past 10 days can be written as d10). The same applies to hours, weeks, months, and years: h[number], w[number], m[number], y[number]. Example for the past year: 'y1' or even 'y'. The value is passed to Google Search using the tbs URL query parameter, prefixed with qdr:. You should avoid combining this filter with the beforeDate and afterDate filters to prevent conflicts.
+
+Before date
+beforeDate
+string
+Optional
+
+Filters results from before the specified date. Either absolute date (e.g. 2024-05-03) or relative date from now into the past (e.g. 8 days, 3 months). Absolute time is always interpreted in the UTC timezone, not your local timezone - please convert accordingly. Supported relative date & time units: days, weeks, months, years. You should avoid combining this filter with the quickDateRange filter to prevent conflicts.
+
+After date
+afterDate
+string
+Optional
+
+Filters results from after the specified date. Either absolute date (e.g. 2024-05-03) or relative date from now into the past (e.g. 8 days, 3 months). Absolute time is always interpreted in the UTC timezone, not your local timezone - please convert accordingly. Supported relative date & time units: days, weeks, months, years. You should avoid combining this filter with the quickDateRange filter to prevent conflicts.
+
+File types
+fileTypes
+array
+Optional
+
+Filters results of specific file types using the filetype: operator, such as filetype:pdf. You can select multiple file types as well. They will be combined with the OR operator, for example: filetype:doc OR filetype:txt. If you need to use a file type that is not in the list (such as a source code file type), you can include it in your custom queries from the queries field, using the filetype: operator.
+
+Mobile results
+mobileResults
+boolean
+Optional
+
+If checked the scraper will return results for mobile version of Google search. Otherwise desktop results are returned.
+
+Default value of this property is false
+
+Unfiltered results
+includeUnfilteredResults
+boolean
+Optional
+
+If checked the lower quality results that Google normally filters out will be included.
+
+Default value of this property is false
+
+Save HTML to dataset
+saveHtml
+boolean
+Optional
+
+If checked the HTML of the Google Search results pages will be stored to the default dataset, under the html property. This is useful if you need to process the HTML, but it makes the dataset large.
+
+Default value of this property is false
+
+Save HTML to key-value store
+saveHtmlToKeyValueStore
+boolean
+Optional
+
+If checked the HTML of the Google Search results pages will be stored to the default key-value store and links to the files stored to the dataset under the htmlSnapshotUrl property. This is useful for debugging since you can easily view the pages in the browser. However, the use of this feature may slow down the Actor.
+
+Default value of this property is true
+
+Include icon image data (base64)
+includeIcons
+boolean
+Optional
+
+If checked all of the results (organicResults, paidResults, suggestedResults) will contain Base64-encoded icon image data if found.
+
+Default value of this property is false"
+
+
+---------- examples for apify/google-search-scraper -------------
+
+
+"{
+  "queries": "javascript\ntypescript\npython",
+  "resultsPerPage": 100,
+  "maxPagesPerQuery": 1,
+  "aiMode": "aiModeOff",
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false,
+  "searchLanguage": "",
+  "languageCode": "",
+  "forceExactMatch": false,
+  "wordsInTitle": [],
+  "wordsInText": [],
+  "wordsInUrl": [],
+  "mobileResults": false,
+  "includeUnfilteredResults": false,
+  "saveHtml": false,
+  "saveHtmlToKeyValueStore": true,
+  "includeIcons": false
+}"
+
+
+
+
+-------------- "apimaestro/linkedin-jobs-scraper-api" -----------------------
+
+
+"Keywords
+keywords
+string
+Required
+
+Search keywords for jobs
+
+Default value of this property is "engineer"
+
+Country name or City name or GeoID
+location
+string
+Required
+
+location (e.g.,United States)
+
+Default value of this property is "United States"
+
+Page Number
+page_number
+integer
+Optional
+
+Page number for pagination (starts from 1)
+
+Default value of this property is 1
+
+Workplace Type
+remote
+Enum
+Optional
+
+Filter by workplace type
+
+Value options:
+"onsite": string
+"remote": string
+"hybrid": string
+Sort Order
+sort
+Enum
+Optional
+
+Sort order for job listings
+
+Value options:
+"relevant": string
+"recent": string
+Posted time range
+date_posted
+Enum
+Optional
+
+Show results on Past month/week/day
+
+Value options:
+"month": string
+"week": string
+"day": string
+Experience Level
+experienceLevel
+Enum
+Optional
+
+Filter by experience level
+
+Value options:
+"internship": string
+"entry": string
+"associate": string
+"mid_senior": string
+"director": string
+"executive": string
+Easy Apply Only
+easy_apply
+Enum
+Optional
+
+Show only LinkedIn Easy Apply jobs
+
+Value options:
+"true": string
+"false": string
+Under 10 Applicants
+under_10_applicants
+Enum
+Optional
+
+Show only jobs with less than 10 applicants
+
+Value options:
+"true": string
+"false": string
+Result limit
+limit
+integer
+Optional
+
+Optional: Limit the number of results (1-100)
+
+Default value of this property is 100"
+
+
+----------- examples for apimaestro/linkedin-jobs-scraper-api ------------------ 
+
+
+"{
+  "keywords": "engineer",
+  "location": "United States",
+  "page_number": 1,
+  "limit": 100
+}"
+
+
+
+
+
+-------------  "microworlds/leads-generator" -------------------------
+
+
+"Maximum number of results. Can pull up to 50k leads per run
+max_result
+integer
+Optional
+
+Maximum number of results. Can pull up to 50k leads per run
+
+Include any of these job titles. E.g., marketing, sales, manager, etc.
+contact_job_titles
+array
+Optional
+
+Include any of these job titles. E.g., marketing, sales, manager, etc.
+
+Exclude these job titles. E.g., marketing, sales, manager, etc.
+contact_job_not_titles
+array
+Optional
+
+Exclude these job titles. E.g., marketing, sales, manager, etc.
+
+Management Level
+contact_levels
+array
+Optional
+
+Management Level
+
+Email Status
+email_status
+array
+Optional
+
+Email status of prospect
+
+Number of employees. E.g., 1-10, 201-500, etc
+company_num_employees_range
+array
+Optional
+
+Number of employees. E.g., 1-10, 201-500, etc
+
+Country of company's headquarters. E.g. United States, Germany, France, etc.
+company_locations_country
+array
+Optional
+
+Country of company's headquarters. E.g. United States, Germany, France, etc.
+
+City of company's headquarters (optional). E.g. New York, Dallas, Paris, etc.
+company_locations_city
+array
+Optional
+
+City of company's headquarters (optional). E.g. New York, Dallas, Paris, etc.
+
+Country of company's headquarters is not here E.g. United States, Germany, France, etc.
+company_not_locations_country
+array
+Optional
+
+Country of company's headquarters is not here E.g. United States, Germany, France, etc.
+
+City of company's headquarters is not in these locations (optional). E.g. New York, Dallas, Paris, etc.
+company_not_locations_city
+array
+Optional
+
+City of company's headquarters is not in these locations (optional). E.g. New York, Dallas, Paris, etc.
+
+Include any of these industries
+company_industry
+array
+Optional
+
+Include any of these industries
+
+Include these keywords. E.g. manufacturing, roofing, plumbing services
+keywords
+array
+Optional
+
+Include these keywords. E.g. manufacturing, roofing, plumbing services
+
+Exclude these keywords. E.g. manufacturing, roofing, plumbing services
+not_keywords
+array
+Optional
+
+Exclude these keywords. E.g. manufacturing, roofing, plumbing services
+
+Country of prospects. E.g. United States, Germany, France, etc.
+contact_location_country
+array
+Optional
+
+Country of prospects. E.g. United States, Germany, France, etc.
+
+City of prospects (optional). E.g. New York, Dallas, Paris, etc.
+contact_location_city
+array
+Optional
+
+City of prospects (optional). E.g. New York, Dallas, Paris, etc.
+
+Country of prospects are not here E.g. United States, Germany, France, etc.
+contact_not_location_country
+array
+Optional
+
+Country of prospects are not here E.g. United States, Germany, France, etc.
+
+City of prospects are not here (optional). E.g. New York, Dallas, Paris, etc.
+contact_not_location_city
+array
+Optional
+
+City of prospects are not here (optional). E.g. New York, Dallas, Paris, etc.
+
+Minimum revenue
+min_revenue
+integer
+Optional
+
+Minimum revenue
+
+Maximum revenue
+max_revenue
+integer
+Optional
+
+Maximum revenue"
+
+
+
+--------------- examples for microworlds/leads-generator --------------------
+
+
+"{
+  "max_result": 1000,
+  "email_status": [
+    "verified"
+  ]
+}"
+
+
+
+------------------- "misceres/indeed-scraper" -----------------
+
+
+"Positions/keywords for search
+position
+string
+Optional
+
+Any combination of positions or keywords for search. If Start URLs are used, search position is disabled.
+
+Country for search
+country
+Enum
+Optional
+
+Country for job search
+
+Value options:
+"AQ": string
+"AR": string
+"AU": string
+"AT": string
+"BH": string
+"BE": string
+"BR": string
+"CA": string
+"CL": string
+"CN": string
+"CO": string
+"CR": string
+"CZ": string
+"DK": string
+"EC": string
+"EG": string
+"FI": string
+"FR": string
+"DE": string
+"GR": string
+"HK": string
+"HU": string
+"IN": string
+"ID": string
+"IE": string
+"IL": string
+"IT": string
+"JP": string
+"KW": string
+"LU": string
+"MX": string
+"MA": string
+"NL": string
+"NZ": string
+"NG": string
+"NO": string
+"OM": string
+"PK": string
+"PA": string
+"PE": string
+"PH": string
+"PL": string
+"PT": string
+"QA": string
+"RO": string
+"SA": string
+"SG": string
+"ZA": string
+"KR": string
+"ES": string
+"SE": string
+"CH": string
+"TW": string
+"TH": string
+"TR": string
+"UA": string
+"AE": string
+"GB": string
+"US": string
+"UY": string
+"VE": string
+"VN": string
+Default value of this property is "US"
+
+Location for search
+location
+string
+Optional
+
+Any combination of city, zip code or locality for search
+
+Max items
+maxItems
+integer
+Optional
+
+Limit of detail/product pages to be scraped
+
+Scrape company details
+parseCompanyDetails
+boolean
+Optional
+
+If true, will also navigate to company page of each job posting, to scrape company info not available directly on job posting page
+
+Default value of this property is false
+
+Save Only Unique Items
+saveOnlyUniqueItems
+boolean
+Optional
+
+if true, only unique items will be scraped
+
+Default value of this property is true
+
+Follow redirects for apply link
+followApplyRedirects
+boolean
+Optional
+
+if true, will follow redirects of Indeed's externalApplyLink and output the final one
+
+Default value of this property is false
+
+Start URLs
+startUrls
+array
+Optional
+
+List of URLs that will be scraped or crawled. Can be main website URL, category/search URLs, company jobs URL (in the format of https://www.indeed.com/cmp/Google/jobs) or detail/product URLs. Using this disables search.
+
+Max items per url
+maxItemsPerSearch
+integer
+Optional
+
+Limit of detail/product pages to be scraped per URL in startUrls input field."
+
+
+
+-------------------- examples for misceres/indeed-scraper --------------
+
+
+"{
+  "position": "web developer",
+  "country": "US",
+  "location": "San Francisco",
+  "maxItems": 50,
+  "parseCompanyDetails": false,
+  "saveOnlyUniqueItems": true,
+  "followApplyRedirects": false
+}"
+
+
+
+ ------------------  "curious_coder/linkedin-jobs-scraper"  -------------------------
+
+
+ "Linkedin jobs search URLs
+urls
+array
+Required
+
+Go to linkedin jobs search page on incognito window (to access public version), search with required filters and once you are done, copy the full URL from address bar and pass it here. You can pass multiple search URLs
+
+Scrape company details
+scrapeCompany
+boolean
+Optional
+
+This will require additional scraping requests for each job record and take longer to scrape
+
+Default value of this property is true
+
+Number of jobs needed
+count
+integer
+Optional
+
+Limit number of jobs scraped"
+
+
+------------ examples for curious_coder/linkedin-jobs-scraper --------------------
+
+
+"{
+  "urls": [
+    "https://www.linkedin.com/jobs/search/?position=1&pageNum=0"
+  ],
+  "scrapeCompany": true,
+  "count": 100
+}"
+
+
+
+----------------   "apimaestro/linkedin-posts-search-scraper-no-cookies" --------------------
+
+"Search Keyword
+keyword
+string
+Required
+
+Keyword or phrase to search for in LinkedIn posts. Use double quotes for exact match (e.g., "hiring" OR "growth")
+
+Default value of this property is "coding"
+
+Sort Type
+sort_type
+Enum
+Optional
+
+Sort results by relevance or date posted
+
+Value options:
+"relevance": string
+"date_posted": string
+Default value of this property is "relevance"
+
+Page Number
+page_number
+integer
+Optional
+
+Page number for pagination
+
+Default value of this property is 1
+
+Date Filter
+date_filter
+Enum
+Optional
+
+Filter posts by date range
+
+Value options:
+"past-24h": string
+"past-week": string
+"past-month": string
+Default value of this property is ""
+
+Result limit
+limit
+integer
+Optional
+
+Optional: Limit the number of results per page (1-50)
+
+Default value of this property is 50
+
+Company URNs (e.g: 1441,1035)
+company_urns
+string
+Optional
+
+Filter posts by company URNs (comma-separated, e.g., '1441,1035'). If you don't know the company's urn, you can get from our company_details actor or from post search url
+
+Author Company URNs (e.g: 1035,1441)
+author_company_urns
+string
+Optional
+
+Filter posts by authors from specific companies (comma-separated, e.g., '1035,1441'). If you don't know the company's urn, you can get from our company_details actor
+
+Author Industry URNs (e.g: 43,4)
+author_industry_urns
+string
+Optional
+
+Filter posts by authors from specific industries (comma-separated, e.g., '43,4'). Industry URNs can be found in url search page after authorIndustry=
+
+Author Job Title (e.g: software engineer)
+author_job_title
+string
+Optional
+
+Filter posts by authors with specific job titles (e.g., 'software engineer', 'data scientist', 'CEO')
+
+Member URNs (e.g: ACoAAAEkwwAB9KEc2TrQgOLEQ-vzRyZeCDyc6DQ,ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc)
+member_urns
+string
+Optional
+
+Filter posts by specific LinkedIn members (comma-separated member URNs, e.g., 'ACoAAA8BYqEBCGLg_vT_ca6mMEqkpp9nVffJ3hc,ACoAAAN_ns4B726S_9VIi12uNOrXqJcNVgcnd_Q'). Member URNs can be found in url search page after fromMember=
+
+Total Posts to Scrape (if set, it will override manual pagination settings)
+total_posts
+integer
+Optional
+
+Enable automatic pagination: Set the total number of posts to scrape. This will override manual pagination settings."
+
+
+
+-------------- examples for apimaestro/linkedin-posts-search-scraper-no-cookies ------------------
+
+"{
+  "keyword": "coding",
+  "sort_type": "relevance",
+  "page_number": 1,
+  "date_filter": "",
+  "limit": 50
+}"
+
+
+
+--------------------   "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies" ----------------------
+
+
+"Post URLs or IDs
+postIds
+array
+Required
+
+List of LinkedIn post identifiers. You can use any of these formats:
+
+Numeric post IDs (e.g., '7289521182721093633')
+Activity URLs (e.g., 'https://www.linkedin.com/posts/satyanadella_mayo-clinic-accelerates-personalized-medicine-activity-7285003244957773826-TrmI')
+Full post URLs (e.g., 'https://www.linkedin.com/posts/ajjames_why-hasnt-the-us-created-an-lvmh-style-luxury-activity-7302346926123798528-dMnz')
+Comma-separated values will be split automatically
+Page Number
+page_number
+integer
+Optional
+
+Page number for pagination (starts from 1)
+
+Default value of this property is 1
+
+Sort order
+sortOrder
+Enum
+Optional
+
+How comments should be sorted
+
+Value options:
+"most recent": string
+"most relevant": string
+Default value of this property is "most recent"
+
+Result limit per post
+limit
+integer
+Optional
+
+Optional: Limit the number of comments returned per post (1-100)
+
+Default value of this property is 100"
+
+
+-------- examples for apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies ---------------
+
+"{
+  "postIds": [
+    "7289521182721093633",
+    "https://www.linkedin.com/posts/satyanadella_big-day-for-microsoft-365-copilot-im-really-activity-7320867199693246465-BAA0/"
+  ],
+  "page_number": 1,
+  "sortOrder": "most recent",
+  "limit": 100
+}"
+
+
+
+------------------- "apimaestro/linkedin-profile-batch-scraper-no-cookies-required" --------------------
+
+"Profile Usernames or URL
+usernames
+array
+Required
+
+List of LinkedIn profile identifiers. You can use either: -Usernames (e.g., 'neal-mohan') -profile URLs (e.g., 'https://www.linkedin.com/in/neal-mohan')
+
+Default value of this property is ["neal-mohan"]
+
+Search for Email
+includeEmail
+boolean
+Optional
+
+Whether to include email address in the profile data extraction if available
+
+Default value of this property is false"
+
+
+------------- examples for apimaestro/linkedin-profile-batch-scraper-no-cookies-required --------------------
+
+
+"{
+  "usernames": [
+    "satyanadella",
+    "https://www.linkedin.com/in/neal-mohan",
+    "linkedin.com/in/mangabeira"
+  ],
+  "includeEmail": false
+}"
+
+
+------------- "misceres/indeed-scraper" ------------------------
+
+
+"Positions/keywords for search
+position
+string
+Optional
+
+Any combination of positions or keywords for search. If Start URLs are used, search position is disabled.
+
+Country for search
+country
+Enum
+Optional
+
+Country for job search
+
+Value options:
+"AQ": string
+"AR": string
+"AU": string
+"AT": string
+"BH": string
+"BE": string
+"BR": string
+"CA": string
+"CL": string
+"CN": string
+"CO": string
+"CR": string
+"CZ": string
+"DK": string
+"EC": string
+"EG": string
+"FI": string
+"FR": string
+"DE": string
+"GR": string
+"HK": string
+"HU": string
+"IN": string
+"ID": string
+"IE": string
+"IL": string
+"IT": string
+"JP": string
+"KW": string
+"LU": string
+"MX": string
+"MA": string
+"NL": string
+"NZ": string
+"NG": string
+"NO": string
+"OM": string
+"PK": string
+"PA": string
+"PE": string
+"PH": string
+"PL": string
+"PT": string
+"QA": string
+"RO": string
+"SA": string
+"SG": string
+"ZA": string
+"KR": string
+"ES": string
+"SE": string
+"CH": string
+"TW": string
+"TH": string
+"TR": string
+"UA": string
+"AE": string
+"GB": string
+"US": string
+"UY": string
+"VE": string
+"VN": string
+Default value of this property is "US"
+
+Location for search
+location
+string
+Optional
+
+Any combination of city, zip code or locality for search
+
+Max items
+maxItems
+integer
+Optional
+
+Limit of detail/product pages to be scraped
+
+Scrape company details
+parseCompanyDetails
+boolean
+Optional
+
+If true, will also navigate to company page of each job posting, to scrape company info not available directly on job posting page
+
+Default value of this property is false
+
+Save Only Unique Items
+saveOnlyUniqueItems
+boolean
+Optional
+
+if true, only unique items will be scraped
+
+Default value of this property is true
+
+Follow redirects for apply link
+followApplyRedirects
+boolean
+Optional
+
+if true, will follow redirects of Indeed's externalApplyLink and output the final one
+
+Default value of this property is false
+
+Start URLs
+startUrls
+array
+Optional
+
+List of URLs that will be scraped or crawled. Can be main website URL, category/search URLs, company jobs URL (in the format of https://www.indeed.com/cmp/Google/jobs) or detail/product URLs. Using this disables search.
+
+Max items per url
+maxItemsPerSearch
+integer
+Optional
+
+Limit of detail/product pages to be scraped per URL in startUrls input field."
+
+
+------------ examples for misceres/indeed-scraper -----------------------
+
+
+"{
+  "position": "web developer",
+  "country": "US",
+  "location": "San Francisco",
+  "maxItems": 50,
+  "parseCompanyDetails": false,
+  "saveOnlyUniqueItems": true,
+  "followApplyRedirects": false
+}"
+
+
+
+
+------------------------  "borderline/indeed-scraper" ---------------------------
+
+
+"🗺️ Country
+country
+Enum
+Optional
+
+Select country (default is US based) Enhance accuracy by selecting the associated country (e.g., 'fr' for French jobs on fr.indeed.com). Data is drawn directly from country-specific indeed.com platforms, ensuring relevant outcomes for your location.
+
+Value options:
+"ar": string
+"au": string
+"at": string
+"bh": string
+"be": string
+"br": string
+"ca": string
+"cl": string
+"cn": string
+"co": string
+"cz": string
+"dk": string
+"fi": string
+"fr": string
+"de": string
+"gr": string
+"hk": string
+"hu": string
+"in": string
+"id": string
+"ie": string
+"il": string
+"it": string
+"jp": string
+"kw": string
+"lu": string
+"my": string
+"mx": string
+"ma": string
+"nl": string
+"nz": string
+"no": string
+"om": string
+"pe": string
+"ph": string
+"pl": string
+"pt": string
+"qa": string
+"ro": string
+"ru": string
+"sa": string
+"sg": string
+"za": string
+"kr": string
+"es": string
+"se": string
+"ch": string
+"tw": string
+"tr": string
+"ua": string
+"ae": string
+"uk": string
+"us": string
+"ve": string
+"vn": string
+🔎 Query
+query
+string
+Optional
+
+Enter your query
+
+🌎 Location (city , state , zip code or 'remote')
+location
+string
+Optional
+
+Specify city, state, zip, or 'remote' positions. (For better accuracy, pair location with the relevant country. E.g., Paris, set country to 'France' for precise results.)
+
+🔢 Max rows (listings)
+maxRows
+integer
+Optional
+
+Enter max rows (listings) to get)
+
+📏 Radius
+radius
+Enum
+Optional
+
+Enter radius (km or miles depending on country)
+
+Value options:
+"0": string
+"5": string
+"10": string
+"15": string
+"25": string
+"35": string
+"50": string
+"100": string
+🏠 Remote
+remote
+Enum
+Optional
+
+Select if you want to get remote or hybrid work
+
+Value options:
+"remote": string
+"hybrid": string
+🧑‍🎓 Job level
+level
+Enum
+Optional
+
+Select job level
+
+Value options:
+"entry_level": string
+"mid_level": string
+"senior_level": string
+📑 Sort
+sort
+Enum
+Optional
+
+Select sort
+
+Value options:
+"relevance": string
+"date": string
+📝 Job type
+jobType
+Enum
+Optional
+
+Select job type
+
+Value options:
+"fulltime": string
+"parttime": string
+"contract": string
+"internship": string
+"temporary": string
+"commission": string
+📅 From days
+fromDays
+Enum
+Optional
+
+Number of days since a job was published
+
+Value options:
+"1": string
+"3": string
+"7": string
+"14": string
+👤 Posted by
+postedBy
+Enum
+Optional
+
+Select whether you wish to receive only job offers published by employers or recruitment agencies (leave blank for both).
+
+Value options:
+"employer": string
+"staffing_agency": string
+Start URLs
+urls
+array
+Optional
+
+List of URLs to start with
+
+Max rows per URL
+maxRowsPerUrl
+integer
+Optional
+
+Maximum number of rows to extract per URL
+
+🧹 Save only unique jobs
+enableUniqueJobs
+boolean
+Optional
+
+Set this to true to keep only unique jobs (duplicates will be skipped).
+Set this to false to save all jobs until the maximum number of rows is reached or the last page is scraped."
+
+
+------------------- examples for borderline/indeed-scraper ---------------------
+
+
+"{
+  "country": "us",
+  "query": "Analyst",
+  "location": "New York",
+  "maxRows": 10000,
+  "remote": "remote",
+  "level": "entry_level",
+  "sort": "relevance",
+  "jobType": "fulltime",
+  "fromDays": "14",
+  "postedBy": "employer",
+  "urls": [
+    "https://indeed.com/cmp/google",
+    "https://www.indeed.com/jobs?q=engineer&l=San+Francisco&sc=0kf%3Afcckey%28b1f359487c26ba41%29%3B"
+  ],
+  "maxRowsPerUrl": 100
+}"
+
+
+
+
+--------------------   "valig/indeed-jobs-scraper" ------------------------
+
+
+"Country
+country
+Enum
+Optional
+
+Value options:
+"ar": string
+"au": string
+"at": string
+"bh": string
+"be": string
+"br": string
+"ca": string
+"cl": string
+"cn": string
+"co": string
+"cr": string
+"cz": string
+"dk": string
+"ec": string
+"eg": string
+"fi": string
+"fr": string
+"de": string
+"gr": string
+"hk": string
+"hu": string
+"in": string
+"id": string
+"ie": string
+"il": string
+"it": string
+"jp": string
+"kw": string
+"lu": string
+"my": string
+"mx": string
+"ma": string
+"nl": string
+"nz": string
+"ng": string
+"no": string
+"om": string
+"pk": string
+"pa": string
+"pe": string
+"ph": string
+"pl": string
+"pt": string
+"qa": string
+"ro": string
+"sa": string
+"sg": string
+"za": string
+"kr": string
+"es": string
+"se": string
+"ch": string
+"tw": string
+"th": string
+"tr": string
+"ua": string
+"ae": string
+"uk": string
+"us": string
+"uy": string
+"ve": string
+"vn": string
+Default value of this property is "us"
+
+Job title
+title
+string
+Optional
+
+Job title, keywords, or company
+
+Job location
+location
+string
+Optional
+
+City, state, zip code, or "remote"
+
+Results limit
+limit
+integer
+Optional
+
+Maximum results count
+
+Default value of this property is 100
+
+Date posted
+datePosted
+Enum
+Optional
+
+Value options:
+"1": string
+"3": string
+"7": string
+"14": string"
+
+
+---------------- examples for valig/indeed-jobs-scraper -------------------
+
+
+"{
+  "country": "us",
+  "title": "Web developer",
+  "location": "New York",
+  "limit": 100,
+  "datePosted": "7"
+}"
+

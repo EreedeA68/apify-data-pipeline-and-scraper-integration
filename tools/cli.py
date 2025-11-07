@@ -139,15 +139,14 @@ def _find_params_keys(obj: Any, keys: set[str]) -> None:
 
 
 def cmd_validate_inputs(args: argparse.Namespace) -> int:
-    """Validate that jobs.json references params_key entries present in the bundle."""
+    """Validate that jobs.json references per-job input files (params_file).
+
+    This enforces the per-file inputs workflow. If any job still uses
+    `params_key` the validator will report them and return non-zero so they
+    can be migrated to `params_file` pointing at `tests/inputs/<key>.json`.
+    """
     if args.use_archived:
         return run_archived('validate_inputs', [])
-
-    bundle_path = INPUTS_DIR / 'inputs_bundle.json'
-    if not bundle_path.exists():
-        print('Bundle not found. Run merge-inputs first.')
-        return 3
-    bundle = _load_json(bundle_path)
 
     jobs_path = REPO_ROOT / 'jobs.json'
     if not jobs_path.exists():
@@ -155,17 +154,38 @@ def cmd_validate_inputs(args: argparse.Namespace) -> int:
         return 4
 
     jobs = _load_json(jobs_path)
-    found_keys: set[str] = set()
-    _find_params_keys(jobs, found_keys)
+    missing_files: list[tuple[str, str]] = []
+    params_key_entries: list[tuple[str, str]] = []
 
-    missing = [k for k in sorted(found_keys) if k not in bundle]
-    if missing:
-        print('Missing params_key entries in bundle:')
-        for k in missing:
-            print(' -', k)
+    for job_name, job in (jobs.items() if isinstance(jobs, dict) else []):
+        if isinstance(job, dict):
+            if 'params_file' in job:
+                p = Path(job['params_file'])
+                if not p.is_absolute():
+                    p = REPO_ROOT / job['params_file']
+                if not p.exists():
+                    missing_files.append((job_name, str(p)))
+            elif 'params_key' in job:
+                params_key_entries.append((job_name, str(job.get('params_key'))))
+            else:
+                missing_files.append((job_name, 'no params_file specified'))
+        else:
+            missing_files.append((str(job_name), 'invalid job entry (not an object)'))
+
+    if params_key_entries:
+        print('Found jobs using legacy "params_key". Migrate them to "params_file":')
+        for j, k in params_key_entries:
+            print(' -', j, '->', k)
+        print('Please run your migration or update jobs.json to use per-file inputs (tests/inputs/*.json).')
+        return 6
+
+    if missing_files:
+        print('Jobs referencing missing or invalid input files:')
+        for j, p in missing_files:
+            print(' -', j, '->', p)
         return 5
 
-    print('All params_key entries present in bundle.')
+    print('All jobs reference valid per-job input files.')
     return 0
 
 

@@ -53,7 +53,7 @@ def main():
     # --- 'listen' command ---
     listen_parser = subparsers.add_parser("listen", help="Run an actor and listen to its events in real-time.")
     listen_parser.add_argument("actor_id", help="The ID of the actor to run.")
-    listen_parser.add_params = listen_parser.add_argument("input_json", help="Path to the input JSON file for the actor run.")
+    listen_parser.add_argument("input_json", help="Path to the input JSON file for the actor run.")
     
     # --- 'create-webhook' command ---
     wh_parser = subparsers.add_parser("create-webhook", help="Create a webhook for an actor.")
@@ -120,43 +120,14 @@ if __name__ == "__main__":
                     actor_id = job.get('actor_id')
                     params_file = job.get('params_file')
                     run_input = None
-                    if params_file:
-                        if not actor_id or not params_file:
-                            print(f"❌ Error: Job '{job_name}' must contain 'actor_id' and 'params_file' fields.", file=sys.stderr)
-                            sys.exit(1)
+                    # Enforce per-job input files. Do not support bundle/params_key.
+                    if not actor_id or not params_file:
+                        print(f"❌ Error: Job '{job_name}' must contain 'actor_id' and 'params_file' fields.", file=sys.stderr)
+                        sys.exit(1)
 
-                        run_input = load_input_json(params_file)
-                        if run_input is None:
-                            sys.exit(1)
-                    else:
-                        # New behavior: support a single inputs bundle referenced by key
-                        params_key = job.get('params_key')
-                        if not actor_id or not params_key:
-                            print(f"❌ Error: Job '{job_name}' must contain either 'params_file' or 'params_key' and 'actor_id'.", file=sys.stderr)
-                            sys.exit(1)
-
-                        # look for a default bundle location
-                        bundle_paths = ['tests/inputs_bundle.json', 'tests/inputs/inputs_bundle.json']
-                        bundle = None
-                        for b in bundle_paths:
-                            if os.path.exists(b):
-                                try:
-                                    with open(b, 'r', encoding='utf-8') as bf:
-                                        bundle = json.load(bf)
-                                except Exception as e:
-                                    print(f"❌ Error: Could not load inputs bundle '{b}': {e}", file=sys.stderr)
-                                    sys.exit(1)
-                                break
-
-                        if bundle is None:
-                            print(f"❌ Error: No inputs bundle found (searched: {bundle_paths}). Either add a bundle or use 'params_file' in '{args.jobs_file}'.", file=sys.stderr)
-                            sys.exit(1)
-
-                        if params_key not in bundle:
-                            print(f"❌ Error: Key '{params_key}' not found in inputs bundle. Available keys: {list(bundle.keys())}", file=sys.stderr)
-                            sys.exit(1)
-
-                        run_input = bundle[params_key]
+                    run_input = load_input_json(params_file)
+                    if run_input is None:
+                        sys.exit(1)
                 else:
                     # Backwards-compatible path: require both actor_id and input_json
                     if not args.actor_id or not args.input_json:
