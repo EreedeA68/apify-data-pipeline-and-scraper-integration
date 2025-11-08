@@ -1,0 +1,7 @@
+{
+  "queries": "Python tutorial, JavaScript tutorial",
+  "resultsPerPage": 5,
+  "maxPagesPerQuery": 2,
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false
+}

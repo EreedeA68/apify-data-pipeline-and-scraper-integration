@@ -1,0 +1,22 @@
+{
+  "hashtags": [
+    "fyp",
+    "travel"
+  ],
+  "resultsPerPage": 50,
+  "profileScrapeSections": [
+    "videos"
+  ],
+  "profileSorting": "latest",
+  "excludePinnedPosts": false,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 10,
+  "scrapeRelatedVideos": true,
+  "shouldDownloadVideos": false,
+  "shouldDownloadCovers": false,
+  "shouldDownloadSubtitles": false,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadAvatars": false,
+  "shouldDownloadMusicCovers": false,
+  "proxyCountryCode": "US"
+}

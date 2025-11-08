@@ -16,6 +16,8 @@ Key files
   - `validate-inputs` — validate `jobs.json` references against the bundle
   - `generate-api-payloads` — produce `docs/api_payloads.xlsx` (requires `openpyxl`)
   - `inspect-api-payloads` — print a short preview of `docs/api_payloads.xlsx` (requires `openpyxl`)
+  - `populate-examples` — write per-actor example JSONs to `tests/inputs/<actor_slug>/example-<n>.json`
+  - `generate-per-actor-excels` — create per-actor workbooks written to `docs/actors/<actor_slug>/<actor_slug>.xlsx`
   - `generate-inputs` — split `tests/inputs/inputs_bundle.json` back into `tests/inputs/*.json`
   - `generate-results` — generate deterministic sample result JSONL files
   - `combined-tests` — run pytest (passes through extra args)
@@ -23,6 +25,10 @@ Key files
 - `tests/inputs/inputs_bundle.json` — canonical mapping of input keys -> JSON payloads. This file is created/updated by `tools/cli.py merge-inputs`.
 - `tests/test_combined_all_tests.py` — the single pytest-discoverable test module containing merged unit tests.
 - `tests/conftest.py` — contains fixtures used by tests. The session-scoped fixture `ensure_inputs_from_bundle` will (temporarily) recreate `tests/inputs/*.json` files from the bundle when tests run so tests expecting physical files remain compatible.
+
+Additional artifacts
+- `docs/actors_catalog.json` and `docs/ACTORS_CATALOG.md` — a generated per-actor catalog and markdown index including curated example payloads.
+- Per-actor Excel files: `docs/actors/<actor_slug>/<actor_slug>.xlsx` — optional workbooks containing parameter sheets and JSON examples for stakeholder review.
 
 Why this layout
 
@@ -47,7 +53,9 @@ python tools/cli.py generate-results --name smoke --count 3
 python tools/cli.py generate-inputs
 
 # Generate API payloads spreadsheet (requires openpyxl)
-python tools/cli.py generate-api-payloads
+  python tools/cli.py generate-api-payloads
+  # Populate example inputs for an actor (writes to tests/inputs/<actor_slug>/)
+  python tools/cli.py populate-examples --actor apify__instagram-scraper --count 3
 
 # Run tests (passes through extra pytest args)
 python tools/cli.py combined-tests -k some_test_marker

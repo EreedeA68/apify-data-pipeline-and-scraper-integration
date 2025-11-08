@@ -1,0 +1,22 @@
+{
+  "hashtags": [
+    "dance",
+    "challenges"
+  ],
+  "resultsPerPage": 60,
+  "profileScrapeSections": [
+    "Reposts"
+  ],
+  "profileSorting": "latest",
+  "excludePinnedPosts": true,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 12,
+  "scrapeRelatedVideos": true,
+  "shouldDownloadVideos": true,
+  "shouldDownloadCovers": true,
+  "shouldDownloadSubtitles": true,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadAvatars": true,
+  "shouldDownloadMusicCovers": true,
+  "proxyCountryCode": "US"
+}

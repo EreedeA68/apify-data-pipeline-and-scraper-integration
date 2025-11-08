@@ -1,6 +1,6 @@
 # valig/indeed-jobs-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Extracts job postings from Indeed with details like title, company, and location.
 
 ## Parameters (draft)
 
@@ -33,62 +33,63 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "country": "us",
-  "title": "Web developer",
+  "country": "US",
+  "title": "Frontend Developer",
   "location": "New York",
-  "limit": 100,
+  "limit": 50,
   "datePosted": "7"
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "country": "ar",
-  "title": "example",
-  "location": "example",
-  "limit": 1,
-  "datePosted": "1"
+  "country": "Canada",
+  "title": "Data Scientist",
+  "location": "Toronto",
+  "limit": 15,
+  "datePosted": "14"
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "country": "ar",
-  "title": "example",
-  "location": "example",
-  "limit": 0,
-  "datePosted": "1"
+  "country": "UK",
+  "title": "UX Designer",
+  "location": "London",
+  "limit": 20,
+  "datePosted": "3"
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
+### Example 4 — from catalog
 
 ```json
 {
-  "country": "us",
-  "title": "Web developer_test",
-  "location": "New York",
-  "limit": 101,
+  "country": "Germany",
+  "title": "Backend Developer",
+  "location": "Berlin",
+  "limit": 30,
+  "datePosted": "10"
+}
+```
+
+### Example 5 — from catalog
+
+```json
+{
+  "country": "Australia",
+  "title": "Product Manager",
+  "location": "Sydney",
+  "limit": 25,
   "datePosted": "7"
 }
 ```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-
----
 

@@ -1,0 +1,11 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/techcrunch/"
+    }
+  ],
+  "resultsLimit": 5,
+  "captionText": false,
+  "onlyPostsNewerThan": "2025-05-01",
+  "onlyPostsOlderThan": "2025-10-01"
+}

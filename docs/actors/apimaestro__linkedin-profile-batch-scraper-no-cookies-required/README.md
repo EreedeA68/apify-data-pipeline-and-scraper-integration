@@ -1,6 +1,6 @@
 # apimaestro/linkedin-profile-batch-scraper-no-cookies-required
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes multiple LinkedIn profiles in batch without requiring cookies.
 
 ## Parameters (draft)
 
@@ -31,7 +31,7 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
@@ -44,42 +44,55 @@ If you want a different template (YAML frontmatter, different column order, more
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
-
-```json
-{
-  "usernames": []
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 2 — from catalog
 
 ```json
 {
   "usernames": [
-    "example"
+    "jeffweiner08",
+    "linkedin.com/in/sheryl-sandberg",
+    "https://www.linkedin.com/in/elon-musk"
+  ],
+  "includeEmail": true
+}
+```
+
+### Example 3 — from catalog
+
+```json
+{
+  "usernames": [
+    "sundarpichai",
+    "linkedin.com/in/susan-wojcicki",
+    "https://www.linkedin.com/in/billgates"
   ],
   "includeEmail": false
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
+### Example 4 — from catalog
 
 ```json
 {
-  "usernames": [],
-  "includeEmail": false
+  "usernames": [
+    "tim_cook",
+    "https://www.linkedin.com/in/marybarra",
+    "linkedin.com/in/markzuckerberg"
+  ],
+  "includeEmail": true
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 5 — from catalog
 
-
----
+```json
+{
+  "usernames": [
+    "shantanu_narayen",
+    "linkedin.com/in/melindafrenchgates",
+    "https://www.linkedin.com/in/larrypage"
+  ],
+  "includeEmail": false
+}
+```
 

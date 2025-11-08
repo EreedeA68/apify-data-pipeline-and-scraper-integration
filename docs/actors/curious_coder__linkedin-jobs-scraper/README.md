@@ -1,6 +1,6 @@
 # curious_coder/linkedin-jobs-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes LinkedIn to collect job postings and related details.
 
 ## Parameters (draft)
 
@@ -31,72 +31,63 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
   "urls": [
-    "https://www.linkedin.com/jobs/search/?position=1&pageNum=0"
+    "https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer&location=New%20York%2C%20United%20States&position=1&pageNum=0"
   ],
   "scrapeCompany": true,
-  "count": 100
+  "count": 15
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
   "urls": [
-    "https://example.com/"
-  ]
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
-
-```json
-{
-  "urls": [
-    "https://example.com/"
-  ],
-  "scrapeCompany": false,
-  "count": 1
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "urls": [],
-  "scrapeCompany": false,
-  "count": 0
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 5 — generated
-
-```json
-{
-  "urls": [
-    "https://www.linkedin.com/jobs/search/?position=1&pageNum=0"
+    "https://www.linkedin.com/jobs/search/?keywords=Data%20Scientist&location=San%20Francisco%2C%20California&position=1&pageNum=0"
   ],
   "scrapeCompany": true,
-  "count": 101
+  "count": 30
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 3 — from catalog
 
+```json
+{
+  "urls": [
+    "https://www.linkedin.com/jobs/search/?keywords=Product%20Manager&location=London%2C%20United%20Kingdom&position=1&pageNum=0"
+  ],
+  "scrapeCompany": false,
+  "count": 25
+}
+```
 
----
+### Example 4 — from catalog
+
+```json
+{
+  "urls": [
+    "https://www.linkedin.com/jobs/search/?keywords=UX%20Designer&location=Toronto%2C%20Canada&position=1&pageNum=0"
+  ],
+  "scrapeCompany": true,
+  "count": 30
+}
+```
+
+### Example 5 — from catalog
+
+```json
+{
+  "urls": [
+    "https://www.linkedin.com/jobs/search/?keywords=DevOps%20Engineer&location=Sydney%2C%20Australia&position=1&pageNum=0"
+  ],
+  "scrapeCompany": false,
+  "count": 20
+}
+```
 

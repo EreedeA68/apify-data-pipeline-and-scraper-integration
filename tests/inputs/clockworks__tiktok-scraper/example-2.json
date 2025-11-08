@@ -1,0 +1,22 @@
+{
+  "hashtags": [
+    "food",
+    "recipes"
+  ],
+  "resultsPerPage": 30,
+  "profileScrapeSections": [
+    "videos"
+  ],
+  "profileSorting": "popular",
+  "excludePinnedPosts": true,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 5,
+  "scrapeRelatedVideos": false,
+  "shouldDownloadVideos": false,
+  "shouldDownloadCovers": true,
+  "shouldDownloadSubtitles": false,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadAvatars": false,
+  "shouldDownloadMusicCovers": true,
+  "proxyCountryCode": "CA"
+}

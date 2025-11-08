@@ -1,0 +1,22 @@
+{
+  "hashtags": [
+    "fitness",
+    "workout"
+  ],
+  "resultsPerPage": 40,
+  "profileScrapeSections": [
+    "Reposts"
+  ],
+  "profileSorting": "latest",
+  "excludePinnedPosts": false,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 8,
+  "scrapeRelatedVideos": true,
+  "shouldDownloadVideos": true,
+  "shouldDownloadCovers": true,
+  "shouldDownloadSubtitles": false,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadAvatars": true,
+  "shouldDownloadMusicCovers": false,
+  "proxyCountryCode": "GB"
+}

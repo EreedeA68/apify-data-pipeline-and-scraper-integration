@@ -1,0 +1,9 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/pewdiepie/"
+    }
+  ],
+  "resultsLimit": 12,
+  "captionText": false
+}

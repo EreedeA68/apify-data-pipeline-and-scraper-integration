@@ -356,6 +356,67 @@ def cmd_generate_results(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_populate_examples(args: argparse.Namespace) -> int:
+    """Populate per-actor example JSON files under `tests/inputs/<actor_slug>/`.
+
+    Reads `docs/actors_catalog.json` and writes numbered example files.
+    """
+    if args.use_archived:
+        return run_archived('populate_examples', [])
+
+    catalog_path = DOCS_DIR / 'actors_catalog.json'
+    if not catalog_path.exists():
+        print('Catalog not found:', catalog_path)
+        return 3
+
+    try:
+        catalog = _load_json(catalog_path) or []
+    except Exception as e:
+        print('Failed to read catalog:', e)
+        return 4
+
+    # build a map slug -> examples
+    examples_map = {}
+    for entry in catalog:
+        slug = entry.get('slug')
+        if not slug:
+            continue
+        examples_map[slug] = entry.get('examples', []) or []
+
+    target_slugs = []
+    if args.actor:
+        target_slugs = [args.actor]
+    else:
+        target_slugs = sorted(examples_map.keys())
+
+    written = 0
+    for slug in target_slugs:
+        exs = examples_map.get(slug, [])
+        if not exs:
+            print(f'{slug}: no examples found in catalog')
+            continue
+        out_dir = INPUTS_DIR / slug
+        out_dir.mkdir(parents=True, exist_ok=True)
+        count = int(args.count or len(exs))
+        for i, ex in enumerate(exs[:count], start=1):
+            out_path = out_dir / f'example-{i}.json'
+            if out_path.exists() and not args.force:
+                print(f'Skipping existing {out_path} (use --force to overwrite)')
+                continue
+            if args.dry_run:
+                print('Would write', out_path)
+            else:
+                try:
+                    _write_json(out_path, ex)
+                    print('Wrote', out_path)
+                    written += 1
+                except Exception as e:
+                    print('Failed to write', out_path, e)
+
+    print(f'Done. Written: {written}')
+    return 0
+
+
 def cmd_combined_tests(args: argparse.Namespace) -> int:
     import subprocess
 
@@ -391,6 +452,12 @@ def main(argv: list[str] | None = None) -> int:
     ctests = sub.add_parser('combined-tests')
     ctests.add_argument('pytest_args', nargs='*', help='Extra args passed to pytest')
 
+    pop = sub.add_parser('populate-examples')
+    pop.add_argument('--actor', help='Actor slug to populate (defaults to all)')
+    pop.add_argument('--count', type=int, help='Number of examples to write per actor (defaults to catalog count)')
+    pop.add_argument('--force', action='store_true', help='Overwrite existing example files')
+    pop.add_argument('--dry-run', action='store_true', help='Show files that would be written')
+
     args = p.parse_args(argv)
     if args.cmd is None:
         p.print_help()
@@ -413,6 +480,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_generate_results(args)
     if args.cmd == 'combined-tests':
         return cmd_combined_tests(args)
+    if args.cmd == 'populate-examples':
+        return cmd_populate_examples(args)
 
     print('Unknown command')
     return 2

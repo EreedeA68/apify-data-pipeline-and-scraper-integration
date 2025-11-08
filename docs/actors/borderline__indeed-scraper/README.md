@@ -1,6 +1,6 @@
 # borderline/indeed-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes job listings from Indeed for specified positions and locations.
 
 ## Parameters (draft)
 
@@ -52,102 +52,108 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
   "country": "us",
-  "query": "Analyst",
-  "location": "New York",
-  "maxRows": 10000,
+  "query": "Data Scientist",
+  "location": "New York, NY",
+  "maxRows": 50,
   "remote": "remote",
   "level": "entry_level",
   "sort": "relevance",
   "jobType": "fulltime",
+  "fromDays": "7",
+  "postedBy": "employer",
+  "urls": [
+    "https://www.indeed.com/jobs?q=Data+Scientist&l=New+York"
+  ],
+  "maxRowsPerUrl": 50
+}
+```
+
+### Example 2 — from catalog
+
+```json
+{
+  "country": "us",
+  "query": "Software Engineer",
+  "location": "San Francisco, CA",
+  "maxRows": 100,
+  "remote": "onsite",
+  "level": "mid_level",
+  "sort": "date",
+  "jobType": "fulltime",
   "fromDays": "14",
   "postedBy": "employer",
   "urls": [
-    "https://indeed.com/cmp/google",
-    "https://www.indeed.com/jobs?q=engineer&l=San+Francisco&sc=0kf%3Afcckey%28b1f359487c26ba41%29%3B"
+    "https://www.indeed.com/jobs?q=Software+Engineer&l=San+Francisco"
   ],
   "maxRowsPerUrl": 100
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "country": "ar",
-  "query": "example",
-  "location": "example",
-  "maxRows": 1,
-  "radius": "0",
+  "country": "uk",
+  "query": "Project Manager",
+  "location": "London",
+  "maxRows": 25,
+  "remote": "hybrid",
+  "level": "senior_level",
+  "sort": "relevance",
+  "jobType": "contract",
+  "fromDays": "30",
+  "postedBy": "staffing_agency",
+  "urls": [
+    "https://www.indeed.co.uk/jobs?q=Project+Manager&l=London"
+  ],
+  "maxRowsPerUrl": 25
+}
+```
+
+### Example 4 — from catalog
+
+```json
+{
+  "country": "ca",
+  "query": "Marketing Specialist",
+  "location": "Toronto",
+  "maxRows": 40,
   "remote": "remote",
   "level": "entry_level",
-  "sort": "relevance",
+  "sort": "date",
   "jobType": "fulltime",
-  "fromDays": "1",
+  "fromDays": "7",
   "postedBy": "employer",
   "urls": [
-    "https://example.com/"
+    "https://www.indeed.ca/jobs?q=Marketing+Specialist&l=Toronto"
   ],
-  "maxRowsPerUrl": 1,
-  "enableUniqueJobs": false
+  "maxRowsPerUrl": 40
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 5 — from catalog
 
 ```json
 {
-  "country": "ar",
-  "query": "example",
-  "location": "example",
-  "maxRows": 0,
-  "radius": "0",
-  "remote": "remote",
-  "level": "entry_level",
-  "sort": "relevance",
-  "jobType": "fulltime",
-  "fromDays": "1",
-  "postedBy": "employer",
-  "urls": [],
-  "maxRowsPerUrl": 0,
-  "enableUniqueJobs": false
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "country": "us",
-  "query": "Analyst_test",
-  "location": "New York",
-  "maxRows": 10001,
-  "remote": "remote",
-  "level": "entry_level",
+  "country": "au",
+  "query": "UX Designer",
+  "location": "Sydney",
+  "maxRows": 30,
+  "remote": "onsite",
+  "level": "mid_level",
   "sort": "relevance",
   "jobType": "fulltime",
   "fromDays": "14",
   "postedBy": "employer",
   "urls": [
-    "https://indeed.com/cmp/google",
-    "https://www.indeed.com/jobs?q=engineer&l=San+Francisco&sc=0kf%3Afcckey%28b1f359487c26ba41%29%3B"
+    "https://au.indeed.com/jobs?q=UX+Designer&l=Sydney"
   ],
-  "maxRowsPerUrl": 101
+  "maxRowsPerUrl": 30
 }
 ```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-
----
 

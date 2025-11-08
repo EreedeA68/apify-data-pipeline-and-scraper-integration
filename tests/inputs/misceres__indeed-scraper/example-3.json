@@ -1,0 +1,10 @@
+{
+  "position": "Marketing Manager",
+  "country": "UK",
+  "location": "London",
+  "maxItems": 20,
+  "parseCompanyDetails": true,
+  "saveOnlyUniqueItems": false,
+  "followApplyRedirects": false,
+  "startUrls": []
+}

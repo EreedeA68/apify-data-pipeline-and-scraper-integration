@@ -1,0 +1,26 @@
+{
+  "searchStringsArray": [
+    "hotel",
+    "motel"
+  ],
+  "locationQuery": "London, UK",
+  "maxCrawledPlacesPerSearch": 40,
+  "language": "en",
+  "searchMatching": "all",
+  "placeMinimumStars": "four",
+  "website": "withoutWebsite",
+  "skipClosedPlaces": true,
+  "scrapePlaceDetailPage": true,
+  "scrapeTableReservationProvider": true,
+  "includeWebResults": false,
+  "scrapeDirectories": false,
+  "maxQuestions": 3,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 8,
+  "maxReviews": 8,
+  "reviewsSort": "newest",
+  "reviewsOrigin": "google",
+  "scrapeReviewsPersonalData": true,
+  "scrapeImageAuthors": true,
+  "allPlacesNoSearchAction": ""
+}

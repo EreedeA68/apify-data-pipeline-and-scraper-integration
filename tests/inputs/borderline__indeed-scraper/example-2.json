@@ -1,0 +1,16 @@
+{
+  "country": "us",
+  "query": "Software Engineer",
+  "location": "San Francisco, CA",
+  "maxRows": 100,
+  "remote": "onsite",
+  "level": "mid_level",
+  "sort": "date",
+  "jobType": "fulltime",
+  "fromDays": "14",
+  "postedBy": "employer",
+  "urls": [
+    "https://www.indeed.com/jobs?q=Software+Engineer&l=San+Francisco"
+  ],
+  "maxRowsPerUrl": 100
+}

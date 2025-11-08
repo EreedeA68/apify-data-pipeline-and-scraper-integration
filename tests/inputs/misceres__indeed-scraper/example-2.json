@@ -1,0 +1,10 @@
+{
+  "position": "Data Analyst",
+  "country": "Canada",
+  "location": "Toronto, ON",
+  "maxItems": 30,
+  "parseCompanyDetails": false,
+  "saveOnlyUniqueItems": true,
+  "followApplyRedirects": true,
+  "startUrls": []
+}

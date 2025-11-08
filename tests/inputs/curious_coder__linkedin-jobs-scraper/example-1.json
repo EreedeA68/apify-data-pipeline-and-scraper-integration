@@ -1,0 +1,7 @@
+{
+  "urls": [
+    "https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer&location=New%20York%2C%20United%20States&position=1&pageNum=0"
+  ],
+  "scrapeCompany": true,
+  "count": 15
+}

@@ -1,6 +1,7 @@
 # apimaestro/linkedin-posts-search-scraper-no-cookies
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes LinkedIn posts based on search queries without using cookies.
+
 
 ## Parameters (draft)
 
@@ -39,84 +40,63 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "keyword": "coding",
+  "keyword": "remote software engineer",
   "sort_type": "relevance",
   "page_number": 1,
-  "date_filter": "",
+  "date_filter": "past-week",
   "limit": 50
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "keyword": "example"
+  "keyword": "data science",
+  "sort_type": "date_posted",
+  "page_number": 2,
+  "date_filter": "past-month",
+  "limit": 30
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "keyword": "example",
+  "keyword": "product manager",
   "sort_type": "relevance",
   "page_number": 1,
   "date_filter": "past-24h",
-  "limit": 1,
-  "company_urns": "example",
-  "author_company_urns": "example",
-  "author_industry_urns": "example",
-  "author_job_title": "example",
-  "member_urns": "example",
-  "total_posts": 1
+  "limit": 40
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
+### Example 4 — from catalog
 
 ```json
 {
-  "keyword": "example",
-  "sort_type": "relevance",
-  "page_number": 0,
-  "date_filter": "past-24h",
-  "limit": 0,
-  "company_urns": "example",
-  "author_company_urns": "example",
-  "author_industry_urns": "example",
-  "author_job_title": "example",
-  "member_urns": "example",
-  "total_posts": 0
+  "keyword": "ui/ux designer",
+  "sort_type": "date_posted",
+  "page_number": 3,
+  "date_filter": "",
+  "limit": 25
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 5 — generated
+### Example 5 — from catalog
 
 ```json
 {
-  "keyword": "coding_test",
+  "keyword": "cloud engineer",
   "sort_type": "relevance",
   "page_number": 2,
-  "date_filter": "",
-  "limit": 51
+  "date_filter": "past-week",
+  "limit": 35
 }
 ```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-
----
 

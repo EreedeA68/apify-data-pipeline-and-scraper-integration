@@ -1,0 +1,1096 @@
+[
+  {
+    "slug": "apify__facebook-posts-scraper",
+    "actor_id": "apify/facebook-posts-scraper",
+    "jobs": [
+      "input_03_facebook_starturl"
+    ],
+    "description": "Scrapes public Facebook posts, including text, images, reactions, and comments from pages or hashtags.",
+    "examples": [
+      {
+        "startUrls": [
+          {
+            "url": "https://www.facebook.com/natgeo/"
+          }
+        ],
+        "resultsLimit": 10,
+        "captionText": true,
+        "onlyPostsNewerThan": "2025-01-01",
+        "onlyPostsOlderThan": "2025-11-01"
+      },
+      {
+        "startUrls": [
+          {
+            "url": "https://www.facebook.com/techcrunch/"
+          }
+        ],
+        "resultsLimit": 5,
+        "captionText": false,
+        "onlyPostsNewerThan": "2025-05-01",
+        "onlyPostsOlderThan": "2025-10-01"
+      },
+      {
+        "startUrls": [
+          {
+            "url": "https://www.facebook.com/humansofnewyork/"
+          }
+        ],
+        "resultsLimit": 15,
+        "captionText": false
+      },
+      {
+        "startUrls": [
+          {
+            "url": "https://www.facebook.com/nasa/"
+          }
+        ],
+        "resultsLimit": 8,
+        "captionText": true,
+        "onlyPostsNewerThan": "2025-02-01",
+        "onlyPostsOlderThan": "2025-08-01"
+      },
+      {
+        "startUrls": [
+          {
+            "url": "https://www.facebook.com/pewdiepie/"
+          }
+        ],
+        "resultsLimit": 12,
+        "captionText": false
+      }
+    ]
+  },
+  {
+    "slug": "apify__google-search-scraper",
+    "actor_id": "apify/google-search-scraper",
+    "jobs": [
+      "input_07_search_queries"
+    ],
+    "description": "Scrapes Google search results (titles, links, snippets) for given queries or keywords.",
+    "examples": [
+      {
+        "queries": "OpenAI GPT-5, ChatGPT, AI tools",
+        "resultsPerPage": 10,
+        "maxPagesPerQuery": 1,
+        "aiMode": "aiModeOff",
+        "maximumLeadsEnrichmentRecords": 0,
+        "focusOnPaidAds": false
+      },
+      {
+        "queries": "Python tutorial, JavaScript tutorial",
+        "resultsPerPage": 5,
+        "maxPagesPerQuery": 2,
+        "maximumLeadsEnrichmentRecords": 0,
+        "focusOnPaidAds": false
+      },
+      {
+        "queries": "Best universities in United States",
+        "resultsPerPage": 15,
+        "maxPagesPerQuery": 1,
+        "aiMode": "aiModeOff",
+        "maximumLeadsEnrichmentRecords": 0,
+        "focusOnPaidAds": false
+      },
+      {
+        "queries": "Latest technology news 2025",
+        "resultsPerPage": 20,
+        "maxPagesPerQuery": 1,
+        "aiMode": "aiModeOff",
+        "maximumLeadsEnrichmentRecords": 0,
+        "focusOnPaidAds": false
+      },
+      {
+        "queries": "Top coding bootcamps worldwide",
+        "resultsPerPage": 10,
+        "maxPagesPerQuery": 2,
+        "aiMode": "aiModeOff",
+        "maximumLeadsEnrichmentRecords": 0,
+        "focusOnPaidAds": false
+      }
+    ]
+  },
+  {
+    "slug": "apify__instagram-scraper",
+    "actor_id": "apify/instagram-scraper",
+    "jobs": [
+      "input_01_instagram_hashtag"
+    ],
+    "description": "Scrapes Instagram profiles, posts, and hashtags for public content.",
+    "examples": [
+      {
+        "directUrls": [
+          "https://www.instagram.com/natgeo/"
+        ],
+        "resultsType": "posts",
+        "resultsLimit": 5,
+        "onlyPostsNewerThan": "2025-01-01T00:00:00Z",
+        "isUserTaggedFeedURL": false,
+        "isUserReelFeedURL": false,
+        "search": "",
+        "searchType": "hashtag",
+        "searchLimit": 4,
+        "enhanceUserSearchWithFacebookPage": false,
+        "addParentData": false
+      },
+      {
+        "directUrls": [
+          "https://www.instagram.com/instagram/"
+        ],
+        "resultsType": "comments",
+        "resultsLimit": 3,
+        "onlyPostsNewerThan": "2025-02-01T00:00:00Z",
+        "isUserTaggedFeedURL": false,
+        "isUserReelFeedURL": false,
+        "search": "",
+        "searchType": "user",
+        "searchLimit": 0,
+        "enhanceUserSearchWithFacebookPage": false,
+        "addParentData": false
+      },
+      {
+        "directUrls": [],
+        "resultsType": "posts",
+        "resultsLimit": 5,
+        "onlyPostsNewerThan": "2025-01-15T00:00:00Z",
+        "isUserTaggedFeedURL": false,
+        "isUserReelFeedURL": false,
+        "search": "nature",
+        "searchType": "hashtag",
+        "searchLimit": 10,
+        "enhanceUserSearchWithFacebookPage": false,
+        "addParentData": false
+      },
+      {
+        "directUrls": [],
+        "resultsType": "place",
+        "resultsLimit": 5,
+        "onlyPostsNewerThan": "2025-03-01T00:00:00Z",
+        "isUserTaggedFeedURL": false,
+        "isUserReelFeedURL": false,
+        "search": "travel",
+        "searchType": "hashtag",
+        "searchLimit": 8,
+        "enhanceUserSearchWithFacebookPage": false,
+        "addParentData": false
+      },
+      {
+        "directUrls": [
+          "https://www.instagram.com/nike/"
+        ],
+        "resultsType": "posts",
+        "resultsLimit": 7,
+        "onlyPostsNewerThan": "2025-02-10T00:00:00Z",
+        "isUserTaggedFeedURL": false,
+        "isUserReelFeedURL": false,
+        "search": "",
+        "searchType": "user",
+        "searchLimit": 0,
+        "enhanceUserSearchWithFacebookPage": false,
+        "addParentData": false
+      }
+    ]
+  },
+  {
+    "slug": "apimaestro__linkedin-jobs-scraper-api",
+    "actor_id": "apimaestro/linkedin-jobs-scraper-api",
+    "jobs": [
+      "input_08_empty"
+    ],
+    "description": "Scrapes LinkedIn job postings and details using the API.",
+    "examples": [
+      {
+        "keywords": "Software Engineer",
+        "page_number": 1,
+        "limit": 50,
+        "remote": "onsite",
+        "sort": "relevant",
+        "date_posted": "past-week",
+        "experienceLevel": "entry_level",
+        "easy_apply": "false",
+        "under_10_applicants": "false"
+      },
+      {
+        "keywords": "Data Scientist",
+        "location": " United States",
+        "page_number": 1,
+        "limit": 30,
+        "remote": "remote",
+        "sort": "recent",
+        "date_posted": "past-month",
+        "experienceLevel": "mid_level",
+        "easy_apply": "true",
+        "under_10_applicants": "true"
+      },
+      {
+        "keywords": "Product Manager",
+        "location": "United Kingdom",
+        "page_number": 2,
+        "limit": 20,
+        "remote": "hybrid",
+        "sort": "relevant",
+        "date_posted": "past-week",
+        "experienceLevel": "senior",
+        "easy_apply": "true",
+        "under_10_applicants": "false"
+      },
+      {
+        "keywords": "UX Designer",
+        "location": "Germany",
+        "page_number": 1,
+        "limit": 40,
+        "remote": "onsite",
+        "sort": "recent",
+        "date_posted": "past-month",
+        "experienceLevel": "mid_level",
+        "easy_apply": "false",
+        "under_10_applicants": "true"
+      },
+      {
+        "keywords": "Marketing Specialist",
+        "location": "Canada",
+        "page_number": 3,
+        "limit": 25,
+        "remote": "hybrid",
+        "sort": "relevant",
+        "date_posted": "past-week",
+        "experienceLevel": "entry_level",
+        "easy_apply": "true",
+        "under_10_applicants": "false"
+      }
+    ]
+  },
+  {
+    "slug": "apimaestro__linkedin-post-comments-replies-engagements-scraper-no-cookies",
+    "actor_id": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
+    "jobs": [
+      "input_13_linkedin_postids"
+    ],
+    "description": "Fetches LinkedIn post comments, replies, and engagement data without needing cookies.",
+    "examples": [
+      {
+        "postIds": [
+          "7289521182721093633",
+          "https://www.linkedin.com/posts/satyanadella_big-day-for-microsoft-365-copilot-activity-7320867199693246465/"
+        ],
+        "page_number": 1,
+        "sortOrder": "most recent",
+        "limit": 50
+      },
+      {
+        "postIds": [
+          "7320867199693246465",
+          "https://www.linkedin.com/posts/jeffbezos_amazon-expansion-activity-7310456789123456789/"
+        ],
+        "page_number": 1,
+        "sortOrder": "most relevant",
+        "limit": 30
+      },
+      {
+        "postIds": [
+          "7351234567890123456",
+          "https://www.linkedin.com/posts/sundarpichai_google-ai-activity-7331122334455667788/"
+        ],
+        "page_number": 2,
+        "sortOrder": "most recent",
+        "limit": 40
+      },
+      {
+        "postIds": [
+          "7367890123456789012",
+          "https://www.linkedin.com/posts/melindagates_global-health-activity-7345566778899001122/"
+        ],
+        "page_number": 1,
+        "sortOrder": "most relevant",
+        "limit": 20
+      },
+      {
+        "postIds": [
+          "7378901234567890123",
+          "https://www.linkedin.com/posts/billgates_climate-change-activity-7356677889900112233/"
+        ],
+        "page_number": 3,
+        "sortOrder": "most recent",
+        "limit": 25
+      }
+    ]
+  },
+  {
+    "slug": "apimaestro__linkedin-posts-search-scraper-no-cookies",
+    "actor_id": "apimaestro/linkedin-posts-search-scraper-no-cookies",
+    "jobs": [
+      "input_12_empty"
+    ],
+    "description": "Scrapes LinkedIn posts based on search queries without using cookies.",
+    "examples": [
+      {
+        "keyword": "remote software engineer",
+        "sort_type": "relevance",
+        "page_number": 1,
+        "date_filter": "past-week",
+        "limit": 50
+      },
+      {
+        "keyword": "data science",
+        "sort_type": "date_posted",
+        "page_number": 2,
+        "date_filter": "past-month",
+        "limit": 30
+      },
+      {
+        "keyword": "product manager",
+        "sort_type": "relevance",
+        "page_number": 1,
+        "date_filter": "past-24h",
+        "limit": 40
+      },
+      {
+        "keyword": "ui/ux designer",
+        "sort_type": "date_posted",
+        "page_number": 3,
+        "date_filter": "",
+        "limit": 25
+      },
+      {
+        "keyword": "cloud engineer",
+        "sort_type": "relevance",
+        "page_number": 2,
+        "date_filter": "past-week",
+        "limit": 35
+      }
+    ]
+  },
+  {
+    "slug": "apimaestro__linkedin-profile-batch-scraper-no-cookies-required",
+    "actor_id": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
+    "jobs": [
+      "input_14_linkedin_usernames"
+    ],
+    "description": "Scrapes multiple LinkedIn profiles in batch without requiring cookies.",
+    "examples": [
+      {
+        "usernames": [
+          "satyanadella",
+          "https://www.linkedin.com/in/neal-mohan",
+          "linkedin.com/in/mangabeira"
+        ],
+        "includeEmail": false
+      },
+      {
+        "usernames": [
+          "jeffweiner08",
+          "linkedin.com/in/sheryl-sandberg",
+          "https://www.linkedin.com/in/elon-musk"
+        ],
+        "includeEmail": true
+      },
+      {
+        "usernames": [
+          "sundarpichai",
+          "linkedin.com/in/susan-wojcicki",
+          "https://www.linkedin.com/in/billgates"
+        ],
+        "includeEmail": false
+      },
+      {
+        "usernames": [
+          "tim_cook",
+          "https://www.linkedin.com/in/marybarra",
+          "linkedin.com/in/markzuckerberg"
+        ],
+        "includeEmail": true
+      },
+      {
+        "usernames": [
+          "shantanu_narayen",
+          "linkedin.com/in/melindafrenchgates",
+          "https://www.linkedin.com/in/larrypage"
+        ],
+        "includeEmail": false
+      }
+    ]
+  },
+  {
+    "slug": "borderline__indeed-scraper",
+    "actor_id": "borderline/indeed-scraper",
+    "jobs": [
+      "input_16_jobs_query"
+    ],
+    "description": "Scrapes job listings from Indeed for specified positions and locations.",
+    "examples": [
+      {
+        "country": "us",
+        "query": "Data Scientist",
+        "location": "New York, NY",
+        "maxRows": 50,
+        "remote": "remote",
+        "level": "entry_level",
+        "sort": "relevance",
+        "jobType": "fulltime",
+        "fromDays": "7",
+        "postedBy": "employer",
+        "urls": [
+          "https://www.indeed.com/jobs?q=Data+Scientist&l=New+York"
+        ],
+        "maxRowsPerUrl": 50
+      },
+      {
+        "country": "us",
+        "query": "Software Engineer",
+        "location": "San Francisco, CA",
+        "maxRows": 100,
+        "remote": "onsite",
+        "level": "mid_level",
+        "sort": "date",
+        "jobType": "fulltime",
+        "fromDays": "14",
+        "postedBy": "employer",
+        "urls": [
+          "https://www.indeed.com/jobs?q=Software+Engineer&l=San+Francisco"
+        ],
+        "maxRowsPerUrl": 100
+      },
+      {
+        "country": "uk",
+        "query": "Project Manager",
+        "location": "London",
+        "maxRows": 25,
+        "remote": "hybrid",
+        "level": "senior_level",
+        "sort": "relevance",
+        "jobType": "contract",
+        "fromDays": "30",
+        "postedBy": "staffing_agency",
+        "urls": [
+          "https://www.indeed.co.uk/jobs?q=Project+Manager&l=London"
+        ],
+        "maxRowsPerUrl": 25
+      },
+      {
+        "country": "ca",
+        "query": "Marketing Specialist",
+        "location": "Toronto",
+        "maxRows": 40,
+        "remote": "remote",
+        "level": "entry_level",
+        "sort": "date",
+        "jobType": "fulltime",
+        "fromDays": "7",
+        "postedBy": "employer",
+        "urls": [
+          "https://www.indeed.ca/jobs?q=Marketing+Specialist&l=Toronto"
+        ],
+        "maxRowsPerUrl": 40
+      },
+      {
+        "country": "au",
+        "query": "UX Designer",
+        "location": "Sydney",
+        "maxRows": 30,
+        "remote": "onsite",
+        "level": "mid_level",
+        "sort": "relevance",
+        "jobType": "fulltime",
+        "fromDays": "14",
+        "postedBy": "employer",
+        "urls": [
+          "https://au.indeed.com/jobs?q=UX+Designer&l=Sydney"
+        ],
+        "maxRowsPerUrl": 30
+      }
+    ]
+  },
+  {
+    "slug": "clockworks__tiktok-scraper",
+    "actor_id": "clockworks/tiktok-scraper",
+    "jobs": [
+      "input_02_tiktok_hashtag"
+    ],
+    "description": "Scrapes TikTok videos and gathers basic stats like plays, likes, shares, and hashtags.",
+    "examples": [
+      {
+        "hashtags": [
+          "fyp",
+          "travel"
+        ],
+        "resultsPerPage": 50,
+        "profileScrapeSections": [
+          "videos"
+        ],
+        "profileSorting": "latest",
+        "excludePinnedPosts": false,
+        "searchSection": "/video",
+        "maxProfilesPerQuery": 10,
+        "scrapeRelatedVideos": true,
+        "shouldDownloadVideos": false,
+        "shouldDownloadCovers": false,
+        "shouldDownloadSubtitles": false,
+        "shouldDownloadSlideshowImages": false,
+        "shouldDownloadAvatars": false,
+        "shouldDownloadMusicCovers": false,
+        "proxyCountryCode": "US"
+      },
+      {
+        "hashtags": [
+          "food",
+          "recipes"
+        ],
+        "resultsPerPage": 30,
+        "profileScrapeSections": [
+          "videos"
+        ],
+        "profileSorting": "popular",
+        "excludePinnedPosts": true,
+        "searchSection": "/video",
+        "maxProfilesPerQuery": 5,
+        "scrapeRelatedVideos": false,
+        "shouldDownloadVideos": false,
+        "shouldDownloadCovers": true,
+        "shouldDownloadSubtitles": false,
+        "shouldDownloadSlideshowImages": false,
+        "shouldDownloadAvatars": false,
+        "shouldDownloadMusicCovers": true,
+        "proxyCountryCode": "CA"
+      },
+      {
+        "hashtags": [
+          "fitness",
+          "workout"
+        ],
+        "resultsPerPage": 40,
+        "profileScrapeSections": [
+          "Reposts"
+        ],
+        "profileSorting": "latest",
+        "excludePinnedPosts": false,
+        "searchSection": "/video",
+        "maxProfilesPerQuery": 8,
+        "scrapeRelatedVideos": true,
+        "shouldDownloadVideos": true,
+        "shouldDownloadCovers": true,
+        "shouldDownloadSubtitles": false,
+        "shouldDownloadSlideshowImages": false,
+        "shouldDownloadAvatars": true,
+        "shouldDownloadMusicCovers": false,
+        "proxyCountryCode": "GB"
+      },
+      {
+        "hashtags": [
+          "pets",
+          "cats"
+        ],
+        "resultsPerPage": 20,
+        "profileScrapeSections": [
+          "videos"
+        ],
+        "profileSorting": "oldest",
+        "excludePinnedPosts": false,
+        "searchSection": "/video",
+        "maxProfilesPerQuery": 6,
+        "scrapeRelatedVideos": false,
+        "shouldDownloadVideos": false,
+        "shouldDownloadCovers": false,
+        "shouldDownloadSubtitles": true,
+        "shouldDownloadSlideshowImages": true,
+        "shouldDownloadAvatars": false,
+        "shouldDownloadMusicCovers": false,
+        "proxyCountryCode": "AU"
+      },
+      {
+        "hashtags": [
+          "dance",
+          "challenges"
+        ],
+        "resultsPerPage": 60,
+        "profileScrapeSections": [
+          "Reposts"
+        ],
+        "profileSorting": "latest",
+        "excludePinnedPosts": true,
+        "searchSection": "/video",
+        "maxProfilesPerQuery": 12,
+        "scrapeRelatedVideos": true,
+        "shouldDownloadVideos": true,
+        "shouldDownloadCovers": true,
+        "shouldDownloadSubtitles": true,
+        "shouldDownloadSlideshowImages": false,
+        "shouldDownloadAvatars": true,
+        "shouldDownloadMusicCovers": true,
+        "proxyCountryCode": "US"
+      }
+    ]
+  },
+  {
+    "slug": "compass__crawler-google-places",
+    "actor_id": "compass/crawler-google-places",
+    "jobs": [
+      "input_04_places_restaurant"
+    ],
+    "description": "Scrapes Google Maps places to get business info, phone numbers, and reviews.",
+    "examples": [
+      {
+        "searchStringsArray": [
+          "restaurant",
+          "cafe"
+        ],
+        "locationQuery": "New York, USA",
+        "maxCrawledPlacesPerSearch": 50,
+        "language": "en",
+        "searchMatching": "all",
+        "placeMinimumStars": "four",
+        "website": "allPlaces",
+        "skipClosedPlaces": true,
+        "scrapePlaceDetailPage": true,
+        "scrapeTableReservationProvider": false,
+        "includeWebResults": false,
+        "scrapeDirectories": false,
+        "maxQuestions": 5,
+        "scrapeContacts": true,
+        "maximumLeadsEnrichmentRecords": 10,
+        "maxReviews": 10,
+        "reviewsSort": "newest",
+        "reviewsOrigin": "all",
+        "scrapeReviewsPersonalData": true,
+        "scrapeImageAuthors": true,
+        "allPlacesNoSearchAction": ""
+      },
+      {
+        "searchStringsArray": [
+          "gym",
+          "fitness center"
+        ],
+        "locationQuery": "Los Angeles, USA",
+        "maxCrawledPlacesPerSearch": 30,
+        "language": "en",
+        "searchMatching": "any",
+        "placeMinimumStars": "three",
+        "website": "allPlaces",
+        "skipClosedPlaces": false,
+        "scrapePlaceDetailPage": true,
+        "scrapeTableReservationProvider": false,
+        "includeWebResults": true,
+        "scrapeDirectories": false,
+        "maxQuestions": 2,
+        "scrapeContacts": true,
+        "maximumLeadsEnrichmentRecords": 5,
+        "maxReviews": 5,
+        "reviewsSort": "highestRanking",
+        "reviewsOrigin": "all",
+        "scrapeReviewsPersonalData": false,
+        "scrapeImageAuthors": false,
+        "allPlacesNoSearchAction": ""
+      },
+      {
+        "searchStringsArray": [
+          "hotel",
+          "motel"
+        ],
+        "locationQuery": "London, UK",
+        "maxCrawledPlacesPerSearch": 40,
+        "language": "en",
+        "searchMatching": "all",
+        "placeMinimumStars": "four",
+        "website": "withoutWebsite",
+        "skipClosedPlaces": true,
+        "scrapePlaceDetailPage": true,
+        "scrapeTableReservationProvider": true,
+        "includeWebResults": false,
+        "scrapeDirectories": false,
+        "maxQuestions": 3,
+        "scrapeContacts": true,
+        "maximumLeadsEnrichmentRecords": 8,
+        "maxReviews": 8,
+        "reviewsSort": "newest",
+        "reviewsOrigin": "google",
+        "scrapeReviewsPersonalData": true,
+        "scrapeImageAuthors": true,
+        "allPlacesNoSearchAction": ""
+      },
+      {
+        "searchStringsArray": [
+          "bookstore",
+          "library"
+        ],
+        "locationQuery": "Toronto, Canada",
+        "maxCrawledPlacesPerSearch": 20,
+        "language": "en",
+        "searchMatching": "any",
+        "placeMinimumStars": "three",
+        "website": "allPlaces",
+        "skipClosedPlaces": false,
+        "scrapePlaceDetailPage": false,
+        "scrapeTableReservationProvider": false,
+        "includeWebResults": true,
+        "scrapeDirectories": true,
+        "maxQuestions": 1,
+        "scrapeContacts": true,
+        "maximumLeadsEnrichmentRecords": 3,
+        "maxReviews": 3,
+        "reviewsSort": "highestRanking",
+        "reviewsOrigin": "all",
+        "scrapeReviewsPersonalData": false,
+        "scrapeImageAuthors": false,
+        "allPlacesNoSearchAction": ""
+      },
+      {
+        "searchStringsArray": [
+          "spa",
+          "wellness center"
+        ],
+        "locationQuery": "Sydney, Australia",
+        "maxCrawledPlacesPerSearch": 25,
+        "language": "en",
+        "searchMatching": "all",
+        "placeMinimumStars": "four",
+        "website": "withWebsite",
+        "skipClosedPlaces": true,
+        "scrapePlaceDetailPage": true,
+        "scrapeTableReservationProvider": true,
+        "includeWebResults": false,
+        "scrapeDirectories": false,
+        "maxQuestions": 4,
+        "scrapeContacts": true,
+        "maximumLeadsEnrichmentRecords": 6,
+        "maxReviews": 6,
+        "reviewsSort": "newest",
+        "reviewsOrigin": "google",
+        "scrapeReviewsPersonalData": true,
+        "scrapeImageAuthors": true,
+        "allPlacesNoSearchAction": ""
+      }
+    ]
+  },
+  {
+    "slug": "curious_coder__linkedin-jobs-scraper",
+    "actor_id": "curious_coder/linkedin-jobs-scraper",
+    "jobs": [
+      "input_11_linkedin_jobs"
+    ],
+    "description": "Scrapes LinkedIn to collect job postings and related details.",
+    "examples": [
+      {
+        "urls": [
+          "https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer&location=New%20York%2C%20United%20States&position=1&pageNum=0"
+        ],
+        "scrapeCompany": true,
+        "count": 15
+      },
+      {
+        "urls": [
+          "https://www.linkedin.com/jobs/search/?keywords=Data%20Scientist&location=San%20Francisco%2C%20California&position=1&pageNum=0"
+        ],
+        "scrapeCompany": true,
+        "count": 30
+      },
+      {
+        "urls": [
+          "https://www.linkedin.com/jobs/search/?keywords=Product%20Manager&location=London%2C%20United%20Kingdom&position=1&pageNum=0"
+        ],
+        "scrapeCompany": false,
+        "count": 25
+      },
+      {
+        "urls": [
+          "https://www.linkedin.com/jobs/search/?keywords=UX%20Designer&location=Toronto%2C%20Canada&position=1&pageNum=0"
+        ],
+        "scrapeCompany": true,
+        "count": 30
+      },
+      {
+        "urls": [
+          "https://www.linkedin.com/jobs/search/?keywords=DevOps%20Engineer&location=Sydney%2C%20Australia&position=1&pageNum=0"
+        ],
+        "scrapeCompany": false,
+        "count": 20
+      }
+    ]
+  },
+  {
+    "slug": "microworlds__leads-generator",
+    "actor_id": "microworlds/leads-generator",
+    "jobs": [
+      "input_09_company_email_status"
+    ],
+    "description": "Generates business leads and contact information from various sources.",
+    "examples": [
+      {
+        "max_result": 40,
+        "email_status": [
+          "verified"
+        ],
+        "contact_job_titles": [
+          "CEO",
+          "Founder"
+        ],
+        "company_locations_country": [
+          "United States"
+        ],
+        "company_industry": [
+          "Software"
+        ],
+        "keywords": [
+          "SaaS",
+          "cloud"
+        ]
+      },
+      {
+        "max_result": 50,
+        "email_status": [
+          "unverified"
+        ],
+        "contact_job_titles": [
+          "Marketing Manager"
+        ],
+        "company_locations_country": [
+          "Canada"
+        ],
+        "company_industry": [
+          "E-commerce"
+        ],
+        "keywords": [
+          "retail",
+          "online store"
+        ]
+      },
+      {
+        "max_result": 35,
+        "email_status": [
+          "verified"
+        ],
+        "contact_job_titles": [
+          "CTO",
+          "Engineering Manager"
+        ],
+        "company_locations_country": [
+          "United Kingdom"
+        ],
+        "company_industry": [
+          "Fintech"
+        ],
+        "keywords": [
+          "banking",
+          "finance"
+        ]
+      },
+      {
+        "max_result": 30,
+        "email_status": [
+          "verified"
+        ],
+        "contact_job_titles": [
+          "HR Manager",
+          "Recruiter"
+        ],
+        "company_locations_country": [
+          "Germany"
+        ],
+        "company_industry": [
+          "Manufacturing"
+        ],
+        "keywords": [
+          "industrial",
+          "factory"
+        ]
+      },
+      {
+        "max_result": 20,
+        "email_status": [
+          "unverified"
+        ],
+        "contact_job_titles": [
+          "Product Manager"
+        ],
+        "company_locations_country": [
+          "Australia"
+        ],
+        "company_industry": [
+          "Healthcare"
+        ],
+        "keywords": [
+          "medical",
+          "pharmaceutical"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "misceres__indeed-scraper",
+    "actor_id": "misceres/indeed-scraper",
+    "jobs": [
+      "input_10_jobs_sf",
+      "input_15_jobs_sf_dup"
+    ],
+    "description": "Scrapes job listings from Indeed for multiple positions and locations.",
+    "examples": [
+      {
+        "position": "Software Engineer",
+        "country": "US",
+        "location": "San Francisco, CA",
+        "maxItems": 50,
+        "parseCompanyDetails": true,
+        "saveOnlyUniqueItems": true,
+        "followApplyRedirects": false,
+        "startUrls": []
+      },
+      {
+        "position": "Data Analyst",
+        "country": "Canada",
+        "location": "Toronto, ON",
+        "maxItems": 30,
+        "parseCompanyDetails": false,
+        "saveOnlyUniqueItems": true,
+        "followApplyRedirects": true,
+        "startUrls": []
+      },
+      {
+        "position": "Marketing Manager",
+        "country": "UK",
+        "location": "London",
+        "maxItems": 20,
+        "parseCompanyDetails": true,
+        "saveOnlyUniqueItems": false,
+        "followApplyRedirects": false,
+        "startUrls": []
+      },
+      {
+        "position": "Registered Nurse",
+        "country": "Australia",
+        "location": "Sydney",
+        "maxItems": 40,
+        "parseCompanyDetails": true,
+        "saveOnlyUniqueItems": true,
+        "followApplyRedirects": true,
+        "startUrls": []
+      },
+      {
+        "position": "Project Manager",
+        "country": "Germany",
+        "location": "Berlin",
+        "maxItems": 25,
+        "parseCompanyDetails": false,
+        "saveOnlyUniqueItems": false,
+        "followApplyRedirects": false,
+        "startUrls": []
+      }
+    ]
+  },
+  {
+    "slug": "valig__indeed-jobs-scraper",
+    "actor_id": "valig/indeed-jobs-scraper",
+    "jobs": [
+      "input_17_empty"
+    ],
+    "description": "Extracts job postings from Indeed with details like title, company, and location.",
+    "examples": [
+      {
+        "country": "US",
+        "title": "Frontend Developer",
+        "location": "New York",
+        "limit": 50,
+        "datePosted": "7"
+      },
+      {
+        "country": "Canada",
+        "title": "Data Scientist",
+        "location": "Toronto",
+        "limit": 15,
+        "datePosted": "14"
+      },
+      {
+        "country": "UK",
+        "title": "UX Designer",
+        "location": "London",
+        "limit": 20,
+        "datePosted": "3"
+      },
+      {
+        "country": "Germany",
+        "title": "Backend Developer",
+        "location": "Berlin",
+        "limit": 30,
+        "datePosted": "10"
+      },
+      {
+        "country": "Australia",
+        "title": "Product Manager",
+        "location": "Sydney",
+        "limit": 25,
+        "datePosted": "7"
+      }
+    ]
+  },
+  {
+    "slug": "xmiso_scrapers__businesses-without-websites-leads-scraper-google-maps",
+    "actor_id": "xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps",
+    "jobs": [
+      "input_05_business_search"
+    ],
+    "description": "Collects basic info of local businesses from Google Maps that don’t have websites.",
+    "examples": [
+      {
+        "business_type": "Restaurant",
+        "country": "US",
+        "max_results": 50
+      },
+      {
+        "business_type": "Coffee Shop",
+        "country": "CA",
+        "max_results": 30
+      },
+      {
+        "business_type": "Bookstore",
+        "country": "UK",
+        "max_results": 20
+      },
+      {
+        "business_type": "Gym",
+        "country": "CA",
+        "max_results": 25
+      },
+      {
+        "business_type": "Bakery",
+        "country": "AU",
+        "max_results": 15
+      }
+    ]
+  },
+  {
+    "slug": "xmiso_scrapers__soon-to-open-businesses-leads-scraper-google-maps",
+    "actor_id": "xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps",
+    "jobs": [
+      "input_06_business_opening_date"
+    ],
+    "description": "Finds upcoming businesses on Google Maps and gathers their basic info.",
+    "examples": [
+      {
+        "business_type": "Restaurant",
+        "opening_date": "2025-12-01",
+        "country": "US",
+        "max_results": 50
+      },
+      {
+        "business_type": "Coffee Shop",
+        "opening_date": "2025-11-15",
+        "country": "CA",
+        "max_results": 30
+      },
+      {
+        "business_type": "Bookstore",
+        "opening_date": "2025-12-20",
+        "country": "UK",
+        "max_results": 20
+      },
+      {
+        "business_type": "Gym",
+        "opening_date": "2025-11-30",
+        "country": "AU",
+        "max_results": 25
+      },
+      {
+        "business_type": "Bakery",
+        "opening_date": "2025-12-05",
+        "country": "GB",
+        "max_results": 15
+      }
+    ]
+  }
+]

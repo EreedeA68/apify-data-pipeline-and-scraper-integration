@@ -1,0 +1,20 @@
+{
+  "max_result": 30,
+  "email_status": [
+    "verified"
+  ],
+  "contact_job_titles": [
+    "HR Manager",
+    "Recruiter"
+  ],
+  "company_locations_country": [
+    "Germany"
+  ],
+  "company_industry": [
+    "Manufacturing"
+  ],
+  "keywords": [
+    "industrial",
+    "factory"
+  ]
+}

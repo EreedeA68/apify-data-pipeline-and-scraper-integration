@@ -1,0 +1,16 @@
+{
+  "country": "us",
+  "query": "Data Scientist",
+  "location": "New York, NY",
+  "maxRows": 50,
+  "remote": "remote",
+  "level": "entry_level",
+  "sort": "relevance",
+  "jobType": "fulltime",
+  "fromDays": "7",
+  "postedBy": "employer",
+  "urls": [
+    "https://www.indeed.com/jobs?q=Data+Scientist&l=New+York"
+  ],
+  "maxRowsPerUrl": 50
+}

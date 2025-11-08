@@ -1,0 +1,16 @@
+{
+  "country": "ca",
+  "query": "Marketing Specialist",
+  "location": "Toronto",
+  "maxRows": 40,
+  "remote": "remote",
+  "level": "entry_level",
+  "sort": "date",
+  "jobType": "fulltime",
+  "fromDays": "7",
+  "postedBy": "employer",
+  "urls": [
+    "https://www.indeed.ca/jobs?q=Marketing+Specialist&l=Toronto"
+  ],
+  "maxRowsPerUrl": 40
+}

@@ -1,6 +1,7 @@
 # apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Fetches LinkedIn post comments, replies, and engagement data without needing cookies.
+
 
 ## Parameters (draft)
 
@@ -34,76 +35,73 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
   "postIds": [
     "7289521182721093633",
-    "https://www.linkedin.com/posts/satyanadella_big-day-for-microsoft-365-copilot-im-really-activity-7320867199693246465-BAA0/"
+    "https://www.linkedin.com/posts/satyanadella_big-day-for-microsoft-365-copilot-activity-7320867199693246465/"
   ],
   "page_number": 1,
   "sortOrder": "most recent",
-  "limit": 100
+  "limit": 50
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
-
-```json
-{
-  "postIds": []
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 2 — from catalog
 
 ```json
 {
   "postIds": [
-    "example"
+    "7320867199693246465",
+    "https://www.linkedin.com/posts/jeffbezos_amazon-expansion-activity-7310456789123456789/"
   ],
   "page_number": 1,
-  "sortOrder": "most recent",
-  "limit": 1
+  "sortOrder": "most relevant",
+  "limit": 30
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "postIds": [],
-  "page_number": 0,
-  "sortOrder": "most recent",
-  "limit": 0
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 5 — generated
+### Example 3 — from catalog
 
 ```json
 {
   "postIds": [
-    "7289521182721093633",
-    "https://www.linkedin.com/posts/satyanadella_big-day-for-microsoft-365-copilot-im-really-activity-7320867199693246465-BAA0/"
+    "7351234567890123456",
+    "https://www.linkedin.com/posts/sundarpichai_google-ai-activity-7331122334455667788/"
   ],
   "page_number": 2,
   "sortOrder": "most recent",
-  "limit": 101
+  "limit": 40
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 4 — from catalog
 
+```json
+{
+  "postIds": [
+    "7367890123456789012",
+    "https://www.linkedin.com/posts/melindagates_global-health-activity-7345566778899001122/"
+  ],
+  "page_number": 1,
+  "sortOrder": "most relevant",
+  "limit": 20
+}
+```
 
----
+### Example 5 — from catalog
+
+```json
+{
+  "postIds": [
+    "7378901234567890123",
+    "https://www.linkedin.com/posts/billgates_climate-change-activity-7356677889900112233/"
+  ],
+  "page_number": 3,
+  "sortOrder": "most recent",
+  "limit": 25
+}
+```
 

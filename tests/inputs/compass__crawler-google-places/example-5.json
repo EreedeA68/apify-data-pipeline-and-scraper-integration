@@ -1,0 +1,26 @@
+{
+  "searchStringsArray": [
+    "spa",
+    "wellness center"
+  ],
+  "locationQuery": "Sydney, Australia",
+  "maxCrawledPlacesPerSearch": 25,
+  "language": "en",
+  "searchMatching": "all",
+  "placeMinimumStars": "four",
+  "website": "withWebsite",
+  "skipClosedPlaces": true,
+  "scrapePlaceDetailPage": true,
+  "scrapeTableReservationProvider": true,
+  "includeWebResults": false,
+  "scrapeDirectories": false,
+  "maxQuestions": 4,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 6,
+  "maxReviews": 6,
+  "reviewsSort": "newest",
+  "reviewsOrigin": "google",
+  "scrapeReviewsPersonalData": true,
+  "scrapeImageAuthors": true,
+  "allPlacesNoSearchAction": ""
+}

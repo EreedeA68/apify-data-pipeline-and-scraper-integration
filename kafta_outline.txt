@@ -16,6 +16,11 @@ high-level
 - wrapper: `apify_wrapper.py` (calls apify client, saves results)
 - test fixtures: `tests/conftest.py` provides a `mock_apify_client` fixture for offline tests
 - dev tools: `tools/generate_inputs.py` and `tools/generate_results.py`
+ - primary runtime: `run.py` (use `jobs.json` as the job registry)
+ - canonical inputs: `tests/inputs/` (per-file json payloads). Per-actor example payloads are stored in `tests/inputs/<actor_slug>/example-<n>.json` and can be generated with `tools/cli.py populate-examples`.
+ - wrapper: `apify_wrapper.py` (calls apify client, saves results). Run outputs are persisted under `results/<actor_slug>/` as a timestamped JSON plus a `manifest_*.json` for tracing.
+ - test fixtures: `tests/conftest.py` provides a `mock_apify_client` fixture for offline tests
+ - dev tools: `tools/generate_inputs.py`, `tools/generate_results.py`, and the canonical `tools/cli.py` which also supports `populate-examples` and `generate-per-actor-excels`.
 
 quick commands
 --------------
@@ -45,6 +50,7 @@ dev tools
 ---------
 - `tools/generate_results.py` creates deterministic fake result files from `jobs.json` (useful for local testing).
 - `tools/generate_inputs.py` can split/merge a bundle of inputs (optional).
+ - `tools/generate_inputs.py` can split/merge a bundle of inputs (optional). Use `tools/cli.py populate-examples` to write curated example payloads from `docs/actors_catalog.json` into `tests/inputs/`.
 
 outputs (local)
 ---------------
@@ -58,6 +64,7 @@ housekeeping & cleanup notes
 - backups: originals are in `backups/` (e.g., `backups/inputs_20251031/`). remove or archive these when ready.
 - comment normalization: repository comments were normalized to lowercase as an internal style choice.
 - validators: validator helpers were moved into `tests/helpers_validators.py` and the top-level `validators.py` was removed; an archive copy is kept under `archive/validators.py`.
+ - validators: validator helpers were moved into `tests/helpers_validators.py` and the top-level `validators.py` was removed; an archive copy is kept under `archive/validators.py`. Tests and helper files were backed up to `backups/tests_backup/` during the cleanup.
 
 branch & push workflow
 ----------------------

@@ -1,0 +1,26 @@
+{
+  "searchStringsArray": [
+    "gym",
+    "fitness center"
+  ],
+  "locationQuery": "Los Angeles, USA",
+  "maxCrawledPlacesPerSearch": 30,
+  "language": "en",
+  "searchMatching": "any",
+  "placeMinimumStars": "three",
+  "website": "allPlaces",
+  "skipClosedPlaces": false,
+  "scrapePlaceDetailPage": true,
+  "scrapeTableReservationProvider": false,
+  "includeWebResults": true,
+  "scrapeDirectories": false,
+  "maxQuestions": 2,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 5,
+  "maxReviews": 5,
+  "reviewsSort": "highestRanking",
+  "reviewsOrigin": "all",
+  "scrapeReviewsPersonalData": false,
+  "scrapeImageAuthors": false,
+  "allPlacesNoSearchAction": ""
+}

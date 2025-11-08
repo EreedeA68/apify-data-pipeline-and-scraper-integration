@@ -1,6 +1,6 @@
 # xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Collects basic info of local businesses from Google Maps that don’t have websites.
 
 ## Parameters (draft)
 
@@ -31,58 +31,53 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "country": "All",
-  "max_results": 100
+  "business_type": "Restaurant",
+  "country": "US",
+  "max_results": 50
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "country": "All",
-  "last_updated": "2025-01-01",
-  "has_email": false,
-  "max_results": 1
+  "business_type": "Coffee Shop",
+  "country": "CA",
+  "max_results": 30
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "country": "All",
-  "last_updated": "2025-01-01",
-  "has_email": false,
-  "max_results": 0
+  "business_type": "Bookstore",
+  "country": "UK",
+  "max_results": 20
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
+### Example 4 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "country": "All",
-  "max_results": 101
+  "business_type": "Gym",
+  "country": "CA",
+  "max_results": 25
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 5 — from catalog
 
-
----
+```json
+{
+  "business_type": "Bakery",
+  "country": "AU",
+  "max_results": 15
+}
+```
 

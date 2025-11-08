@@ -1,0 +1,8 @@
+{
+  "queries": "Top coding bootcamps worldwide",
+  "resultsPerPage": 10,
+  "maxPagesPerQuery": 2,
+  "aiMode": "aiModeOff",
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false
+}

@@ -1,6 +1,6 @@
 # apimaestro/linkedin-jobs-scraper-api
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes LinkedIn job postings and details using the API.
 
 ## Parameters (draft)
 
@@ -37,81 +37,87 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "keywords": "engineer",
-  "location": "United States",
+  "keywords": "Software Engineer",
   "page_number": 1,
-  "limit": 100
-}
-```
-
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
-
-```json
-{
-  "keywords": "example",
-  "location": "example"
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
-
-```json
-{
-  "keywords": "example",
-  "location": "example",
-  "page_number": 1,
+  "limit": 50,
   "remote": "onsite",
   "sort": "relevant",
-  "date_posted": "month",
-  "experienceLevel": "internship",
-  "easy_apply": "true",
-  "under_10_applicants": "true",
-  "limit": 1
+  "date_posted": "past-week",
+  "experienceLevel": "entry_level",
+  "easy_apply": "false",
+  "under_10_applicants": "false"
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "keywords": "example",
-  "location": "example",
-  "page_number": 0,
-  "remote": "onsite",
-  "sort": "relevant",
-  "date_posted": "month",
-  "experienceLevel": "internship",
+  "keywords": "Data Scientist",
+  "location": " United States",
+  "page_number": 1,
+  "limit": 30,
+  "remote": "remote",
+  "sort": "recent",
+  "date_posted": "past-month",
+  "experienceLevel": "mid_level",
   "easy_apply": "true",
-  "under_10_applicants": "true",
-  "limit": 0
+  "under_10_applicants": "true"
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 5 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "keywords": "engineer_test",
-  "location": "United States",
+  "keywords": "Product Manager",
+  "location": "United Kingdom",
   "page_number": 2,
-  "limit": 101
+  "limit": 20,
+  "remote": "hybrid",
+  "sort": "relevant",
+  "date_posted": "past-week",
+  "experienceLevel": "senior",
+  "easy_apply": "true",
+  "under_10_applicants": "false"
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 4 — from catalog
 
+```json
+{
+  "keywords": "UX Designer",
+  "location": "Germany",
+  "page_number": 1,
+  "limit": 40,
+  "remote": "onsite",
+  "sort": "recent",
+  "date_posted": "past-month",
+  "experienceLevel": "mid_level",
+  "easy_apply": "false",
+  "under_10_applicants": "true"
+}
+```
 
----
+### Example 5 — from catalog
+
+```json
+{
+  "keywords": "Marketing Specialist",
+  "location": "Canada",
+  "page_number": 3,
+  "limit": 25,
+  "remote": "hybrid",
+  "sort": "relevant",
+  "date_posted": "past-week",
+  "experienceLevel": "entry_level",
+  "easy_apply": "true",
+  "under_10_applicants": "false"
+}
+```
 

@@ -1,6 +1,6 @@
 # misceres/indeed-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes job listings from Indeed for multiple positions and locations.
 
 ## Parameters (draft)
 
@@ -48,76 +48,78 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "position": "web developer",
+  "position": "Software Engineer",
   "country": "US",
-  "location": "San Francisco",
+  "location": "San Francisco, CA",
   "maxItems": 50,
-  "parseCompanyDetails": false,
+  "parseCompanyDetails": true,
   "saveOnlyUniqueItems": true,
-  "followApplyRedirects": false
+  "followApplyRedirects": false,
+  "startUrls": []
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "position": "example",
-  "country": "AQ",
-  "location": "example",
-  "maxItems": 1,
+  "position": "Data Analyst",
+  "country": "Canada",
+  "location": "Toronto, ON",
+  "maxItems": 30,
+  "parseCompanyDetails": false,
+  "saveOnlyUniqueItems": true,
+  "followApplyRedirects": true,
+  "startUrls": []
+}
+```
+
+### Example 3 — from catalog
+
+```json
+{
+  "position": "Marketing Manager",
+  "country": "UK",
+  "location": "London",
+  "maxItems": 20,
+  "parseCompanyDetails": true,
+  "saveOnlyUniqueItems": false,
+  "followApplyRedirects": false,
+  "startUrls": []
+}
+```
+
+### Example 4 — from catalog
+
+```json
+{
+  "position": "Registered Nurse",
+  "country": "Australia",
+  "location": "Sydney",
+  "maxItems": 40,
+  "parseCompanyDetails": true,
+  "saveOnlyUniqueItems": true,
+  "followApplyRedirects": true,
+  "startUrls": []
+}
+```
+
+### Example 5 — from catalog
+
+```json
+{
+  "position": "Project Manager",
+  "country": "Germany",
+  "location": "Berlin",
+  "maxItems": 25,
   "parseCompanyDetails": false,
   "saveOnlyUniqueItems": false,
   "followApplyRedirects": false,
-  "startUrls": [
-    "https://example.com/"
-  ],
-  "maxItemsPerSearch": 1
+  "startUrls": []
 }
 ```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
-
-```json
-{
-  "position": "example",
-  "country": "AQ",
-  "location": "example",
-  "maxItems": 0,
-  "parseCompanyDetails": false,
-  "saveOnlyUniqueItems": false,
-  "followApplyRedirects": false,
-  "startUrls": [],
-  "maxItemsPerSearch": 0
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "position": "web developer_test",
-  "country": "US",
-  "location": "San Francisco",
-  "maxItems": 52,
-  "parseCompanyDetails": false,
-  "saveOnlyUniqueItems": true,
-  "followApplyRedirects": false
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-
----
 

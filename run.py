@@ -3,8 +3,14 @@ import os
 import sys
 import json
 import argparse
+from pathlib import Path
 from apify_wrapper import ApifyClientWrapper # Import the class
 from typing import Union
+
+# inputs & results root
+REPO_ROOT = Path(__file__).resolve().parent
+INPUTS_ROOT = REPO_ROOT / 'tests' / 'inputs'
+RESULTS_ROOT = REPO_ROOT / 'results'
 
 
 def load_input_json(filepath: str) -> Union[dict, None]:
@@ -40,6 +46,7 @@ def main():
     run_parser.add_argument("--input_json", help="(Backwards-compatible) Path to the input JSON file for the actor run.")
     run_parser.add_argument("--format", choices=['json', 'csv'], default='json', help="Output format for results (default: json).")
     run_parser.add_argument("--dir", default='results', help="Directory to save results (default: results).")
+    run_parser.add_argument('--example', type=int, default=None, help='Example index (1-based) to use from tests/inputs/<actor_slug>/example-<n>.json')
     run_parser.add_argument("--max-items", type=int, default=None, help="Limit number of items to fetch (passed to wrapper).")
 
     # --- 'get-last-run' command ---
@@ -125,9 +132,27 @@ if __name__ == "__main__":
                         print(f"❌ Error: Job '{job_name}' must contain 'actor_id' and 'params_file' fields.", file=sys.stderr)
                         sys.exit(1)
 
-                    run_input = load_input_json(params_file)
+                    # If user specified an example index, prefer that example file under tests/inputs/<actor_slug>/
+                    run_input = None
+                    if args.example:
+                        actor_slug = actor_id.replace('/', '__')
+                        example_path = INPUTS_ROOT / actor_slug / f'example-{args.example}.json'
+                        if not example_path.exists():
+                            # try to auto-populate examples using tools.cli if available
+                            try:
+                                import tools.cli as tools_cli
+                                ns = argparse.Namespace(use_archived=False, actor=actor_slug, count=6, force=False, dry_run=False)
+                                tools_cli.cmd_populate_examples(ns)
+                            except Exception:
+                                pass
+                        if example_path.exists():
+                            run_input = load_input_json(str(example_path))
+                            if run_input is None:
+                                sys.exit(1)
                     if run_input is None:
-                        sys.exit(1)
+                        run_input = load_input_json(params_file)
+                        if run_input is None:
+                            sys.exit(1)
                 else:
                     # Backwards-compatible path: require both actor_id and input_json
                     if not args.actor_id or not args.input_json:
@@ -138,7 +163,7 @@ if __name__ == "__main__":
                     if run_input is None:
                         sys.exit(1)
 
-                # Execute the run
+                # Execute the run (live by default)
                 result = client.run_actor_and_get_results(
                     actor_id=actor_id,
                     run_input=run_input,
@@ -146,6 +171,32 @@ if __name__ == "__main__":
                     results_dir=args.dir,
                     max_items=args.max_items
                 )
+                # persist a copy of the result in results/<actor_slug>/ with metadata
+                try:
+                    actor_slug = actor_id.replace('/', '__')
+                    RESULTS_ROOT.mkdir(parents=True, exist_ok=True)
+                    dest_dir = RESULTS_ROOT / actor_slug
+                    dest_dir.mkdir(parents=True, exist_ok=True)
+                    ts = __import__('datetime').datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')
+                    ex_part = f"_example-{args.example}" if args.example else ''
+                    out_name = f"{actor_slug}{ex_part}_{ts}.json"
+                    out_path = dest_dir / out_name
+                    with out_path.open('w', encoding='utf-8') as fh:
+                        json.dump(result, fh, ensure_ascii=False, indent=2)
+                    # write manifest
+                    manifest = {
+                        'actor_id': actor_id,
+                        'actor_slug': actor_slug,
+                        'example': args.example,
+                        'timestamp': ts,
+                        'result_file': str(out_path)
+                    }
+                    manifest_path = dest_dir / f'manifest_{actor_slug}_{ts}.json'
+                    with manifest_path.open('w', encoding='utf-8') as fh:
+                        json.dump(manifest, fh, ensure_ascii=False, indent=2)
+                    print('Saved run result to', out_path)
+                except Exception as e:
+                    print('Warning: failed to save run result copy:', e)
 
         elif args.command == "get-last-run":
             result = client.get_last_run_results(

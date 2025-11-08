@@ -1,0 +1,10 @@
+{
+  "position": "Project Manager",
+  "country": "Germany",
+  "location": "Berlin",
+  "maxItems": 25,
+  "parseCompanyDetails": false,
+  "saveOnlyUniqueItems": false,
+  "followApplyRedirects": false,
+  "startUrls": []
+}

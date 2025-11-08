@@ -1,0 +1,13 @@
+{
+  "directUrls": [],
+  "resultsType": "place",
+  "resultsLimit": 5,
+  "onlyPostsNewerThan": "2025-03-01T00:00:00Z",
+  "isUserTaggedFeedURL": false,
+  "isUserReelFeedURL": false,
+  "search": "travel",
+  "searchType": "hashtag",
+  "searchLimit": 8,
+  "enhanceUserSearchWithFacebookPage": false,
+  "addParentData": false
+}

@@ -1,0 +1,16 @@
+{
+  "country": "uk",
+  "query": "Project Manager",
+  "location": "London",
+  "maxRows": 25,
+  "remote": "hybrid",
+  "level": "senior_level",
+  "sort": "relevance",
+  "jobType": "contract",
+  "fromDays": "30",
+  "postedBy": "staffing_agency",
+  "urls": [
+    "https://www.indeed.co.uk/jobs?q=Project+Manager&l=London"
+  ],
+  "maxRowsPerUrl": 25
+}

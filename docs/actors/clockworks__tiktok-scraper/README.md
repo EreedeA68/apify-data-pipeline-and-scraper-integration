@@ -1,6 +1,6 @@
 # clockworks/tiktok-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes TikTok videos and gathers basic stats like plays, likes, shares, and hashtags.
 
 ## Parameters (draft)
 
@@ -67,140 +67,138 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
   "hashtags": [
-    "fyp"
+    "fyp",
+    "travel"
   ],
-  "resultsPerPage": 100,
+  "resultsPerPage": 50,
   "profileScrapeSections": [
     "videos"
   ],
   "profileSorting": "latest",
   "excludePinnedPosts": false,
-  "searchSection": "",
+  "searchSection": "/video",
   "maxProfilesPerQuery": 10,
-  "scrapeRelatedVideos": false,
+  "scrapeRelatedVideos": true,
   "shouldDownloadVideos": false,
   "shouldDownloadCovers": false,
   "shouldDownloadSubtitles": false,
   "shouldDownloadSlideshowImages": false,
   "shouldDownloadAvatars": false,
   "shouldDownloadMusicCovers": false,
-  "proxyCountryCode": "None"
+  "proxyCountryCode": "US"
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
   "hashtags": [
-    "fyp"
+    "food",
+    "recipes"
   ],
-  "resultsPerPage": 1,
-  "profiles": [
-    "fyp"
-  ],
-  "profileScrapeSections": [
-    "fyp"
-  ],
-  "profileSorting": "latest",
-  "excludePinnedPosts": false,
-  "oldestPostDateUnified": "2025-01-01",
-  "newestPostDate": "2025-01-01",
-  "mostDiggs": 1,
-  "leastDiggs": 1,
-  "maxFollowersPerProfile": 1,
-  "maxFollowingPerProfile": 1,
-  "searchQueries": [
-    "example"
-  ],
-  "searchSection": "/video",
-  "maxProfilesPerQuery": 1,
-  "postURLs": [
-    "https://example.com/"
-  ],
-  "scrapeRelatedVideos": false,
-  "shouldDownloadVideos": false,
-  "shouldDownloadCovers": false,
-  "shouldDownloadSubtitles": false,
-  "shouldDownloadSlideshowImages": false,
-  "shouldDownloadAvatars": false,
-  "shouldDownloadMusicCovers": false,
-  "videoKvStoreIdOrName": "example",
-  "proxyCountryCode": "None"
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
-
-```json
-{
-  "hashtags": [],
-  "resultsPerPage": 0,
-  "profiles": [],
-  "profileScrapeSections": [],
-  "profileSorting": "latest",
-  "excludePinnedPosts": false,
-  "oldestPostDateUnified": "2025-01-01",
-  "newestPostDate": "2025-01-01",
-  "mostDiggs": 0,
-  "leastDiggs": 0,
-  "maxFollowersPerProfile": 0,
-  "maxFollowingPerProfile": 0,
-  "searchQueries": [],
-  "searchSection": "/video",
-  "maxProfilesPerQuery": 0,
-  "postURLs": [],
-  "scrapeRelatedVideos": false,
-  "shouldDownloadVideos": false,
-  "shouldDownloadCovers": false,
-  "shouldDownloadSubtitles": false,
-  "shouldDownloadSlideshowImages": false,
-  "shouldDownloadAvatars": false,
-  "shouldDownloadMusicCovers": false,
-  "videoKvStoreIdOrName": "example",
-  "proxyCountryCode": "None"
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "hashtags": [
-    "fyp"
-  ],
-  "resultsPerPage": 101,
+  "resultsPerPage": 30,
   "profileScrapeSections": [
     "videos"
   ],
-  "profileSorting": "latest",
-  "excludePinnedPosts": false,
-  "searchSection": "",
-  "maxProfilesPerQuery": 11,
+  "profileSorting": "popular",
+  "excludePinnedPosts": true,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 5,
   "scrapeRelatedVideos": false,
   "shouldDownloadVideos": false,
-  "shouldDownloadCovers": false,
+  "shouldDownloadCovers": true,
   "shouldDownloadSubtitles": false,
   "shouldDownloadSlideshowImages": false,
   "shouldDownloadAvatars": false,
-  "shouldDownloadMusicCovers": false,
-  "proxyCountryCode": "None"
+  "shouldDownloadMusicCovers": true,
+  "proxyCountryCode": "CA"
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 3 — from catalog
 
+```json
+{
+  "hashtags": [
+    "fitness",
+    "workout"
+  ],
+  "resultsPerPage": 40,
+  "profileScrapeSections": [
+    "Reposts"
+  ],
+  "profileSorting": "latest",
+  "excludePinnedPosts": false,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 8,
+  "scrapeRelatedVideos": true,
+  "shouldDownloadVideos": true,
+  "shouldDownloadCovers": true,
+  "shouldDownloadSubtitles": false,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadAvatars": true,
+  "shouldDownloadMusicCovers": false,
+  "proxyCountryCode": "GB"
+}
+```
 
----
+### Example 4 — from catalog
+
+```json
+{
+  "hashtags": [
+    "pets",
+    "cats"
+  ],
+  "resultsPerPage": 20,
+  "profileScrapeSections": [
+    "videos"
+  ],
+  "profileSorting": "oldest",
+  "excludePinnedPosts": false,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 6,
+  "scrapeRelatedVideos": false,
+  "shouldDownloadVideos": false,
+  "shouldDownloadCovers": false,
+  "shouldDownloadSubtitles": true,
+  "shouldDownloadSlideshowImages": true,
+  "shouldDownloadAvatars": false,
+  "shouldDownloadMusicCovers": false,
+  "proxyCountryCode": "AU"
+}
+```
+
+### Example 5 — from catalog
+
+```json
+{
+  "hashtags": [
+    "dance",
+    "challenges"
+  ],
+  "resultsPerPage": 60,
+  "profileScrapeSections": [
+    "Reposts"
+  ],
+  "profileSorting": "latest",
+  "excludePinnedPosts": true,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 12,
+  "scrapeRelatedVideos": true,
+  "shouldDownloadVideos": true,
+  "shouldDownloadCovers": true,
+  "shouldDownloadSubtitles": true,
+  "shouldDownloadSlideshowImages": false,
+  "shouldDownloadAvatars": true,
+  "shouldDownloadMusicCovers": true,
+  "proxyCountryCode": "US"
+}
+```
 

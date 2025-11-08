@@ -1,6 +1,7 @@
 # apify/facebook-posts-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes public Facebook posts, including text, images, reactions, and comments from pages or hashtags.
+
 
 ## Parameters (draft)
 
@@ -35,7 +36,39 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
+
+```json
+{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/natgeo/"
+    }
+  ],
+  "resultsLimit": 10,
+  "captionText": true,
+  "onlyPostsNewerThan": "2025-01-01",
+  "onlyPostsOlderThan": "2025-11-01"
+}
+```
+
+### Example 2 — from catalog
+
+```json
+{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/techcrunch/"
+    }
+  ],
+  "resultsLimit": 5,
+  "captionText": false,
+  "onlyPostsNewerThan": "2025-05-01",
+  "onlyPostsOlderThan": "2025-10-01"
+}
+```
+
+### Example 3 — from catalog
 
 ```json
 {
@@ -44,71 +77,38 @@ If you want a different template (YAML frontmatter, different column order, more
       "url": "https://www.facebook.com/humansofnewyork/"
     }
   ],
-  "resultsLimit": 20,
+  "resultsLimit": 15,
   "captionText": false
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
-
-```json
-{
-  "startUrls": [
-    "https://example.com/"
-  ]
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
-
-```json
-{
-  "startUrls": [
-    "https://example.com/"
-  ],
-  "resultsLimit": 1,
-  "captionText": false,
-  "onlyPostsNewerThan": "example",
-  "onlyPostsOlderThan": "example"
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "startUrls": [],
-  "resultsLimit": 0,
-  "captionText": false,
-  "onlyPostsNewerThan": "example",
-  "onlyPostsOlderThan": "example"
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 5 — generated
+### Example 4 — from catalog
 
 ```json
 {
   "startUrls": [
     {
-      "url": "https://www.facebook.com/humansofnewyork/"
+      "url": "https://www.facebook.com/nasa/"
     }
   ],
-  "resultsLimit": 21,
-  "captionText": false
+  "resultsLimit": 8,
+  "captionText": true,
+  "onlyPostsNewerThan": "2025-02-01",
+  "onlyPostsOlderThan": "2025-08-01"
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 5 — from catalog
 
-
----
+```json
+{
+  "startUrls": [
+    {
+      "url": "https://www.facebook.com/pewdiepie/"
+    }
+  ],
+  "resultsLimit": 12,
+  "captionText": false
+}
+```
 

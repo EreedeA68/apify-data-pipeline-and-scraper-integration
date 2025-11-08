@@ -1,0 +1,8 @@
+{
+  "queries": "Best universities in United States",
+  "resultsPerPage": 15,
+  "maxPagesPerQuery": 1,
+  "aiMode": "aiModeOff",
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false
+}

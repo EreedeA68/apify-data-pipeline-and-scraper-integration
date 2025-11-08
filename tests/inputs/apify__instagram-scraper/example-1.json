@@ -1,0 +1,15 @@
+{
+  "directUrls": [
+    "https://www.instagram.com/natgeo/"
+  ],
+  "resultsType": "posts",
+  "resultsLimit": 5,
+  "onlyPostsNewerThan": "2025-01-01T00:00:00Z",
+  "isUserTaggedFeedURL": false,
+  "isUserReelFeedURL": false,
+  "search": "",
+  "searchType": "hashtag",
+  "searchLimit": 4,
+  "enhanceUserSearchWithFacebookPage": false,
+  "addParentData": false
+}

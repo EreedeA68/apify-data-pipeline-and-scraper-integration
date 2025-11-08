@@ -1,0 +1,20 @@
+{
+  "max_result": 40,
+  "email_status": [
+    "verified"
+  ],
+  "contact_job_titles": [
+    "CEO",
+    "Founder"
+  ],
+  "company_locations_country": [
+    "United States"
+  ],
+  "company_industry": [
+    "Software"
+  ],
+  "keywords": [
+    "SaaS",
+    "cloud"
+  ]
+}

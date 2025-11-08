@@ -1,6 +1,7 @@
 # apify/google-search-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes Google search results (titles, links, snippets) for given queries or keywords.
+
 
 ## Parameters (draft)
 
@@ -66,148 +67,67 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "queries": "javascript\ntypescript\npython",
-  "resultsPerPage": 100,
+  "queries": "OpenAI GPT-5, ChatGPT, AI tools",
+  "resultsPerPage": 10,
   "maxPagesPerQuery": 1,
   "aiMode": "aiModeOff",
   "maximumLeadsEnrichmentRecords": 0,
-  "focusOnPaidAds": false,
-  "searchLanguage": "",
-  "languageCode": "",
-  "forceExactMatch": false,
-  "wordsInTitle": [],
-  "wordsInText": [],
-  "wordsInUrl": [],
-  "mobileResults": false,
-  "includeUnfilteredResults": false,
-  "saveHtml": false,
-  "saveHtmlToKeyValueStore": true,
-  "includeIcons": false
+  "focusOnPaidAds": false
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "queries": "example"
+  "queries": "Python tutorial, JavaScript tutorial",
+  "resultsPerPage": 5,
+  "maxPagesPerQuery": 2,
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "queries": "example",
-  "resultsPerPage": 1,
+  "queries": "Best universities in United States",
+  "resultsPerPage": 15,
   "maxPagesPerQuery": 1,
   "aiMode": "aiModeOff",
-  "maximumLeadsEnrichmentRecords": 1,
-  "leadsEnrichmentDepartments": [
-    "example"
-  ],
-  "focusOnPaidAds": false,
-  "countryCode": "af",
-  "searchLanguage": "ar",
-  "languageCode": "af",
-  "locationUule": "example",
-  "forceExactMatch": false,
-  "site": "example",
-  "relatedToSite": "example",
-  "wordsInTitle": [
-    "example"
-  ],
-  "wordsInText": [
-    "example"
-  ],
-  "wordsInUrl": [
-    "https://example.com/"
-  ],
-  "quickDateRange": "2025-01-01",
-  "beforeDate": "2025-01-01",
-  "afterDate": "2025-01-01",
-  "fileTypes": [
-    "example"
-  ],
-  "mobileResults": false,
-  "includeUnfilteredResults": false,
-  "saveHtml": false,
-  "saveHtmlToKeyValueStore": false,
-  "includeIcons": false
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
+### Example 4 — from catalog
 
 ```json
 {
-  "queries": "example",
-  "resultsPerPage": 0,
-  "maxPagesPerQuery": 0,
+  "queries": "Latest technology news 2025",
+  "resultsPerPage": 20,
+  "maxPagesPerQuery": 1,
   "aiMode": "aiModeOff",
   "maximumLeadsEnrichmentRecords": 0,
-  "leadsEnrichmentDepartments": [],
-  "focusOnPaidAds": false,
-  "countryCode": "af",
-  "searchLanguage": "ar",
-  "languageCode": "af",
-  "locationUule": "example",
-  "forceExactMatch": false,
-  "site": "example",
-  "relatedToSite": "example",
-  "wordsInTitle": [],
-  "wordsInText": [],
-  "wordsInUrl": [],
-  "quickDateRange": "2025-01-01",
-  "beforeDate": "2025-01-01",
-  "afterDate": "2025-01-01",
-  "fileTypes": [],
-  "mobileResults": false,
-  "includeUnfilteredResults": false,
-  "saveHtml": false,
-  "saveHtmlToKeyValueStore": false,
-  "includeIcons": false
+  "focusOnPaidAds": false
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 5 — generated
+### Example 5 — from catalog
 
 ```json
 {
-  "queries": "javascript\ntypescript\npython_test",
-  "resultsPerPage": 101,
+  "queries": "Top coding bootcamps worldwide",
+  "resultsPerPage": 10,
   "maxPagesPerQuery": 2,
   "aiMode": "aiModeOff",
-  "maximumLeadsEnrichmentRecords": 1,
-  "focusOnPaidAds": false,
-  "searchLanguage": "",
-  "languageCode": "",
-  "forceExactMatch": false,
-  "wordsInTitle": [],
-  "wordsInText": [],
-  "wordsInUrl": [],
-  "mobileResults": false,
-  "includeUnfilteredResults": false,
-  "saveHtml": false,
-  "saveHtmlToKeyValueStore": true,
-  "includeIcons": false
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false
 }
 ```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-
----
 

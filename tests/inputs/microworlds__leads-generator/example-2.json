@@ -1,0 +1,19 @@
+{
+  "max_result": 50,
+  "email_status": [
+    "unverified"
+  ],
+  "contact_job_titles": [
+    "Marketing Manager"
+  ],
+  "company_locations_country": [
+    "Canada"
+  ],
+  "company_industry": [
+    "E-commerce"
+  ],
+  "keywords": [
+    "retail",
+    "online store"
+  ]
+}

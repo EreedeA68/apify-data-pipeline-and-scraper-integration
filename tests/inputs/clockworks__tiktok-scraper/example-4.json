@@ -1,0 +1,22 @@
+{
+  "hashtags": [
+    "pets",
+    "cats"
+  ],
+  "resultsPerPage": 20,
+  "profileScrapeSections": [
+    "videos"
+  ],
+  "profileSorting": "oldest",
+  "excludePinnedPosts": false,
+  "searchSection": "/video",
+  "maxProfilesPerQuery": 6,
+  "scrapeRelatedVideos": false,
+  "shouldDownloadVideos": false,
+  "shouldDownloadCovers": false,
+  "shouldDownloadSubtitles": true,
+  "shouldDownloadSlideshowImages": true,
+  "shouldDownloadAvatars": false,
+  "shouldDownloadMusicCovers": false,
+  "proxyCountryCode": "AU"
+}

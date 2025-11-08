@@ -1,0 +1,26 @@
+{
+  "searchStringsArray": [
+    "bookstore",
+    "library"
+  ],
+  "locationQuery": "Toronto, Canada",
+  "maxCrawledPlacesPerSearch": 20,
+  "language": "en",
+  "searchMatching": "any",
+  "placeMinimumStars": "three",
+  "website": "allPlaces",
+  "skipClosedPlaces": false,
+  "scrapePlaceDetailPage": false,
+  "scrapeTableReservationProvider": false,
+  "includeWebResults": true,
+  "scrapeDirectories": true,
+  "maxQuestions": 1,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 3,
+  "maxReviews": 3,
+  "reviewsSort": "highestRanking",
+  "reviewsOrigin": "all",
+  "scrapeReviewsPersonalData": false,
+  "scrapeImageAuthors": false,
+  "allPlacesNoSearchAction": ""
+}

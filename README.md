@@ -4,9 +4,11 @@ A small, testable runner and tooling collection for running Apify actors and man
 
 This repository provides:
 - a single CLI (`tools/cli.py`) for merging/validating/generating inputs and results
-- a canonical inputs bundle used by tests (`tests/inputs/inputs_bundle.json`)
 - a `run.py` driver to run jobs listed in `jobs.json` and stream results to disk
 - fixtures and a deterministic fake Apify client for fast offline tests (`tests/conftest.py`)
+ - a single CLI (`tools/cli.py`) for merging/validating/generating inputs and results (now includes `populate-examples`)
+ - a `run.py` driver to run jobs listed in `jobs.json` and stream results to disk (now supports `--example` to prefer per-actor example inputs)
+ - fixtures and a deterministic fake Apify client for fast offline tests (`tests/conftest.py`)
 
 This README is written to be client-friendly and gives step-by-step instructions for common tasks.
 
@@ -32,7 +34,7 @@ Run tests
 python -m pytest -q
 ```
 
-Merge individual `tests/inputs/*.json` into the canonical bundle (or regenerate the bundle from backups):
+
 
 ```powershell
 python tools/cli.py merge-inputs --source-dir tests/inputs
@@ -57,6 +59,13 @@ Note about repository tools: to keep the `tools/` folder minimal and focused, on
 scripts have been moved to `backups/tools_backup/`. The canonical CLI entrypoint is `tools/cli.py`.
 If you need the originals, copy them from `backups/tools_backup/` back into `tools/` or inspect
 them directly in the backup folder.
+
+New / recent changes (summary)
+- Per-actor example inputs: generated example payloads now live under `tests/inputs/<actor_slug>/example-<n>.json`.
+- Actors catalog: a machine- and human-readable catalog was added at `docs/actors_catalog.json` and `docs/ACTORS_CATALOG.md`.
+- Per-actor Excel payloads: each actor has an optional workbook at `docs/actors/<actor_slug>/<actor_slug>.xlsx` for quick review.
+- CLI: `tools/cli.py populate-examples --actor <slug> [--count N]` writes those example files for an actor.
+- Runner: `run.py` now accepts `--example <n>` and when used will prefer `tests/inputs/<actor_slug>/example-<n>.json`. Run results are saved under `results/<actor_slug>/` with a timestamped JSON and a `manifest_*.json` for audit.
 
 ## Canonical inputs bundle
 

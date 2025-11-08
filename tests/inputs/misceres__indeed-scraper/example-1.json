@@ -1,0 +1,10 @@
+{
+  "position": "Software Engineer",
+  "country": "US",
+  "location": "San Francisco, CA",
+  "maxItems": 50,
+  "parseCompanyDetails": true,
+  "saveOnlyUniqueItems": true,
+  "followApplyRedirects": false,
+  "startUrls": []
+}

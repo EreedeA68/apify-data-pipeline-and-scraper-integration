@@ -1,6 +1,6 @@
 # microworlds/leads-generator
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Generates business leads and contact information from various sources.
 
 ## Parameters (draft)
 
@@ -46,120 +46,126 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "max_result": 1000,
+  "max_result": 40,
   "email_status": [
     "verified"
-  ]
-}
-```
-
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
-
-```json
-{
-  "max_result": 1,
+  ],
   "contact_job_titles": [
-    "example"
-  ],
-  "contact_job_not_titles": [
-    "example"
-  ],
-  "contact_levels": [
-    "example"
-  ],
-  "email_status": [
-    "example"
-  ],
-  "company_num_employees_range": [
-    "example"
+    "CEO",
+    "Founder"
   ],
   "company_locations_country": [
-    "example"
-  ],
-  "company_locations_city": [
-    "example"
-  ],
-  "company_not_locations_country": [
-    "example"
-  ],
-  "company_not_locations_city": [
-    "example"
+    "United States"
   ],
   "company_industry": [
-    "example"
+    "Software"
   ],
   "keywords": [
-    "example"
-  ],
-  "not_keywords": [
-    "example"
-  ],
-  "contact_location_country": [
-    "example"
-  ],
-  "contact_location_city": [
-    "example"
-  ],
-  "contact_not_location_country": [
-    "example"
-  ],
-  "contact_not_location_city": [
-    "example"
-  ],
-  "min_revenue": 1,
-  "max_revenue": 1
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
-
-```json
-{
-  "max_result": 0,
-  "contact_job_titles": [],
-  "contact_job_not_titles": [],
-  "contact_levels": [],
-  "email_status": [],
-  "company_num_employees_range": [],
-  "company_locations_country": [],
-  "company_locations_city": [],
-  "company_not_locations_country": [],
-  "company_not_locations_city": [],
-  "company_industry": [],
-  "keywords": [],
-  "not_keywords": [],
-  "contact_location_country": [],
-  "contact_location_city": [],
-  "contact_not_location_country": [],
-  "contact_not_location_city": [],
-  "min_revenue": 0,
-  "max_revenue": 0
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "max_result": 1001,
-  "email_status": [
-    "verified"
+    "SaaS",
+    "cloud"
   ]
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 2 — from catalog
 
+```json
+{
+  "max_result": 50,
+  "email_status": [
+    "unverified"
+  ],
+  "contact_job_titles": [
+    "Marketing Manager"
+  ],
+  "company_locations_country": [
+    "Canada"
+  ],
+  "company_industry": [
+    "E-commerce"
+  ],
+  "keywords": [
+    "retail",
+    "online store"
+  ]
+}
+```
 
----
+### Example 3 — from catalog
+
+```json
+{
+  "max_result": 35,
+  "email_status": [
+    "verified"
+  ],
+  "contact_job_titles": [
+    "CTO",
+    "Engineering Manager"
+  ],
+  "company_locations_country": [
+    "United Kingdom"
+  ],
+  "company_industry": [
+    "Fintech"
+  ],
+  "keywords": [
+    "banking",
+    "finance"
+  ]
+}
+```
+
+### Example 4 — from catalog
+
+```json
+{
+  "max_result": 30,
+  "email_status": [
+    "verified"
+  ],
+  "contact_job_titles": [
+    "HR Manager",
+    "Recruiter"
+  ],
+  "company_locations_country": [
+    "Germany"
+  ],
+  "company_industry": [
+    "Manufacturing"
+  ],
+  "keywords": [
+    "industrial",
+    "factory"
+  ]
+}
+```
+
+### Example 5 — from catalog
+
+```json
+{
+  "max_result": 20,
+  "email_status": [
+    "unverified"
+  ],
+  "contact_job_titles": [
+    "Product Manager"
+  ],
+  "company_locations_country": [
+    "Australia"
+  ],
+  "company_industry": [
+    "Healthcare"
+  ],
+  "keywords": [
+    "medical",
+    "pharmaceutical"
+  ]
+}
+```
 

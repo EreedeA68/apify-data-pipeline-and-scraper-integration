@@ -1,0 +1,20 @@
+{
+  "max_result": 35,
+  "email_status": [
+    "verified"
+  ],
+  "contact_job_titles": [
+    "CTO",
+    "Engineering Manager"
+  ],
+  "company_locations_country": [
+    "United Kingdom"
+  ],
+  "company_industry": [
+    "Fintech"
+  ],
+  "keywords": [
+    "banking",
+    "finance"
+  ]
+}

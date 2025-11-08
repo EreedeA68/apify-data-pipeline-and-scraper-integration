@@ -1,0 +1,26 @@
+{
+  "searchStringsArray": [
+    "restaurant",
+    "cafe"
+  ],
+  "locationQuery": "New York, USA",
+  "maxCrawledPlacesPerSearch": 50,
+  "language": "en",
+  "searchMatching": "all",
+  "placeMinimumStars": "four",
+  "website": "allPlaces",
+  "skipClosedPlaces": true,
+  "scrapePlaceDetailPage": true,
+  "scrapeTableReservationProvider": false,
+  "includeWebResults": false,
+  "scrapeDirectories": false,
+  "maxQuestions": 5,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 10,
+  "maxReviews": 10,
+  "reviewsSort": "newest",
+  "reviewsOrigin": "all",
+  "scrapeReviewsPersonalData": true,
+  "scrapeImageAuthors": true,
+  "allPlacesNoSearchAction": ""
+}

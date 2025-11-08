@@ -1,6 +1,6 @@
 # xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Finds upcoming businesses on Google Maps and gathers their basic info.
 
 ## Parameters (draft)
 
@@ -32,60 +32,58 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "opening_date": "All",
-  "country": "All",
-  "max_results": 100
+  "business_type": "Restaurant",
+  "opening_date": "2025-12-01",
+  "country": "US",
+  "max_results": 50
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "opening_date": "All",
-  "country": "All",
-  "last_updated": "2025-01-01",
-  "max_results": 1
+  "business_type": "Coffee Shop",
+  "opening_date": "2025-11-15",
+  "country": "CA",
+  "max_results": 30
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "opening_date": "All",
-  "country": "All",
-  "last_updated": "2025-01-01",
-  "max_results": 0
+  "business_type": "Bookstore",
+  "opening_date": "2025-12-20",
+  "country": "UK",
+  "max_results": 20
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
+### Example 4 — from catalog
 
 ```json
 {
-  "business_type": "All",
-  "opening_date": "All",
-  "country": "All",
-  "max_results": 101
+  "business_type": "Gym",
+  "opening_date": "2025-11-30",
+  "country": "AU",
+  "max_results": 25
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 5 — from catalog
 
-
----
+```json
+{
+  "business_type": "Bakery",
+  "opening_date": "2025-12-05",
+  "country": "GB",
+  "max_results": 15
+}
+```
 

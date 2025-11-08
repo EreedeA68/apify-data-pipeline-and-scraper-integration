@@ -1,0 +1,10 @@
+{
+  "position": "Registered Nurse",
+  "country": "Australia",
+  "location": "Sydney",
+  "maxItems": 40,
+  "parseCompanyDetails": true,
+  "saveOnlyUniqueItems": true,
+  "followApplyRedirects": true,
+  "startUrls": []
+}

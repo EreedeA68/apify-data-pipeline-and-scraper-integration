@@ -1,6 +1,6 @@
 # compass/crawler-google-places
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes Google Maps places to get business info, phone numbers, and reviews.
 
 ## Parameters (draft)
 
@@ -81,168 +81,158 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
   "searchStringsArray": [
-    "restaurant"
+    "restaurant",
+    "cafe"
   ],
   "locationQuery": "New York, USA",
   "maxCrawledPlacesPerSearch": 50,
   "language": "en",
   "searchMatching": "all",
-  "placeMinimumStars": "",
+  "placeMinimumStars": "four",
   "website": "allPlaces",
-  "skipClosedPlaces": false,
-  "scrapePlaceDetailPage": false,
+  "skipClosedPlaces": true,
+  "scrapePlaceDetailPage": true,
   "scrapeTableReservationProvider": false,
   "includeWebResults": false,
   "scrapeDirectories": false,
-  "maxQuestions": 0,
-  "scrapeContacts": false,
-  "maximumLeadsEnrichmentRecords": 0,
-  "maxReviews": 0,
+  "maxQuestions": 5,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 10,
+  "maxReviews": 10,
   "reviewsSort": "newest",
-  "reviewsFilterString": "",
   "reviewsOrigin": "all",
   "scrapeReviewsPersonalData": true,
+  "scrapeImageAuthors": true,
+  "allPlacesNoSearchAction": ""
+}
+```
+
+### Example 2 — from catalog
+
+```json
+{
+  "searchStringsArray": [
+    "gym",
+    "fitness center"
+  ],
+  "locationQuery": "Los Angeles, USA",
+  "maxCrawledPlacesPerSearch": 30,
+  "language": "en",
+  "searchMatching": "any",
+  "placeMinimumStars": "three",
+  "website": "allPlaces",
+  "skipClosedPlaces": false,
+  "scrapePlaceDetailPage": true,
+  "scrapeTableReservationProvider": false,
+  "includeWebResults": true,
+  "scrapeDirectories": false,
+  "maxQuestions": 2,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 5,
+  "maxReviews": 5,
+  "reviewsSort": "highestRanking",
+  "reviewsOrigin": "all",
+  "scrapeReviewsPersonalData": false,
   "scrapeImageAuthors": false,
   "allPlacesNoSearchAction": ""
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 3 — from catalog
 
 ```json
 {
   "searchStringsArray": [
-    "example"
+    "hotel",
+    "motel"
   ],
-  "locationQuery": "example",
-  "maxCrawledPlacesPerSearch": 1,
-  "language": "en",
-  "categoryFilterWords": [
-    "example"
-  ],
-  "searchMatching": "all",
-  "placeMinimumStars": "two",
-  "website": "allPlaces",
-  "skipClosedPlaces": false,
-  "scrapePlaceDetailPage": false,
-  "scrapeTableReservationProvider": false,
-  "includeWebResults": false,
-  "scrapeDirectories": false,
-  "maxQuestions": 1,
-  "scrapeContacts": false,
-  "maximumLeadsEnrichmentRecords": 1,
-  "leadsEnrichmentDepartments": [
-    "example"
-  ],
-  "maxReviews": 1,
-  "reviewsStartDate": "2025-01-01",
-  "reviewsSort": "newest",
-  "reviewsFilterString": "example",
-  "reviewsOrigin": "all",
-  "scrapeReviewsPersonalData": false,
-  "maxImages": 1,
-  "scrapeImageAuthors": false,
-  "countryCode": "us",
-  "city": "example",
-  "state": "example",
-  "county": "example",
-  "postalCode": "example",
-  "customGeolocation": {},
-  "startUrls": [
-    "https://example.com/"
-  ],
-  "placeIds": [
-    "example"
-  ],
-  "allPlacesNoSearchAction": "all_places_no_search_ocr"
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
-
-```json
-{
-  "searchStringsArray": [],
-  "locationQuery": "example",
-  "maxCrawledPlacesPerSearch": 0,
-  "language": "en",
-  "categoryFilterWords": [],
-  "searchMatching": "all",
-  "placeMinimumStars": "two",
-  "website": "allPlaces",
-  "skipClosedPlaces": false,
-  "scrapePlaceDetailPage": false,
-  "scrapeTableReservationProvider": false,
-  "includeWebResults": false,
-  "scrapeDirectories": false,
-  "maxQuestions": 0,
-  "scrapeContacts": false,
-  "maximumLeadsEnrichmentRecords": 0,
-  "leadsEnrichmentDepartments": [],
-  "maxReviews": 0,
-  "reviewsStartDate": "2025-01-01",
-  "reviewsSort": "newest",
-  "reviewsFilterString": "example",
-  "reviewsOrigin": "all",
-  "scrapeReviewsPersonalData": false,
-  "maxImages": 0,
-  "scrapeImageAuthors": false,
-  "countryCode": "us",
-  "city": "example",
-  "state": "example",
-  "county": "example",
-  "postalCode": "example",
-  "customGeolocation": {},
-  "startUrls": [],
-  "placeIds": [],
-  "allPlacesNoSearchAction": "all_places_no_search_ocr"
-}
-```
-
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 4 — generated
-
-```json
-{
-  "searchStringsArray": [
-    "restaurant"
-  ],
-  "locationQuery": "New York, USA_test",
-  "maxCrawledPlacesPerSearch": 51,
+  "locationQuery": "London, UK",
+  "maxCrawledPlacesPerSearch": 40,
   "language": "en",
   "searchMatching": "all",
-  "placeMinimumStars": "",
-  "website": "allPlaces",
-  "skipClosedPlaces": false,
-  "scrapePlaceDetailPage": false,
-  "scrapeTableReservationProvider": false,
+  "placeMinimumStars": "four",
+  "website": "withoutWebsite",
+  "skipClosedPlaces": true,
+  "scrapePlaceDetailPage": true,
+  "scrapeTableReservationProvider": true,
   "includeWebResults": false,
   "scrapeDirectories": false,
-  "maxQuestions": 1,
-  "scrapeContacts": false,
-  "maximumLeadsEnrichmentRecords": 1,
-  "maxReviews": 1,
+  "maxQuestions": 3,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 8,
+  "maxReviews": 8,
   "reviewsSort": "newest",
-  "reviewsFilterString": "",
-  "reviewsOrigin": "all",
+  "reviewsOrigin": "google",
   "scrapeReviewsPersonalData": true,
+  "scrapeImageAuthors": true,
+  "allPlacesNoSearchAction": ""
+}
+```
+
+### Example 4 — from catalog
+
+```json
+{
+  "searchStringsArray": [
+    "bookstore",
+    "library"
+  ],
+  "locationQuery": "Toronto, Canada",
+  "maxCrawledPlacesPerSearch": 20,
+  "language": "en",
+  "searchMatching": "any",
+  "placeMinimumStars": "three",
+  "website": "allPlaces",
+  "skipClosedPlaces": false,
+  "scrapePlaceDetailPage": false,
+  "scrapeTableReservationProvider": false,
+  "includeWebResults": true,
+  "scrapeDirectories": true,
+  "maxQuestions": 1,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 3,
+  "maxReviews": 3,
+  "reviewsSort": "highestRanking",
+  "reviewsOrigin": "all",
+  "scrapeReviewsPersonalData": false,
   "scrapeImageAuthors": false,
   "allPlacesNoSearchAction": ""
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 5 — from catalog
 
-
----
+```json
+{
+  "searchStringsArray": [
+    "spa",
+    "wellness center"
+  ],
+  "locationQuery": "Sydney, Australia",
+  "maxCrawledPlacesPerSearch": 25,
+  "language": "en",
+  "searchMatching": "all",
+  "placeMinimumStars": "four",
+  "website": "withWebsite",
+  "skipClosedPlaces": true,
+  "scrapePlaceDetailPage": true,
+  "scrapeTableReservationProvider": true,
+  "includeWebResults": false,
+  "scrapeDirectories": false,
+  "maxQuestions": 4,
+  "scrapeContacts": true,
+  "maximumLeadsEnrichmentRecords": 6,
+  "maxReviews": 6,
+  "reviewsSort": "newest",
+  "reviewsOrigin": "google",
+  "scrapeReviewsPersonalData": true,
+  "scrapeImageAuthors": true,
+  "allPlacesNoSearchAction": ""
+}
+```
 

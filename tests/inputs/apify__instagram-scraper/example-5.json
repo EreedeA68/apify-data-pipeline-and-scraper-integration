@@ -1,0 +1,15 @@
+{
+  "directUrls": [
+    "https://www.instagram.com/nike/"
+  ],
+  "resultsType": "posts",
+  "resultsLimit": 7,
+  "onlyPostsNewerThan": "2025-02-10T00:00:00Z",
+  "isUserTaggedFeedURL": false,
+  "isUserReelFeedURL": false,
+  "search": "",
+  "searchType": "user",
+  "searchLimit": 0,
+  "enhanceUserSearchWithFacebookPage": false,
+  "addParentData": false
+}

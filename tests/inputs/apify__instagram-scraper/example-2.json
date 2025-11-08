@@ -1,0 +1,15 @@
+{
+  "directUrls": [
+    "https://www.instagram.com/instagram/"
+  ],
+  "resultsType": "comments",
+  "resultsLimit": 3,
+  "onlyPostsNewerThan": "2025-02-01T00:00:00Z",
+  "isUserTaggedFeedURL": false,
+  "isUserReelFeedURL": false,
+  "search": "",
+  "searchType": "user",
+  "searchLimit": 0,
+  "enhanceUserSearchWithFacebookPage": false,
+  "addParentData": false
+}

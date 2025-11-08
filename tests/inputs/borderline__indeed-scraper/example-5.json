@@ -1,0 +1,16 @@
+{
+  "country": "au",
+  "query": "UX Designer",
+  "location": "Sydney",
+  "maxRows": 30,
+  "remote": "onsite",
+  "level": "mid_level",
+  "sort": "relevance",
+  "jobType": "fulltime",
+  "fromDays": "14",
+  "postedBy": "employer",
+  "urls": [
+    "https://au.indeed.com/jobs?q=UX+Designer&l=Sydney"
+  ],
+  "maxRowsPerUrl": 30
+}

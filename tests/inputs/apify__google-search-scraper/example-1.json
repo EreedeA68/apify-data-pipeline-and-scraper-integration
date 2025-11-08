@@ -1,0 +1,8 @@
+{
+  "queries": "OpenAI GPT-5, ChatGPT, AI tools",
+  "resultsPerPage": 10,
+  "maxPagesPerQuery": 1,
+  "aiMode": "aiModeOff",
+  "maximumLeadsEnrichmentRecords": 0,
+  "focusOnPaidAds": false
+}

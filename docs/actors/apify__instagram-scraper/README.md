@@ -1,6 +1,7 @@
 # apify/instagram-scraper
 
-This README was auto-generated from `inputschema.txt` and reformatted into a tidy template for review.
+Scrapes Instagram profiles, posts, and hashtags for public content.
+
 
 ## Parameters (draft)
 
@@ -31,39 +32,39 @@ If you want a different template (YAML frontmatter, different column order, more
 
 ## Examples
 
-### Example 1 — generated
+### Example 1 — from catalog
 
 ```json
 {
-  "\"directUrls": [
-    "https://example.com/"
+  "directUrls": [
+    "https://www.instagram.com/natgeo/"
   ],
   "resultsType": "posts",
-  "resultsLimit": 1,
-  "onlyPostsNewerThan": "example",
+  "resultsLimit": 5,
+  "onlyPostsNewerThan": "2025-01-01T00:00:00Z",
   "isUserTaggedFeedURL": false,
   "isUserReelFeedURL": false,
-  "search": "example",
-  "searchType": "user",
-  "searchLimit": 1,
+  "search": "",
+  "searchType": "hashtag",
+  "searchLimit": 4,
   "enhanceUserSearchWithFacebookPage": false,
   "addParentData": false
 }
 ```
 
-_Purpose: canonical or seed example._
-
-### Example 2 — generated
+### Example 2 — from catalog
 
 ```json
 {
-  "\"directUrls": [],
-  "resultsType": "posts",
-  "resultsLimit": 0,
-  "onlyPostsNewerThan": "example",
+  "directUrls": [
+    "https://www.instagram.com/instagram/"
+  ],
+  "resultsType": "comments",
+  "resultsLimit": 3,
+  "onlyPostsNewerThan": "2025-02-01T00:00:00Z",
   "isUserTaggedFeedURL": false,
   "isUserReelFeedURL": false,
-  "search": "example",
+  "search": "",
   "searchType": "user",
   "searchLimit": 0,
   "enhanceUserSearchWithFacebookPage": false,
@@ -71,30 +72,59 @@ _Purpose: canonical or seed example._
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
-
-### Example 3 — generated
+### Example 3 — from catalog
 
 ```json
 {
-  "\"directUrls": [
-    "https://example.com/"
-  ],
+  "directUrls": [],
   "resultsType": "posts",
-  "resultsLimit": 2,
-  "onlyPostsNewerThan": "example_test",
+  "resultsLimit": 5,
+  "onlyPostsNewerThan": "2025-01-15T00:00:00Z",
   "isUserTaggedFeedURL": false,
   "isUserReelFeedURL": false,
-  "search": "example",
-  "searchType": "user",
-  "searchLimit": 2,
+  "search": "nature",
+  "searchType": "hashtag",
+  "searchLimit": 10,
   "enhanceUserSearchWithFacebookPage": false,
   "addParentData": false
 }
 ```
 
-_Purpose: auto-generated: minimal/edge/safe variant._
+### Example 4 — from catalog
 
+```json
+{
+  "directUrls": [],
+  "resultsType": "place",
+  "resultsLimit": 5,
+  "onlyPostsNewerThan": "2025-03-01T00:00:00Z",
+  "isUserTaggedFeedURL": false,
+  "isUserReelFeedURL": false,
+  "search": "travel",
+  "searchType": "hashtag",
+  "searchLimit": 8,
+  "enhanceUserSearchWithFacebookPage": false,
+  "addParentData": false
+}
+```
 
----
+### Example 5 — from catalog
+
+```json
+{
+  "directUrls": [
+    "https://www.instagram.com/nike/"
+  ],
+  "resultsType": "posts",
+  "resultsLimit": 7,
+  "onlyPostsNewerThan": "2025-02-10T00:00:00Z",
+  "isUserTaggedFeedURL": false,
+  "isUserReelFeedURL": false,
+  "search": "",
+  "searchType": "user",
+  "searchLimit": 0,
+  "enhanceUserSearchWithFacebookPage": false,
+  "addParentData": false
+}
+```
 

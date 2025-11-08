@@ -1,0 +1,13 @@
+{
+  "directUrls": [],
+  "resultsType": "posts",
+  "resultsLimit": 5,
+  "onlyPostsNewerThan": "2025-01-15T00:00:00Z",
+  "isUserTaggedFeedURL": false,
+  "isUserReelFeedURL": false,
+  "search": "nature",
+  "searchType": "hashtag",
+  "searchLimit": 10,
+  "enhanceUserSearchWithFacebookPage": false,
+  "addParentData": false
+}
