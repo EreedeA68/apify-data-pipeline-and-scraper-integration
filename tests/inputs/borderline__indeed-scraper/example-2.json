@@ -3,7 +3,7 @@
   "query": "Software Engineer",
   "location": "San Francisco, CA",
   "maxRows": 100,
-  "remote": "onsite",
+  "remote": "hybrid",
   "level": "mid_level",
   "sort": "date",
   "jobType": "fulltime",

@@ -6,7 +6,7 @@
   "locationQuery": "Toronto, Canada",
   "maxCrawledPlacesPerSearch": 20,
   "language": "en",
-  "searchMatching": "any",
+  "searchMatching": "only_exact",
   "placeMinimumStars": "three",
   "website": "allPlaces",
   "skipClosedPlaces": false,

@@ -1,6 +1,6 @@
 {
   "directUrls": [],
-  "resultsType": "place",
+  "resultsType": "comments",
   "resultsLimit": 5,
   "onlyPostsNewerThan": "2025-03-01T00:00:00Z",
   "isUserTaggedFeedURL": false,

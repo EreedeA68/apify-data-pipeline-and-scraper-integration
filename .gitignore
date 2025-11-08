@@ -10,8 +10,9 @@ __pycache__/
 .pytest_cache/
 
 # Test output / results
-
+logs/
 outputs/
+backups/
 
 # Editor directories and files
 .vscode/

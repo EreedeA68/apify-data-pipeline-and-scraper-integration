@@ -143,7 +143,7 @@
         "isUserReelFeedURL": false,
         "search": "",
         "searchType": "user",
-        "searchLimit": 0,
+        "searchLimit": 2,
         "enhanceUserSearchWithFacebookPage": false,
         "addParentData": false
       },
@@ -162,7 +162,7 @@
       },
       {
         "directUrls": [],
-        "resultsType": "place",
+        "resultsType": "comments",
         "resultsLimit": 5,
         "onlyPostsNewerThan": "2025-03-01T00:00:00Z",
         "isUserTaggedFeedURL": false,
@@ -184,7 +184,7 @@
         "isUserReelFeedURL": false,
         "search": "",
         "searchType": "user",
-        "searchLimit": 0,
+        "searchLimit": 3,
         "enhanceUserSearchWithFacebookPage": false,
         "addParentData": false
       }
@@ -204,7 +204,7 @@
         "limit": 50,
         "remote": "onsite",
         "sort": "relevant",
-        "date_posted": "past-week",
+        "date_posted": "week",
         "experienceLevel": "entry_level",
         "easy_apply": "false",
         "under_10_applicants": "false"
@@ -216,7 +216,7 @@
         "limit": 30,
         "remote": "remote",
         "sort": "recent",
-        "date_posted": "past-month",
+        "date_posted": "month",
         "experienceLevel": "mid_level",
         "easy_apply": "true",
         "under_10_applicants": "true"
@@ -228,7 +228,7 @@
         "limit": 20,
         "remote": "hybrid",
         "sort": "relevant",
-        "date_posted": "past-week",
+        "date_posted": "week",
         "experienceLevel": "senior",
         "easy_apply": "true",
         "under_10_applicants": "false"
@@ -240,7 +240,7 @@
         "limit": 40,
         "remote": "onsite",
         "sort": "recent",
-        "date_posted": "past-month",
+        "date_posted": "day",
         "experienceLevel": "mid_level",
         "easy_apply": "false",
         "under_10_applicants": "true"
@@ -252,7 +252,7 @@
         "limit": 25,
         "remote": "hybrid",
         "sort": "relevant",
-        "date_posted": "past-week",
+        "date_posted": "week",
         "experienceLevel": "entry_level",
         "easy_apply": "true",
         "under_10_applicants": "false"
@@ -438,7 +438,7 @@
         "query": "Software Engineer",
         "location": "San Francisco, CA",
         "maxRows": 100,
-        "remote": "onsite",
+        "remote": "hybrid",
         "level": "mid_level",
         "sort": "date",
         "jobType": "fulltime",
@@ -458,7 +458,7 @@
         "level": "senior_level",
         "sort": "relevance",
         "jobType": "contract",
-        "fromDays": "30",
+        "fromDays": "3",
         "postedBy": "staffing_agency",
         "urls": [
           "https://www.indeed.co.uk/jobs?q=Project+Manager&l=London"
@@ -474,7 +474,7 @@
         "level": "entry_level",
         "sort": "date",
         "jobType": "fulltime",
-        "fromDays": "7",
+        "fromDays": "14",
         "postedBy": "employer",
         "urls": [
           "https://www.indeed.ca/jobs?q=Marketing+Specialist&l=Toronto"
@@ -558,7 +558,7 @@
         ],
         "resultsPerPage": 40,
         "profileScrapeSections": [
-          "Reposts"
+          "reposts"
         ],
         "profileSorting": "latest",
         "excludePinnedPosts": false,
@@ -602,7 +602,7 @@
         ],
         "resultsPerPage": 60,
         "profileScrapeSections": [
-          "Reposts"
+          "reposts"
         ],
         "profileSorting": "latest",
         "excludePinnedPosts": true,
@@ -661,7 +661,7 @@
         "locationQuery": "Los Angeles, USA",
         "maxCrawledPlacesPerSearch": 30,
         "language": "en",
-        "searchMatching": "any",
+        "searchMatching": "only_includes",
         "placeMinimumStars": "three",
         "website": "allPlaces",
         "skipClosedPlaces": false,
@@ -713,7 +713,7 @@
         "locationQuery": "Toronto, Canada",
         "maxCrawledPlacesPerSearch": 20,
         "language": "en",
-        "searchMatching": "any",
+        "searchMatching": "only_exact",
         "placeMinimumStars": "three",
         "website": "allPlaces",
         "skipClosedPlaces": false,
@@ -772,35 +772,35 @@
           "https://www.linkedin.com/jobs/search/?keywords=Software%20Engineer&location=New%20York%2C%20United%20States&position=1&pageNum=0"
         ],
         "scrapeCompany": true,
-        "count": 15
+        "count": 100
       },
       {
         "urls": [
           "https://www.linkedin.com/jobs/search/?keywords=Data%20Scientist&location=San%20Francisco%2C%20California&position=1&pageNum=0"
         ],
         "scrapeCompany": true,
-        "count": 30
+        "count": 120
       },
       {
         "urls": [
           "https://www.linkedin.com/jobs/search/?keywords=Product%20Manager&location=London%2C%20United%20Kingdom&position=1&pageNum=0"
         ],
         "scrapeCompany": false,
-        "count": 25
+        "count": 130
       },
       {
         "urls": [
           "https://www.linkedin.com/jobs/search/?keywords=UX%20Designer&location=Toronto%2C%20Canada&position=1&pageNum=0"
         ],
         "scrapeCompany": true,
-        "count": 30
+        "count": 125
       },
       {
         "urls": [
           "https://www.linkedin.com/jobs/search/?keywords=DevOps%20Engineer&location=Sydney%2C%20Australia&position=1&pageNum=0"
         ],
         "scrapeCompany": false,
-        "count": 20
+        "count": 135
       }
     ]
   },
@@ -825,7 +825,7 @@
           "United States"
         ],
         "company_industry": [
-          "Software"
+          "Aerospace & Defense"
         ],
         "keywords": [
           "SaaS",
@@ -844,7 +844,7 @@
           "Canada"
         ],
         "company_industry": [
-          "E-commerce"
+          "Banking"
         ],
         "keywords": [
           "retail",
@@ -864,7 +864,7 @@
           "United Kingdom"
         ],
         "company_industry": [
-          "Fintech"
+          "Computer & Network Security Services"
         ],
         "keywords": [
           "banking",
@@ -884,7 +884,7 @@
           "Germany"
         ],
         "company_industry": [
-          "Manufacturing"
+          "Food & Beverage"
         ],
         "keywords": [
           "industrial",
@@ -903,7 +903,7 @@
           "Australia"
         ],
         "company_industry": [
-          "Healthcare"
+          "Insurance"
         ],
         "keywords": [
           "medical",
@@ -933,7 +933,7 @@
       },
       {
         "position": "Data Analyst",
-        "country": "Canada",
+        "country": "CA",
         "location": "Toronto, ON",
         "maxItems": 30,
         "parseCompanyDetails": false,
@@ -953,7 +953,7 @@
       },
       {
         "position": "Registered Nurse",
-        "country": "Australia",
+        "country": "AU",
         "location": "Sydney",
         "maxItems": 40,
         "parseCompanyDetails": true,
@@ -963,7 +963,7 @@
       },
       {
         "position": "Project Manager",
-        "country": "Germany",
+        "country": "GR",
         "location": "Berlin",
         "maxItems": 25,
         "parseCompanyDetails": false,
@@ -982,35 +982,35 @@
     "description": "Extracts job postings from Indeed with details like title, company, and location.",
     "examples": [
       {
-        "country": "US",
+        "country": "us",
         "title": "Frontend Developer",
         "location": "New York",
         "limit": 50,
         "datePosted": "7"
       },
       {
-        "country": "Canada",
+        "country": "ca",
         "title": "Data Scientist",
         "location": "Toronto",
         "limit": 15,
         "datePosted": "14"
       },
       {
-        "country": "UK",
+        "country": "uk",
         "title": "UX Designer",
         "location": "London",
         "limit": 20,
         "datePosted": "3"
       },
       {
-        "country": "Germany",
+        "country": "gr",
         "title": "Backend Developer",
         "location": "Berlin",
         "limit": 30,
         "datePosted": "10"
       },
       {
-        "country": "Australia",
+        "country": "au",
         "title": "Product Manager",
         "location": "Sydney",
         "limit": 25,
@@ -1027,27 +1027,27 @@
     "description": "Collects basic info of local businesses from Google Maps that don’t have websites.",
     "examples": [
       {
-        "business_type": "Restaurant",
+        "business_type": "Restaurants & Food",
         "country": "US",
         "max_results": 50
       },
       {
-        "business_type": "Coffee Shop",
+        "business_type": "Coffee & Tea Shops",
         "country": "CA",
         "max_results": 30
       },
       {
-        "business_type": "Bookstore",
+        "business_type": "Education & Childcare",
         "country": "UK",
         "max_results": 20
       },
       {
-        "business_type": "Gym",
+        "business_type": "Real Estate & Housing",
         "country": "CA",
         "max_results": 25
       },
       {
-        "business_type": "Bakery",
+        "business_type": "Shops & Stores",
         "country": "AU",
         "max_results": 15
       }
@@ -1062,31 +1062,31 @@
     "description": "Finds upcoming businesses on Google Maps and gathers their basic info.",
     "examples": [
       {
-        "business_type": "Restaurant",
+        "business_type": "Bars & Nightlife",
         "opening_date": "2025-12-01",
         "country": "US",
         "max_results": 50
       },
       {
-        "business_type": "Coffee Shop",
+        "business_type": "Beauty & Personal Care",
         "opening_date": "2025-11-15",
         "country": "CA",
         "max_results": 30
       },
       {
-        "business_type": "Bookstore",
+        "business_type": "Health & Medical",
         "opening_date": "2025-12-20",
         "country": "UK",
         "max_results": 20
       },
       {
-        "business_type": "Gym",
+        "business_type": "Auto Services",
         "opening_date": "2025-11-30",
         "country": "AU",
         "max_results": 25
       },
       {
-        "business_type": "Bakery",
+        "business_type": "Retail & Specialty Shops",
         "opening_date": "2025-12-05",
         "country": "GB",
         "max_results": 15

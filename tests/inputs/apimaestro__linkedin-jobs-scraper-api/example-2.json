@@ -5,7 +5,7 @@
   "limit": 30,
   "remote": "remote",
   "sort": "recent",
-  "date_posted": "past-month",
+  "date_posted": "month",
   "experienceLevel": "mid_level",
   "easy_apply": "true",
   "under_10_applicants": "true"

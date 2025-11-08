@@ -1,0 +1,4 @@
+{
+  "status": "error",
+  "message": "Input is not valid: Field input.experienceLevel must be equal to one of the allowed values: \"\", \"internship\", \"entry\", \"associate\", \"mid_senior\", \"director\", \"executive\""
+}

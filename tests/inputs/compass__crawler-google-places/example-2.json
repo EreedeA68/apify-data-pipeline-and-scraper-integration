@@ -6,7 +6,7 @@
   "locationQuery": "Los Angeles, USA",
   "maxCrawledPlacesPerSearch": 30,
   "language": "en",
-  "searchMatching": "any",
+  "searchMatching": "only_includes",
   "placeMinimumStars": "three",
   "website": "allPlaces",
   "skipClosedPlaces": false,

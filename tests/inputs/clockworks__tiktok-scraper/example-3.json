@@ -5,7 +5,7 @@
   ],
   "resultsPerPage": 40,
   "profileScrapeSections": [
-    "Reposts"
+    "reposts"
   ],
   "profileSorting": "latest",
   "excludePinnedPosts": false,

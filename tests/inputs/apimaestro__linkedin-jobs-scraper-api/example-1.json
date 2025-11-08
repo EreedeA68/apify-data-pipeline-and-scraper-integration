@@ -4,7 +4,7 @@
   "limit": 50,
   "remote": "onsite",
   "sort": "relevant",
-  "date_posted": "past-week",
+  "date_posted": "week",
   "experienceLevel": "entry_level",
   "easy_apply": "false",
   "under_10_applicants": "false"

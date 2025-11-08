@@ -9,7 +9,7 @@
   "isUserReelFeedURL": false,
   "search": "",
   "searchType": "user",
-  "searchLimit": 0,
+  "searchLimit": 3,
   "enhanceUserSearchWithFacebookPage": false,
   "addParentData": false
 }

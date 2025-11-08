@@ -1,0 +1,4 @@
+{
+  "status": "error",
+  "message": "Input is not valid: Field input.opening_date must be equal to one of the allowed values: \"All\", \"October 2025\", \"November 2025\", \"December 2025\", \"January 2026\", \"February 2026\", \"March 2026\""
+}

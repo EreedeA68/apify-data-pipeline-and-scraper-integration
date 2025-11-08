@@ -47,6 +47,7 @@ def main():
     run_parser.add_argument("--format", choices=['json', 'csv'], default='json', help="Output format for results (default: json).")
     run_parser.add_argument("--dir", default='results', help="Directory to save results (default: results).")
     run_parser.add_argument('--example', type=int, default=None, help='Example index (1-based) to use from tests/inputs/<actor_slug>/example-<n>.json')
+    run_parser.add_argument('--overwrite', action='store_true', help='If set, remove prior result/manifest files for this actor/example before saving the new result')
     run_parser.add_argument("--max-items", type=int, default=None, help="Limit number of items to fetch (passed to wrapper).")
 
     # --- 'get-last-run' command ---
@@ -179,6 +180,25 @@ if __name__ == "__main__":
                     dest_dir.mkdir(parents=True, exist_ok=True)
                     ts = __import__('datetime').datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')
                     ex_part = f"_example-{args.example}" if args.example else ''
+                    # If overwrite requested, delete existing matching files for this actor/example
+                    if getattr(args, 'overwrite', False):
+                        try:
+                            pattern = f"{actor_slug}{ex_part}_*.json"
+                            for p in dest_dir.glob(pattern):
+                                try:
+                                    p.unlink()
+                                except Exception:
+                                    pass
+                            # also remove manifests for this actor (same timestamp patterns)
+                            manifest_pattern = f"manifest_{actor_slug}_*.json"
+                            for m in dest_dir.glob(manifest_pattern):
+                                try:
+                                    m.unlink()
+                                except Exception:
+                                    pass
+                        except Exception:
+                            pass
+
                     out_name = f"{actor_slug}{ex_part}_{ts}.json"
                     out_path = dest_dir / out_name
                     with out_path.open('w', encoding='utf-8') as fh:
