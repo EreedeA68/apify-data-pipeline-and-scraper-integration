@@ -43,163 +43,159 @@ python tools/cli.py merge-inputs --source-dir tests/inputs
 Generate per-key input files from the bundle (tests also do this automatically):
 
 ```powershell
-python tools/cli.py generate-inputs --out-dir tests/inputs
+#+ Apify_Handler
+
+A small, testable runner and tooling collection for running Apify actors and managing per-file input examples.
+
+This repository provides:
+- a canonical job registry (`jobs.json`) mapping friendly job names to `actor_id` and `params_file`
+- a `run.py` driver to run jobs and stream results to disk (supports `--example` to use per-actor example inputs)
+- `tools/cli.py` — a single CLI for generating and managing per-actor examples and auxiliary input tooling
+- test fixtures and a deterministic fake Apify client for offline tests (`tests/conftest.py`)
+
+This README documents the current per-file inputs workflow (preferred) and the available tooling.
+
+## Quickstart (local development)
+
+Prerequisites
+- Python 3.10+ (recommended)
+- Git
+- An Apify API token (set as env var `APIFY_TOKEN` or `APIFY_API_TOKEN` when running live actors)
+
+Install
+
+```powershell
+cd 'c:\Users\abdulmalik\Desktop\clients repo\Apify_Handler'
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
 ```
 
-Run a job from `jobs.json` (example):
+Run tests
+
+```powershell
+python -m pytest -q
+```
+
+## Per-file inputs (recommended)
+
+We now prefer a per-file inputs workflow where each actor/job has small, editable JSON example files. Put them under:
+
+```
+tests/inputs/<actor_slug>/example-<n>.json
+```
+
+Why per-file examples?
+- Easier to edit and review small examples during iterative testing
+- Simpler to run single examples locally (no bundle lookup)
+- Works well with the interactive rerun and backup flows implemented in the runner
+
+Generate per-actor example files
+
+```powershell
+python tools/cli.py populate-examples --actor <actor_slug> [--count N]
+```
+
+This writes example JSONs to `tests/inputs/<actor_slug>/` and (optionally) an Excel workbook under `docs/actors/<actor_slug>/` for review.
+
+Running a specific example
+
+The runner prefers per-file inputs when you pass `--example`:
 
 ```powershell
 setx APIFY_TOKEN "<your_token>"
-python run.py run --job override_input_11 --format json --dir results
+python run.py run --job <job_name> --example 4 --overwrite --dir results 2>&1 | Tee-Object -FilePath .\logs\interactive\<actor_slug>_example-4.log
 ```
 
-Result files are written into `results/` and include the actor name and run id in the filename.
+- `--example <n>` picks `tests/inputs/<actor_slug>/example-<n>.json` (if present).
+- `--overwrite` controls safe overwrite/backup semantics for saved result files (see runner docs).
 
-Note about repository tools: to keep the `tools/` folder minimal and focused, one-off or older utility
-scripts have been moved to `backups/tools_backup/`. The canonical CLI entrypoint is `tools/cli.py`.
-If you need the originals, copy them from `backups/tools_backup/` back into `tools/` or inspect
-them directly in the backup folder.
+Saved results and logs
 
-New / recent changes (summary)
-- Per-actor example inputs: generated example payloads now live under `tests/inputs/<actor_slug>/example-<n>.json`.
-- Actors catalog: a machine- and human-readable catalog was added at `docs/actors_catalog.json` and `docs/ACTORS_CATALOG.md`.
-- Per-actor Excel payloads: each actor has an optional workbook at `docs/actors/<actor_slug>/<actor_slug>.xlsx` for quick review.
-- CLI: `tools/cli.py populate-examples --actor <slug> [--count N]` writes those example files for an actor.
-- Runner: `run.py` now accepts `--example <n>` and when used will prefer `tests/inputs/<actor_slug>/example-<n>.json`. Run results are saved under `results/<actor_slug>/` with a timestamped JSON and a `manifest_*.json` for audit.
+- Live run streams: `results/<actor>_results_<runId>.json` (streamed output)
+- Per-example saved run: `results/<actor_slug>/<actor_slug>_example-<n>_<timestamp>.json` (timestamped audit copy)
+- Manifests: `manifest_*.json` are created alongside saved results for traceability.
+- Interactive logs: `logs/interactive/<actor_slug>/example-<n>_<timestamp>.log`
 
-## Canonical inputs bundle
+Encoding and Windows notes
 
-The single source of truth for input payloads used by tests is `tests/inputs/inputs_bundle.json`.
-Each key should map to a single input object. Tests recreate per-file JSONs from this bundle so tests remain deterministic and repository stays uncluttered.
+- JSON files are read with `utf-8-sig` to handle BOMs.
+- When the runner spawns child Python processes it forces UTF-8 in the environment (`PYTHONIOENCODING='utf-8'`, `PYTHONUTF8='1'`) to avoid encoding issues on Windows.
 
-How to add a new entry:
-1. Edit `tests/inputs/inputs_bundle.json` and add the new key and payload.
-2. Optionally run `python tools/cli.py generate-inputs --out-dir tests/inputs` to write per-key files.
+## Compatibility: canonical inputs bundle (legacy / optional)
+
+Historically this project used a single `inputs_bundle.json` (aka "bundle") as the canonical source and tools to split/merge it. That flow still exists for compatibility, but it is no longer the recommended day-to-day workflow.
+
+If you still want to regenerate per-key files from a bundle you can run:
+
+```powershell
+python tools/cli.py merge-inputs --source-dir tests/inputs
+python tools/cli.py generate-inputs --out-dir tests/inputs
+```
+
+Notes:
+- The test fixtures (`tests/conftest.py`) will recreate per-file JSONs from `tests/inputs/inputs_bundle.json` if that bundle is present — this preserves deterministic tests for CI.
+- Prefer creating per-actor example files via `populate-examples` and editing them directly.
 
 ## Jobs configuration (`jobs.json`)
 
-`jobs.json` maps friendly job names to `actor_id` and either `params_file` or `params_key`:
+`jobs.json` maps friendly job names to `actor_id` and a `params_file` (path to a JSON payload in `tests/inputs/`). Example:
 
 ```json
 {
-  "job_name": {
-    "actor_id": "owner/actor-name",
-    "params_key": "bundle_key"
+  "job_scraper_sf": {
+    "actor_id": "apify/instagram-scraper",
+    "params_file": "tests/inputs/xmiso_scrapers__example-actor/example-1.json"
   }
 }
 ```
 
-If an entry uses `params_key` the runner (`run.py`) will look up the payload inside the canonical bundle.
+When using `--example`, the runner will prefer the per-actor example file over a bundle lookup.
 
-## CLI reference
+## Tools & useful commands
 
-Run `python tools/cli.py --help` for full usage. Key subcommands:
-- `merge-inputs`: combine many per-key JSONs into a canonical bundle
-- `generate-inputs`: write per-key JSON files from the bundle
-- `validate-inputs`: run schema/shape checks against the bundle
-- `generate-api-payloads`: create an Excel or docs of payloads for review
+- `tools/cli.py populate-examples --actor <slug> [--count N]` — create example JSONs for an actor
+- `tools/cli.py merge-inputs` / `generate-inputs` — legacy bundle helpers (use sparingly)
+- `tools/cli.py validate-inputs` — schema checks for inputs
+- Rerun helpers (under `tools/`): identify failing examples (`failing_examples.json`), rerun only failed examples with safe backups, and produce rerun summaries. These are used during live-testing iterations.
+
+Run a mapped job (example):
+
+```powershell
+python run.py run --job "<job_name>" --dir results
+```
+
+Run a direct actor run (alternate):
+
+```powershell
+python run.py run --actor_id apify/some-actor --input_json tests/inputs/input_01.json --dir results
+```
+
+## Tests and fixtures
+
+- The test suite uses pytest. `tests/conftest.py` provides the `mock_apify_client` fixture which uses a `FakeApifyClient` so tests run offline and deterministically.
+
+Run tests:
+
+```powershell
+pytest -q
+```
 
 ## Troubleshooting & best practices
 
-- Keep `APIFY_TOKEN` secret. Do not commit it to the repo.
-- When you add new actor ids to `jobs.json`, validate the actor id on Apify console first.
-- If a job fails with `Actor not found` it means the `actor_id` in `jobs.json` is a placeholder and needs real value.
-- Use the `--dry-run` mode of the cleanup script before applying comment removals.
+- Keep `APIFY_TOKEN`/`APIFY_API_TOKEN` secret and set it in your environment when performing live runs.
+- If a run fails with schema validation errors, open the example file under `tests/inputs/<actor_slug>/` and adjust fields to match the actor input schema (see `docs/ACTORS_CATALOG.md` for canonical schemas and allowed enum values).
+- For interactive debugging, run a single example and tee the output to a log file (PowerShell example above).
+- If you hit Apify account limits (e.g., "Monthly usage hard limit exceeded"), either reduce run intensity or upgrade your Apify plan.
 
 ## Contact & support
 
 If you need help, open an issue or contact the repository maintainer.
 
 ---
-README generated by automation — you can edit for company-specific details.
-Scalable Apify Task RunnerThis framework provides a scalable and configurable way to run and manage Apify scraping jobs. Instead of hard-coding actor IDs and inputs, all tasks are defined in simple JSON files, allowing you to add, remove, or modify scraping jobs without touching the core Python code.How It Works: The 3-Step ProcessThe entire workflow is designed to be simple and repeatable:Configure: Define the specific arguments for your scraper (e.g., search terms, location) in a dedicated JSON file inside the inputs/ folder.Register: Link a human-readable name (like "Scrape Yelp for Restaurants") to your configuration file and an action (like "run a scraper") in the main tasks.json file.Execute: Run the task from your terminal using the name you just registered.Project Structure.
-├── inputs/               # Directory for all scraper-specific argument files
-│   ├── README.md         # Documentation on how to create input files
-│   └── ... (your .json parameter files)
-```markdown
-Apify_Handler — Task runner and test utilities for Apify actors
 
-This repository contains a small Python framework and utilities to run Apify actors (scrapers) using JSON-configured inputs and a job-mapping file. It also includes test helpers and local generators so you can develop and validate runs without calling the real Apify API.
-
-Highlights
-- Primary runtime mapping: `jobs.json` — maps friendly job names to an actor id and an input file.
-- CLI entry point: `run.py` — unified runner supporting mapped jobs and direct actor runs.
-- Test helpers: `tests/conftest.py` provides a `mock_apify_client` fixture (FakeApifyClient) so tests run offline and deterministically.
-- Dev tools: `tools/generate_inputs.py` and `tools/generate_results.py` help create or split inputs and produce deterministic fake results for development.
-
-Quick start
-1) Install dependencies (recommended in a venv):
-
-```powershell
-pip install apify-client python-dotenv pytest
-```
-
-2) Set your API token (for live runs) in `.env` in the repo root — either `APIFY_TOKEN` or `APIFY_API_TOKEN` are accepted:
-
-```text
-APIFY_TOKEN="your_secret_api_token_here"
-```
-
-3) Run a mapped job (preferred):
-
-```powershell
-python run.py run --job "<job_name>" --dir results
-```
-
-4) Run a direct actor run (alternate mode):
-
-```powershell
-python run.py run --actor_id apify/some-actor --input_json tests/inputs/input_01.json --dir results
-```
-
-Jobs mapping (`jobs.json`)
- - `jobs.json` is the canonical registry used by `run.py`. Each entry maps a friendly `job_name` to an `actor_id` and `params_file` (path to a JSON payload in `tests/inputs/` or elsewhere). Example entry:
-
-```json
-{
-  "job_scraper_sf": {
-    "actor_id": "apify/instagram-scraper",
-    "params_file": "tests/inputs/input_01_instagram_hashtag.json"
-  }
-}
-```
-
-Inputs
-- Inputs live under `tests/inputs/` as individual JSON files (we keep them there for easy editing and test parametrization).
-- Optional: `tools/generate_inputs.py` can merge/split a canonical bundle (`tests/inputs_bundle.json`) if you prefer a single-file source of truth.
-
-Tests and fixtures
-- The test suite uses pytest. `tests/conftest.py` provides the `mock_apify_client` fixture which monkeypatches the wrapper to use a `FakeApifyClient` (no network calls).
-- To run the tests:
-
-```powershell
-pytest -q
-```
-
-- If you want lighter CI, keep a small smoke test and mark the larger, parametrized tests with `@pytest.mark.slow` so they run manually or on-demand.
-
-Developer tools
-- `tools/generate_results.py` — creates deterministic fake result JSONs for inputs referenced in `jobs.json` (useful for local testing without network).
-- `tools/generate_inputs.py` — helpers to generate or split input bundles (optional).
-
-Legacy files and cleanup notes
-- This project previously used `tasks.json` and contains an older `Apify_Handler-claude-revision/` directory with generators and docs that reference `tasks.json`.
-- We now standardize on `jobs.json`. If you plan to remove `tasks.json` or the `claude-revision/` folder, back them up first. See `backups/` where the original README is stored.
-
-Safe removal checklist (recommended before deleting legacy files):
-1. Back up files: copy `tasks.json`, `Apify_Handler-claude-revision/`, and any long `results/` artifacts into `backups/removed_files/<timestamp>/`.
-2. Search for references: `Select-String -Path . -Pattern 'tasks.json' -SimpleMatch -List` and update scripts/docs.
-3. Update scripts to use `jobs.json` or archive the old scripts with a clear deprecation note.
-
-Notes on tests you may want to delete
-- `tests/test_all_inputs.py` and `tests/test_inputs.py` exercised many input variants. If you remove them, consider keeping at least a small smoke test that covers the main run path (the FakeApifyClient fixture in `conftest.py` makes that easy).
-
-Where to look next
-- Runtime wrapper: `apify_wrapper.py`
+This README focuses on the current per-file example workflow. The legacy bundle workflow is preserved only for compatibility and CI determinism; prefer per-actor `example-*.json` files for development and interactive testing.
 - CLI: `run.py`
-- Jobs mapping: `jobs.json`
-- Inputs: `tests/inputs/`
-- Dev tools: `tools/`
-- Tests & fixtures: `tests/` (see `conftest.py`)
 
+- Jobs mapping: `jobs.json`
 

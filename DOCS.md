@@ -53,62 +53,83 @@ python tools/cli.py generate-results --name smoke --count 3
 python tools/cli.py generate-inputs
 
 # Generate API payloads spreadsheet (requires openpyxl)
-  python tools/cli.py generate-api-payloads
-  # Populate example inputs for an actor (writes to tests/inputs/<actor_slug>/)
-  python tools/cli.py populate-examples --actor apify__instagram-scraper --count 3
+  ````markdown
+  Tests, tools, and developer documentation
 
-# Run tests (passes through extra pytest args)
-python tools/cli.py combined-tests -k some_test_marker
-```
+  Overview
 
-New flags and helpers
+  This repository now prefers a per-file inputs workflow (editable example JSONs per actor) for development and interactive testing. The legacy single-file "bundle" (`tests/inputs/inputs_bundle.json`) is still supported for CI determinism and compatibility, but per-actor example files are the recommended day-to-day approach.
 
-- Merge from a staging folder without moving files:
+  All tooling is consolidated in a single entrypoint at `tools/cli.py`.
 
-```powershell
-python tools/cli.py merge-inputs --source-dir staging\inputs
-```
+  Note about archived utilities: older standalone helper scripts were moved into `backups/tools_backup/`. `tools/cli.py` implements the supported functionality; restore any archived script by copying it back from the backup folder if you have a special need.
 
-- Avoid accidental overwrites: auto-rename colliding keys
+  Key files
 
-```powershell
-python tools/cli.py merge-inputs --auto-rename
-```
+  - `tools/cli.py` — the single CLI entrypoint for repository tooling. Important subcommands include:
+    - `populate-examples` — write curated per-actor example JSONs to `tests/inputs/<actor_slug>/example-<n>.json`
+    - `generate-per-actor-excels` — create optional per-actor workbooks under `docs/actors/<actor_slug>/`
+    - `validate-inputs` — schema checks for inputs and job references
+    - `merge-inputs` / `generate-inputs` — legacy helpers to combine or split a canonical bundle (see compatibility notes)
+    - `generate-results` — generate deterministic sample result JSON/JSONL files for local testing
+    - `combined-tests` — run pytest (passes through extra args)
 
-- Clean per-file inputs (keeps `inputs_bundle.json`):
+  - `tests/inputs/` — primary location for per-file examples. Prefer `tests/inputs/<actor_slug>/example-<n>.json` for live testing and iterative edits.
+  - `jobs.json` — canonical job registry mapping friendly `job_name` → `actor_id` + `params_file` (path to a JSON under `tests/inputs/`).
+  - `run.py` — unified runner. It supports `--example <n>` to pick a per-actor example file and implements safe overwrite/backup behavior for per-example saved results.
+  - `tests/conftest.py` — contains fixtures used by tests. For CI compatibility a session-scoped fixture `ensure_inputs_from_bundle` will (temporarily) recreate `tests/inputs/*.json` files from `tests/inputs/inputs_bundle.json` if that bundle is present.
 
-```powershell
-# preview
-python tools/cli.py clean-inputs --dry-run
+  Additional artifacts
 
-# actually delete (requires bundle present and non-empty)
-python tools/cli.py clean-inputs --force
-```
+  - `docs/actors_catalog.json` and `docs/ACTORS_CATALOG.md` — a generated per-actor catalog and markdown index including curated example payloads and allowed enum values.
+  - Per-actor Excel files (optional): `docs/actors/<actor_slug>/<actor_slug>.xlsx` — stakeholder-friendly workbooks with parameter sheets and JSON examples.
 
-Notes
-- `merge-inputs` now preserves existing bundle keys by default. If you want to rebuild from files only, pass `--no-preserve-existing`.
-- Use `--source-dir` to point to a staging folder so you don't have to move client files into `tests/inputs/` before merging.
+  Why this layout
 
-Notes on deleting archives
+  - Per-file examples make iterative testing fast and reduce accidental large-batch changes.
+  - The runner and rerun helpers are written to work directly with per-example files and to save timestamped audit copies in `results/`.
+  - The bundle remains an option for CI determinism and for teams that prefer a single-file source — but it's not required for local development.
 
-- `tools/cli.py` contains working implementations of all subcommands. If you have an `archive/tools/` directory with older versions, you can delete it at any time — the CLI will continue to work.
-- If you previously used thin wrappers in `tools/` that delegated to archived scripts, those wrappers have been removed and replaced by this single CLI.
+  Quick usage (PowerShell)
 
-CI recommendations
+  ```powershell
+  cd 'c:\Users\abdulmalik\Desktop\clients repo\Apify_Handler'
 
-- Add a CI job that runs the following steps:
-  1. Check out code
-  2. (Optional) `python tools/cli.py validate-inputs` to validate `jobs.json` against the bundle
-  3. `python -m pip install -r requirements.txt` (if you have one) or `pip install openpyxl` if you need Excel generation
-  4. `python tools/cli.py combined-tests`
+  # Generate curated example inputs for an actor
+  python tools/cli.py populate-examples --actor <actor_slug> --count 5
 
-Smoke tests I ran
+  # Run a single example interactively and tee logs (recommended for debugging)
+  setx APIFY_TOKEN "<your_token>"
+  python run.py run --job <job_name> --example 2 --overwrite --dir results 2>&1 | Tee-Object -FilePath .\logs\interactive\<actor_slug>_example-2.log
 
-- `python tools/cli.py merge-inputs` — created/updated `tests/inputs/inputs_bundle.json` from per-file inputs
-- `python tools/cli.py generate-results --name smoke --count 3` — wrote `outputs/smoke_results.jsonl` with 3 items
-- `python tools/cli.py generate-inputs` — expanded the bundle back into `tests/inputs/*.json` files
+  # Run the mapped job (uses params_file from jobs.json)
+  python run.py run --job "<job_name>" --dir results
 
-If you'd like, I can add a simple CI workflow (GitHub Actions) that runs `validate-inputs` and `combined-tests` on PRs. I can also add a short smoke test suite that checks a few CLI commands run successfully and include that in CI.
+  # (Legacy) Merge per-input JSON files into the canonical bundle
+  python tools/cli.py merge-inputs --source-dir tests/inputs
 
-If you want me to delete the `archive/tools/` directory now, I can do that as a follow-up.
+  # (Legacy) Split the bundle back into per-file inputs
+  python tools/cli.py generate-inputs
+
+  # Run tests
+  python tools/cli.py combined-tests -k some_test_marker
+  ```
+
+  New flags and helpers
+
+  - `--source-dir` for `merge-inputs` to merge from a staging folder without moving files
+  - `--auto-rename` / collision-avoidance for `merge-inputs`
+  - `clean-inputs --dry-run` / `--force` — preview or delete per-file inputs (keeps `inputs_bundle.json` when desired)
+
+  Notes on CI
+
+  - For most CI setups you can run `validate-inputs` and `combined-tests`. If your CI expects the per-file inputs to exist, either commit them or keep `tests/inputs/inputs_bundle.json` in the repo so the fixture can recreate per-file JSONs during the test session.
+
+  Notes on deleting archives
+
+  - `tools/cli.py` provides the supported implementations of the various utilities. The `archive/tools/` directory can be removed once you're comfortable the CLI covers your needs.
+
+  If you'd like, I can add a GitHub Actions workflow that runs `validate-inputs` and `combined-tests` on PRs, plus a small smoke job that exercises `populate-examples` and a single `run.py` invocation.
+
+  ````
 
