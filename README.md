@@ -1,6 +1,9 @@
 # Apify_Handler
 
 A small, testable runner and tooling collection for running Apify actors and managing canonical input bundles.
+# Apify_Handler
+
+A small, testable runner and tooling collection for running Apify actors and managing per-file input examples.
 
 This repository provides:
 - a single CLI (`tools/cli.py`) for merging/validating/generating inputs and results
@@ -35,12 +38,6 @@ python -m pytest -q
 ```
 
 
-
-```powershell
-python tools/cli.py merge-inputs --source-dir tests/inputs
-```
-
-Generate per-key input files from the bundle (tests also do this automatically):
 
 ```powershell
 #+ Apify_Handler
@@ -87,7 +84,7 @@ tests/inputs/<actor_slug>/example-<n>.json
 
 Why per-file examples?
 - Easier to edit and review small examples during iterative testing
-- Simpler to run single examples locally (no bundle lookup)
+- Simpler to run single examples locally.
 - Works well with the interactive rerun and backup flows implemented in the runner
 
 Generate per-actor example files
@@ -122,20 +119,9 @@ Encoding and Windows notes
 - JSON files are read with `utf-8-sig` to handle BOMs.
 - When the runner spawns child Python processes it forces UTF-8 in the environment (`PYTHONIOENCODING='utf-8'`, `PYTHONUTF8='1'`) to avoid encoding issues on Windows.
 
-## Compatibility: canonical inputs bundle (legacy / optional)
+## Notes on inputs
 
-Historically this project used a single `inputs_bundle.json` (aka "bundle") as the canonical source and tools to split/merge it. That flow still exists for compatibility, but it is no longer the recommended day-to-day workflow.
-
-If you still want to regenerate per-key files from a bundle you can run:
-
-```powershell
-python tools/cli.py merge-inputs --source-dir tests/inputs
-python tools/cli.py generate-inputs --out-dir tests/inputs
-```
-
-Notes:
-- The test fixtures (`tests/conftest.py`) will recreate per-file JSONs from `tests/inputs/inputs_bundle.json` if that bundle is present — this preserves deterministic tests for CI.
-- Prefer creating per-actor example files via `populate-examples` and editing them directly.
+This project uses per-file inputs as the recommended workflow. Put example files under `tests/inputs/<actor_slug>/example-<n>.json` and run them directly with the runner. Tests include fixtures that recreate any required per-file inputs during test setup.
 
 ## Jobs configuration (`jobs.json`)
 
@@ -155,7 +141,8 @@ When using `--example`, the runner will prefer the per-actor example file over a
 ## Tools & useful commands
 
 - `tools/cli.py populate-examples --actor <slug> [--count N]` — create example JSONs for an actor
-- `tools/cli.py merge-inputs` / `generate-inputs` — legacy bundle helpers (use sparingly)
+- `tools/cli.py validate-inputs` — schema checks for inputs
+```
 - `tools/cli.py validate-inputs` — schema checks for inputs
 - Rerun helpers (under `tools/`): identify failing examples (`failing_examples.json`), rerun only failed examples with safe backups, and produce rerun summaries. These are used during live-testing iterations.
 
