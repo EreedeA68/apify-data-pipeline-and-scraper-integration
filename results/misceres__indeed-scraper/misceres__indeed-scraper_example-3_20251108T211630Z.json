@@ -1,4 +1,0 @@
-{
-  "status": "error",
-  "message": "Input is not valid: Field input.country must be equal to one of the allowed values: \"AQ\", \"AR\", \"AU\", \"AT\", \"BH\", \"BE\", \"BR\", \"CA\", \"CL\", \"CN\", \"CO\", \"CR\", \"CZ\", \"DK\", \"EC\", \"EG\", \"FI\", \"FR\", \"DE\", \"GR\", \"HK\", \"HU\", \"IN\", \"ID\", \"IE\", \"IL\", \"IT\", \"JP\", \"KW\", \"LU\", \"MX\", \"MA\", \"NL\", \"NZ\", \"NG\", \"NO\", \"OM\", \"PK\", \"PA\", \"PE\", \"PH\", \"PL\", \"PT\", \"QA\", \"RO\", \"SA\", \"SG\", \"ZA\", \"KR\", \"ES\", \"SE\", \"CH\", \"TW\", \"TH\", \"TR\", \"UA\", \"AE\", \"GB\", \"US\", \"UY\", \"VE\", \"VN\""
-}

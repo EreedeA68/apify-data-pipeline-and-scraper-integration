@@ -16,7 +16,6 @@
   "scrapeDirectories": false,
   "maxQuestions": 4,
   "scrapeContacts": true,
-  "maximumLeadsEnrichmentRecords": 6,
   "maxReviews": 6,
   "reviewsSort": "newest",
   "reviewsOrigin": "google",

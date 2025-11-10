@@ -12,7 +12,7 @@
           {
             "url": "https://www.facebook.com/natgeo/"
           }
-        ],
+        ], 
         "resultsLimit": 10,
         "captionText": true,
         "onlyPostsNewerThan": "2025-01-01",
@@ -205,7 +205,7 @@
         "remote": "onsite",
         "sort": "relevant",
         "date_posted": "week",
-        "experienceLevel": "entry_level",
+        "experienceLevel": "entry",
         "easy_apply": "false",
         "under_10_applicants": "false"
       },
@@ -217,7 +217,7 @@
         "remote": "remote",
         "sort": "recent",
         "date_posted": "month",
-        "experienceLevel": "mid_level",
+        "experienceLevel": "mid_senior",
         "easy_apply": "true",
         "under_10_applicants": "true"
       },
@@ -229,7 +229,7 @@
         "remote": "hybrid",
         "sort": "relevant",
         "date_posted": "week",
-        "experienceLevel": "senior",
+        "experienceLevel": "director",
         "easy_apply": "true",
         "under_10_applicants": "false"
       },
@@ -241,7 +241,7 @@
         "remote": "onsite",
         "sort": "recent",
         "date_posted": "day",
-        "experienceLevel": "mid_level",
+        "experienceLevel": "associate",
         "easy_apply": "false",
         "under_10_applicants": "true"
       },
@@ -253,7 +253,7 @@
         "remote": "hybrid",
         "sort": "relevant",
         "date_posted": "week",
-        "experienceLevel": "entry_level",
+        "experienceLevel": "internship",
         "easy_apply": "true",
         "under_10_applicants": "false"
       }
@@ -486,7 +486,7 @@
         "query": "UX Designer",
         "location": "Sydney",
         "maxRows": 30,
-        "remote": "onsite",
+        "remote": "hybrid",
         "level": "mid_level",
         "sort": "relevance",
         "jobType": "fulltime",
