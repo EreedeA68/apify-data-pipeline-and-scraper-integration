@@ -12,10 +12,9 @@ class ApifyClientWrapper:
     def __init__(self, token: str):
         if not token:
             raise ValueError("Apify API token is required.")
-        # The client automatically reads the APIFY_TOKEN env var if token is None,
-        # but we check for it explicitly in the run script for better error messages.
+        
         self.sync_client = ApifyClient(token)
-        # Async client is needed for websockets
+        
         self.async_client = ApifyClient(token, api_url=self.sync_client.api_url)
 
     def _save_results(self, dataset_items: list, base_filename: str, output_format: str = 'json', results_dir: str = 'results'):
