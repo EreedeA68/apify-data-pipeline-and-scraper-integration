@@ -12,12 +12,12 @@ current, practical workflow and where to look for inputs, mappings, tests, and d
 high-level
 ----------
 - primary runtime: `run.py` (use `jobs.json` as the job registry)
-- canonical inputs: `tests/inputs/` (per-file json payloads)
+- canonical inputs: `inputs/` (per-file json payloads)
 - wrapper: `apify_wrapper.py` (calls apify client, saves results)
 - test fixtures: `tests/conftest.py` provides a `mock_apify_client` fixture for offline tests
 - dev tools: `tools/generate_inputs.py` and `tools/generate_results.py`
  - primary runtime: `run.py` (use `jobs.json` as the job registry)
- - canonical inputs: `tests/inputs/` (per-file json payloads). Per-actor example payloads are stored in `tests/inputs/<actor_slug>/example-<n>.json` and can be generated with `tools/cli.py populate-examples`.
+ - canonical inputs: `inputs/` (per-file json payloads). Per-actor example payloads are stored in `inputs/<actor_slug>/example-<n>.json` and can be generated with `tools/cli.py populate-examples`.
  - wrapper: `apify_wrapper.py` (calls apify client, saves results). Run outputs are persisted under `results/<actor_slug>/` as a timestamped JSON plus a `manifest_*.json` for tracing.
  - test fixtures: `tests/conftest.py` provides a `mock_apify_client` fixture for offline tests
  - dev tools: `tools/generate_inputs.py`, `tools/generate_results.py`, and the canonical `tools/cli.py` which also supports `populate-examples` and `generate-per-actor-excels`.
@@ -28,16 +28,16 @@ quick commands
     python run.py run --job "<job_name>" --dir results
 
 - run directly (legacy/backwards-compatible):
-    python run.py run --actor_id apify/some-actor --input_json tests/inputs/input_01.json --dir results
+    python run.py run --actor_id apify/some-actor --input_json inputs/input_01.json --dir results
 
 - list jobs (catalog):
     python run.py catalog --jobs-file jobs.json
 
 inputs & mapping
 ------------------
-- we keep all runtime input payloads under `tests/inputs/`. jobs in `jobs.json` must point to those files.
-- if you have a single canonical bundle, place it at `tests/inputs_bundle.json` and use
-    `tools/generate_inputs.py` to split it into `tests/inputs/`.
+- we keep all runtime input payloads under `inputs/`. jobs in `jobs.json` must point to those files.
+ - if you have a single canonical bundle, place it at `inputs/inputs_bundle.json` and use
+    `tools/generate_inputs.py` to split it into `inputs/`.
 - backups of any top-level inputs were copied to `backups/inputs_20251031/` during a merge.
 
 tests
@@ -50,7 +50,7 @@ dev tools
 ---------
 - `tools/generate_results.py` creates deterministic fake result files from `jobs.json` (useful for local testing).
 - `tools/generate_inputs.py` can split/merge a bundle of inputs (optional).
- - `tools/generate_inputs.py` can split/merge a bundle of inputs (optional). Use `tools/cli.py populate-examples` to write curated example payloads from `docs/actors_catalog.json` into `tests/inputs/`.
+ - `tools/generate_inputs.py` can split/merge a bundle of inputs (optional). Use `tools/cli.py populate-examples` to write curated example payloads from `docs/actors_catalog.json` into `inputs/`.
 
 outputs (local)
 ---------------
@@ -77,7 +77,7 @@ branch & push workflow
 
 notes for maintainers
 ---------------------
-- prefer `jobs.json` and `tests/inputs/` as the single source of truth for mapping job names to payloads.
+- prefer `jobs.json` and `inputs/` as the single source of truth for mapping job names to payloads.
 - when removing legacy files, back them up to `backups/` first and update any scripts that referenced `tasks.json`.
 
 end

@@ -3,102 +3,102 @@
     {
       "name": "lead_search_example",
       "actor_id": "example/lead-search-actor",
-  "params_file": "tests/inputs/lead_search_heLL6.json"
+  "params_file": "inputs/lead_search_heLL6.json"
     },
     {
       "name": "job_scraper_sf",
       "actor_id": "example/job-scraper",
-  "params_file": "tests/inputs/job_scraper_hMvNSpz.json"
+  "params_file": "inputs/job_scraper_hMvNSpz.json"
     },
     {
       "name": "job_scraper_ai_sales",
       "actor_id": "example/job-scraper",
-  "params_file": "tests/inputs/job_scraper_KE649.json"
+  "params_file": "inputs/job_scraper_KE649.json"
     },
     {
       "name": "input_01_instagram_hashtag",
       "actor_id": "apify/instagram-scraper",
-      "params_file": "tests/inputs/input_01.json"
+  "params_file": "inputs/input_01.json"
     },
     {
       "name": "input_02_tiktok_hashtag",
       "actor_id": "clockworks/tiktok-scraper",
-      "params_file": "tests/inputs/input_02.json"
+  "params_file": "inputs/input_02.json"
     },
     {
       "name": "input_03_facebook_starturl",
       "actor_id": "apify/facebook-posts-scraper",
-      "params_file": "tests/inputs/input_03.json"
+  "params_file": "inputs/input_03.json"
     },
     {
       "name": "input_04_places_restaurant",
       "actor_id": "compass/crawler-google-places",
-      "params_file": "tests/inputs/input_04.json"
+  "params_file": "inputs/input_04.json"
     },
     {
       "name": "input_05_business_search",
       "actor_id": "xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps",
-      "params_file": "tests/inputs/input_05.json"
+  "params_file": "inputs/input_05.json"
     },
     {
       "name": "input_06_business_opening_date",
       "actor_id": "xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps",
-      "params_file": "tests/inputs/input_06.json"
+  "params_file": "inputs/input_06.json"
     },
     {
       "name": "input_07_search_queries",
       "actor_id": "apify/google-search-scraper",
-      "params_file": "tests/inputs/input_07.json"
+  "params_file": "inputs/input_07.json"
     },
     {
       "name": "input_08_empty",
       "actor_id": "apimaestro/linkedin-jobs-scraper-api",
-      "params_file": "tests/inputs/input_08.json"
+  "params_file": "inputs/input_08.json"
     },
     {
       "name": "input_09_company_email_status",
       "actor_id": "microworlds/leads-generator",
-      "params_file": "tests/inputs/input_09.json"
+  "params_file": "inputs/input_09.json"
     },
     {
       "name": "input_10_jobs_sf",
       "actor_id": "misceres/indeed-scraper",
-      "params_file": "tests/inputs/input_10.json"
+  "params_file": "inputs/input_10.json"
     },
     {
       "name": "input_11_linkedin_jobs",
       "actor_id": "curious_coder/linkedin-jobs-scraper",
-      "params_file": "tests/inputs/input_11.json"
+  "params_file": "inputs/input_11.json"
     },
     {
       "name": "input_12_empty",
       "actor_id": "apimaestro/linkedin-posts-search-scraper-no-cookies",
-      "params_file": "tests/inputs/input_12.json"
+  "params_file": "inputs/input_12.json"
     },
     {
       "name": "input_13_linkedin_postids",
       "actor_id": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
-      "params_file": "tests/inputs/input_13.json"
+  "params_file": "inputs/input_13.json"
     },
     {
       "name": "input_14_linkedin_usernames",
       "actor_id": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
-      "params_file": "tests/inputs/input_14.json"
+  "params_file": "inputs/input_14.json"
     },
     {
       "name": "input_15_jobs_sf_dup",
       "actor_id": "misceres/indeed-scraper",
-      "params_file": "tests/inputs/input_15.json"
+  "params_file": "inputs/input_15.json"
     },
     {
       "name": "input_16_jobs_query",
       "actor_id": "borderline/indeed-scraper",
-      "params_file": "tests/inputs/input_16.json"
+  "params_file": "inputs/input_16.json"
     },
     {
       "name": "input_17_empty",
       "actor_id": "valig/indeed-jobs-scraper",
-      "params_file": "tests/inputs/input_17.json"
+  "params_file": "inputs/input_17.json"
     }
   ]
 }

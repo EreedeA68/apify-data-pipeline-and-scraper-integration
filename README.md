@@ -6,12 +6,9 @@ A small, testable runner and tooling collection for running Apify actors and man
 A small, testable runner and tooling collection for running Apify actors and managing per-file input examples.
 
 This repository provides:
-- a single CLI (`tools/cli.py`) for merging/validating/generating inputs and results
-- a `run.py` driver to run jobs listed in `jobs.json` and stream results to disk
+- a lightweight `run.py` driver to run jobs and stream or save results locally
+- `tools/cli.py` — helper tooling (populate examples, validate inputs, list actors/examples)
 - fixtures and a deterministic fake Apify client for fast offline tests (`tests/conftest.py`)
- - a single CLI (`tools/cli.py`) for merging/validating/generating inputs and results (now includes `populate-examples`)
- - a `run.py` driver to run jobs listed in `jobs.json` and stream results to disk (now supports `--example` to prefer per-actor example inputs)
- - fixtures and a deterministic fake Apify client for fast offline tests (`tests/conftest.py`)
 
 This README is written to be client-friendly and gives step-by-step instructions for common tasks.
 
@@ -79,7 +76,7 @@ python -m pytest -q
 We now prefer a per-file inputs workflow where each actor/job has small, editable JSON example files. Put them under:
 
 ```
-tests/inputs/<actor_slug>/example-<n>.json
+inputs/<actor_slug>/example-<n>.json
 ```
 
 Why per-file examples?
@@ -93,25 +90,40 @@ Generate per-actor example files
 python tools/cli.py populate-examples --actor <actor_slug> [--count N]
 ```
 
-This writes example JSONs to `tests/inputs/<actor_slug>/` and (optionally) an Excel workbook under `docs/actors/<actor_slug>/` for review.
+This writes example JSONs to `inputs/<actor_slug>/` and (optionally) an Excel workbook under `docs/actors/<actor_slug>/` for review.
 
-Running a specific example
+Running examples (client-friendly)
 
-The runner prefers per-file inputs when you pass `--example`:
+We recommend the short, client-friendly shorthand for running examples locally. Use the runner's shorthand form to pick a per-actor example quickly.
+
+PowerShell examples (recommended for clients):
+
+```powershell
+# Run example #4 for a mapped job name (uses `jobs.json` mapping)
+python run.py <job_name> example 4
+
+# Or run directly by actor slug and example number:
+python run.py apify/facebook-posts-scraper example 1
+
+# If you need to validate/preview without contacting Apify (dry-run):
+python run.py run --actor_id apify/facebook-posts-scraper --example 1 --dry-run
+```
+
+Notes:
+
+- `--example <n>` picks `inputs/<actor_slug>/example-<n>.json` (if present)
+- For live runs set an Apify token first:
 
 ```powershell
 setx APIFY_TOKEN "<your_token>"
-python run.py run --job <job_name> --example 4 --overwrite --dir results 2>&1 | Tee-Object -FilePath .\logs\interactive\<actor_slug>_example-4.log
 ```
 
-- `--example <n>` picks `tests/inputs/<actor_slug>/example-<n>.json` (if present).
-- `--overwrite` controls safe overwrite/backup semantics for saved result files (see runner docs).
+- `--overwrite` triggers safe-archive behavior: prior matching run folders are moved into `results/backups_auto/<actor_slug>/` rather than deleted. Use `--force` to permanently remove backups.
 
-Saved results and logs
+Saved results and logs (current behavior)
 
-- Live run streams: `results/<actor>_results_<runId>.json` (streamed output)
-- Per-example saved run: `results/<actor_slug>/<actor_slug>_example-<n>_<timestamp>.json` (timestamped audit copy)
-- Manifests: `manifest_*.json` are created alongside saved results for traceability.
+- Per-run directories: `results/<actor_slug>/<TIMESTAMP>_<id>/` which contain `result.json` and `manifest.json` for traceability
+- Automatic safe backups: archived prior runs are kept under `results/backups_auto/<actor_slug>/`
 - Interactive logs: `logs/interactive/<actor_slug>/example-<n>_<timestamp>.log`
 
 Encoding and Windows notes
@@ -121,17 +133,17 @@ Encoding and Windows notes
 
 ## Notes on inputs
 
-This project uses per-file inputs as the recommended workflow. Put example files under `tests/inputs/<actor_slug>/example-<n>.json` and run them directly with the runner. Tests include fixtures that recreate any required per-file inputs during test setup.
+This project uses per-file inputs as the recommended workflow. Put example files under `inputs/<actor_slug>/example-<n>.json` and run them directly with the runner. Tests include fixtures that recreate any required per-file inputs during test setup.
 
 ## Jobs configuration (`jobs.json`)
 
-`jobs.json` maps friendly job names to `actor_id` and a `params_file` (path to a JSON payload in `tests/inputs/`). Example:
+`jobs.json` maps friendly job names to `actor_id` and a `params_file` (path to a JSON payload in `inputs/`). Example:
 
 ```json
 {
   "job_scraper_sf": {
     "actor_id": "apify/instagram-scraper",
-    "params_file": "tests/inputs/xmiso_scrapers__example-actor/example-1.json"
+  "params_file": "inputs/xmiso_scrapers__example-actor/example-1.json"
   }
 }
 ```
@@ -155,7 +167,7 @@ python run.py run --job "<job_name>" --dir results
 Run a direct actor run (alternate):
 
 ```powershell
-python run.py run --actor_id apify/some-actor --input_json tests/inputs/input_01.json --dir results
+python run.py run --actor_id apify/some-actor --input_json inputs/input_01.json --dir results
 ```
 
 ## Tests and fixtures
@@ -171,7 +183,7 @@ pytest -q
 ## Troubleshooting & best practices
 
 - Keep `APIFY_TOKEN`/`APIFY_API_TOKEN` secret and set it in your environment when performing live runs.
-- If a run fails with schema validation errors, open the example file under `tests/inputs/<actor_slug>/` and adjust fields to match the actor input schema (see `docs/ACTORS_CATALOG.md` for canonical schemas and allowed enum values).
+- If a run fails with schema validation errors, open the example file under `inputs/<actor_slug>/` and adjust fields to match the actor input schema (see `docs/ACTORS_CATALOG.md` for canonical schemas and allowed enum values).
 - For interactive debugging, run a single example and tee the output to a log file (PowerShell example above).
 - If you hit Apify account limits (e.g., "Monthly usage hard limit exceeded"), either reduce run intensity or upgrade your Apify plan.
 
@@ -185,4 +197,37 @@ This README focuses on the current per-file example workflow. The legacy bundle 
 - CLI: `run.py`
 
 - Jobs mapping: `jobs.json`
+
+## Client cheat-sheet
+
+One-line commands clients can use (PowerShell):
+
+List actors (no token needed):
+
+```powershell
+python run.py actors
+```
+
+List examples for an actor (shows numbered list):
+
+```powershell
+python run.py examples apify__facebook-posts-scraper
+```
+
+Run example #1 for an actor (shorthand):
+
+```powershell
+python run.py apify/facebook-posts-scraper example 1
+```
+
+Dry-run (validate & preview without contacting Apify):
+
+```powershell
+python run.py run --actor_id apify/facebook-posts-scraper --example 1 --dry-run
+```
+
+Note about commit hooks
+
+The optional local `commit-msg` hook and installer script were removed from the repository by request. If you want to reintroduce a local hook, add it to `.githooks/` and set `git config --local core.hooksPath .githooks` on your machine.
+
 

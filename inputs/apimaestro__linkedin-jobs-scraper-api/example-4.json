@@ -3,7 +3,7 @@
   "location": "Germany",
   "page_number": 1,
   "limit": 40,
-  "remote": "onsite",
+  "remote": "hybrid",
   "sort": "recent",
   "date_posted": "day",
   "experienceLevel": "associate",

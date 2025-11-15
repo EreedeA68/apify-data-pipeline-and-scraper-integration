@@ -84,7 +84,7 @@ def ensure_inputs_from_bundle():
     are removed after the test session.
     """
     created = []
-    bundle_paths = [Path('tests/inputs/inputs_bundle.json'), Path('tests/inputs_bundle.json')]
+    bundle_paths = [Path('inputs/inputs_bundle.json'), Path('inputs_bundle.json')]
     bundle = None
     for p in bundle_paths:
         if p.exists():
@@ -95,7 +95,7 @@ def ensure_inputs_from_bundle():
             break
 
     if bundle:
-        inputs_dir = Path('tests/inputs')
+        inputs_dir = Path('inputs')
         inputs_dir.mkdir(parents=True, exist_ok=True)
         for key, payload in bundle.items():
             target = inputs_dir / f"{key}.json"

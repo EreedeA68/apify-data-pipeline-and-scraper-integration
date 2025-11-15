@@ -13,7 +13,7 @@ Scrapes public Facebook posts, including text, images, reactions, and comments f
 | onlyPostsNewerThan | string | Optional | — | Scrape posts from the provided date to the present day (or date set in 'Older than'). The date should be in YYYY-MM-DD absolute format or in relative format, e.g., 1 day, 2 months, 3 years. The JSON input also supports adding time units (UTC timezone): Full or partial ISO timestamp (e.g., 2025-09-23T10:02:01) as absolute time and relative time, e.g., 1 hour or 2 minutes. |
 | onlyPostsOlderThan | string | Optional | — | Scrape posts from the provided date to the past (or date set in 'Newer than'). The date should be in YYYY-MM-DD or full ISO absolute format or in relative format e.g. 1 days, 2 months, 3 years. The JSON input also supports adding time units (UTC timezone): Full or partial ISO timestamp (e.g., 2025-09-23T10:02:01) as absolute time and relative time, e.g., 1 hour or 2 minutes. "   --------example for apify/facebook-posts-scraper -------  "{   "startUrls": [     {       "url": "https://www.facebook.com/humansofnewyork/"     }   ],   "resultsLimit": 20,   "captionText": false }" |
 
-> Note: Descriptions are pulled from free-form `inputschema.txt` and may need human proofreading. Types and defaults are best-effort extractions.
+
 
 ## Example input (draft)
 

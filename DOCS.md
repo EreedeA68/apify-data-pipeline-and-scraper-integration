@@ -12,19 +12,19 @@ entrypoint for all dev tooling. Restore any archived script by copying it from
 Key files
 
 - `tools/cli.py` — the single CLI entrypoint for repository tooling. Subcommands include:
-  - `merge-inputs` — merge per-input JSON files into `tests/inputs/inputs_bundle.json`
+  - `merge-inputs` — merge per-input JSON files into `inputs/inputs_bundle.json`
   - `validate-inputs` — validate `jobs.json` references against the bundle
   - `generate-api-payloads` — produce `docs/api_payloads.xlsx` (requires `openpyxl`)
   - `inspect-api-payloads` — print a short preview of `docs/api_payloads.xlsx` (requires `openpyxl`)
-  - `populate-examples` — write per-actor example JSONs to `tests/inputs/<actor_slug>/example-<n>.json`
+  - `populate-examples` — write per-actor example JSONs to `inputs/<actor_slug>/example-<n>.json`
   - `generate-per-actor-excels` — create per-actor workbooks written to `docs/actors/<actor_slug>/<actor_slug>.xlsx`
-  - `generate-inputs` — split `tests/inputs/inputs_bundle.json` back into `tests/inputs/*.json`
+  - `generate-inputs` — split `inputs/inputs_bundle.json` back into `inputs/*.json`
   - `generate-results` — generate deterministic sample result JSONL files
   - `combined-tests` — run pytest (passes through extra args)
 
-- `tests/inputs/inputs_bundle.json` — canonical mapping of input keys -> JSON payloads. This file is created/updated by `tools/cli.py merge-inputs`.
+- `inputs/inputs_bundle.json` — canonical mapping of input keys -> JSON payloads. This file is created/updated by `tools/cli.py merge-inputs`.
 - `tests/test_combined_all_tests.py` — the single pytest-discoverable test module containing merged unit tests.
-- `tests/conftest.py` — contains fixtures used by tests. The session-scoped fixture `ensure_inputs_from_bundle` will (temporarily) recreate `tests/inputs/*.json` files from the bundle when tests run so tests expecting physical files remain compatible.
+-- `tests/conftest.py` — contains fixtures used by tests. The session-scoped fixture `ensure_inputs_from_bundle` will (temporarily) recreate `inputs/*.json` files from the bundle when tests run so tests expecting physical files remain compatible.
 
 Additional artifacts
 - `docs/actors_catalog.json` and `docs/ACTORS_CATALOG.md` — a generated per-actor catalog and markdown index including curated example payloads.
@@ -58,7 +58,7 @@ python tools/cli.py generate-inputs
 
   Overview
 
-  This repository now prefers a per-file inputs workflow (editable example JSONs per actor) for development and interactive testing. The legacy single-file "bundle" (`tests/inputs/inputs_bundle.json`) is still supported for CI determinism and compatibility, but per-actor example files are the recommended day-to-day approach.
+  This repository now prefers a per-file inputs workflow (editable example JSONs per actor) for development and interactive testing. The legacy single-file "bundle" (`inputs/inputs_bundle.json`) is still supported for CI determinism and compatibility, but per-actor example files are the recommended day-to-day approach.
 
   All tooling is consolidated in a single entrypoint at `tools/cli.py`.
 
@@ -67,17 +67,17 @@ python tools/cli.py generate-inputs
   Key files
 
   - `tools/cli.py` — the single CLI entrypoint for repository tooling. Important subcommands include:
-    - `populate-examples` — write curated per-actor example JSONs to `tests/inputs/<actor_slug>/example-<n>.json`
+  - `populate-examples` — write curated per-actor example JSONs to `inputs/<actor_slug>/example-<n>.json`
     - `generate-per-actor-excels` — create optional per-actor workbooks under `docs/actors/<actor_slug>/`
     - `validate-inputs` — schema checks for inputs and job references
     - `merge-inputs` / `generate-inputs` — legacy helpers to combine or split a canonical bundle (see compatibility notes)
     - `generate-results` — generate deterministic sample result JSON/JSONL files for local testing
     - `combined-tests` — run pytest (passes through extra args)
 
-  - `tests/inputs/` — primary location for per-file examples. Prefer `tests/inputs/<actor_slug>/example-<n>.json` for live testing and iterative edits.
-  - `jobs.json` — canonical job registry mapping friendly `job_name` → `actor_id` + `params_file` (path to a JSON under `tests/inputs/`).
+  - `inputs/` — primary location for per-file examples. Prefer `inputs/<actor_slug>/example-<n>.json` for live testing and iterative edits.
+  - `jobs.json` — canonical job registry mapping friendly `job_name` → `actor_id` + `params_file` (path to a JSON under `inputs/`).
   - `run.py` — unified runner. It supports `--example <n>` to pick a per-actor example file and implements safe overwrite/backup behavior for per-example saved results.
-  - `tests/conftest.py` — contains fixtures used by tests. For CI compatibility a session-scoped fixture `ensure_inputs_from_bundle` will (temporarily) recreate `tests/inputs/*.json` files from `tests/inputs/inputs_bundle.json` if that bundle is present.
+  - `tests/conftest.py` — contains fixtures used by tests. For CI compatibility a session-scoped fixture `ensure_inputs_from_bundle` will (temporarily) recreate `inputs/*.json` files from `inputs/inputs_bundle.json` if that bundle is present.
 
   Additional artifacts
 
@@ -106,7 +106,7 @@ python tools/cli.py generate-inputs
   python run.py run --job "<job_name>" --dir results
 
   # (Legacy) Merge per-input JSON files into the canonical bundle
-  python tools/cli.py merge-inputs --source-dir tests/inputs
+  python tools/cli.py merge-inputs --source-dir inputs
 
   # (Legacy) Split the bundle back into per-file inputs
   python tools/cli.py generate-inputs
@@ -123,7 +123,7 @@ python tools/cli.py generate-inputs
 
   Notes on CI
 
-  - For most CI setups you can run `validate-inputs` and `combined-tests`. If your CI expects the per-file inputs to exist, either commit them or keep `tests/inputs/inputs_bundle.json` in the repo so the fixture can recreate per-file JSONs during the test session.
+  - For most CI setups you can run `validate-inputs` and `combined-tests`. If your CI expects the per-file inputs to exist, either commit them or keep `inputs/inputs_bundle.json` in the repo so the fixture can recreate per-file JSONs during the test session.
 
   Notes on deleting archives
 

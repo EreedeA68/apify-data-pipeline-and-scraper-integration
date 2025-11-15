@@ -21,10 +21,13 @@ import sys
 from pathlib import Path
 from glob import glob
 from typing import Any, Dict
+import shutil
+from datetime import datetime
+from typing import List
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
-INPUTS_DIR = REPO_ROOT / 'tests' / 'inputs'
+INPUTS_DIR = REPO_ROOT / 'inputs'
 DOCS_DIR = REPO_ROOT / 'docs'
 ARCHIVE_TOOLS = REPO_ROOT / 'archive' / 'tools'
 
@@ -62,8 +65,30 @@ def run_archived(script_name: str, argv: list[str]) -> int:
     return 0
 
 
+def archive_matching_run_dirs(dest_dir: Path, match_tag: str, actor_slug: str, backups_root: Path | None = None) -> List[Path]:
+    """Move run directories under dest_dir whose name contains match_tag into backups_root/<actor_slug>/. 
+
+    Returns list of new paths for moved directories.
+    """
+    if backups_root is None:
+        backups_root = dest_dir.parent / 'backups_auto'
+    moved: List[Path] = []
+    backups_actor = backups_root / actor_slug
+    backups_actor.mkdir(parents=True, exist_ok=True)
+
+    ts = datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')
+    for r in list(dest_dir.iterdir()):
+        if r.is_dir() and match_tag in r.name:
+            target = backups_actor / f"{ts}_{r.name}"
+            # use shutil.move to preserve contents
+            shutil.move(str(r), str(target))
+            moved.append(target)
+
+    return moved
+
+
 def cmd_merge_inputs(args: argparse.Namespace) -> int:
-    """Merge all JSON files in `tests/inputs` into single inputs_bundle.json.
+    """Merge all JSON files in `inputs` into single inputs_bundle.json.
 
     By default this preserves existing keys in the current bundle and updates
     or appends entries from per-file JSONs. Use --preserve-existing False to
@@ -143,7 +168,7 @@ def cmd_validate_inputs(args: argparse.Namespace) -> int:
 
     This enforces the per-file inputs workflow. If any job still uses
     `params_key` the validator will report them and return non-zero so they
-    can be migrated to `params_file` pointing at `tests/inputs/<key>.json`.
+    can be migrated to `params_file` pointing at `inputs/<key>.json`.
     """
     if args.use_archived:
         return run_archived('validate_inputs', [])
@@ -176,7 +201,7 @@ def cmd_validate_inputs(args: argparse.Namespace) -> int:
         print('Found jobs using legacy "params_key". Migrate them to "params_file":')
         for j, k in params_key_entries:
             print(' -', j, '->', k)
-        print('Please run your migration or update jobs.json to use per-file inputs (tests/inputs/*.json).')
+        print('Please run your migration or update jobs.json to use per-file inputs (inputs/*.json).')
         return 6
 
     if missing_files:
@@ -294,7 +319,7 @@ def cmd_generate_inputs(args: argparse.Namespace) -> int:
 
 
 def cmd_clean_inputs(args: argparse.Namespace) -> int:
-    """Delete per-file JSONs in `tests/inputs/` except `inputs_bundle.json`.
+    """Delete per-file JSONs in `inputs/` except `inputs_bundle.json`.
 
     Safety: requires the bundle to exist and be non-empty unless --force is used.
     Use --dry-run to preview files that would be deleted.
@@ -357,7 +382,7 @@ def cmd_generate_results(args: argparse.Namespace) -> int:
 
 
 def cmd_populate_examples(args: argparse.Namespace) -> int:
-    """Populate per-actor example JSON files under `tests/inputs/<actor_slug>/`.
+    """Populate per-actor example JSON files under `inputs/<actor_slug>/`.
 
     Reads `docs/actors_catalog.json` and writes numbered example files.
     """
@@ -434,7 +459,7 @@ def main(argv: list[str] | None = None) -> int:
     merge_p.add_argument('--preserve-existing', dest='preserve_existing', action='store_true', help='Preserve keys already in the bundle (default)')
     merge_p.add_argument('--no-preserve-existing', dest='preserve_existing', action='store_false', help='Do not preserve existing bundle keys; rebuild from files only')
     merge_p.add_argument('--auto-rename', action='store_true', help='Auto-rename keys on collision instead of overwriting')
-    merge_p.add_argument('--source-dir', dest='source_dir', default=None, help='Optional source directory to read per-file inputs from (defaults to tests/inputs/)')
+    merge_p.add_argument('--source-dir', dest='source_dir', default=None, help='Optional source directory to read per-file inputs from (defaults to inputs/)')
     merge_p.set_defaults(preserve_existing=True)
     # add a convenience command to remove per-file inputs (keeps bundle)
     clean_p = sub.add_parser('clean-inputs')
