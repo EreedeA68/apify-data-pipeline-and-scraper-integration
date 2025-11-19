@@ -1,0 +1,18 @@
+{
+  "apify__facebook-posts-scraper": "apify-facebook-posts-scraper",
+  "apify__google-search-scraper": "apify-google-search-scraper",
+  "apify__instagram-scraper": "apify-instagram-scraper",
+  "apimaestro__linkedin-jobs-scraper-api": "apimaestro-linkedin-jobs-scraper-api",
+  "apimaestro__linkedin-post-comments-replies-engagements-scraper-no-cookies": "apimaestro-linkedin-post-comments-replies-engagements-scraper-no-cookies",
+  "apimaestro__linkedin-posts-search-scraper-no-cookies": "apimaestro-linkedin-posts-search-scraper-no-cookies",
+  "apimaestro__linkedin-profile-batch-scraper-no-cookies-required": "apimaestro-linkedin-profile-batch-scraper-no-cookies-required",
+  "borderline__indeed-scraper": "borderline-indeed-scraper",
+  "clockworks__tiktok-scraper": "clockworks-tiktok-scraper",
+  "compass__crawler-google-places": "compass-crawler-google-places",
+  "curious_coder__linkedin-jobs-scraper": "curious-coder-linkedin-jobs-scraper",
+  "microworlds__leads-generator": "microworlds-leads-generator",
+  "misceres__indeed-scraper": "misceres-indeed-scraper",
+  "valig__indeed-jobs-scraper": "valig-indeed-jobs-scraper",
+  "xmiso_scrapers__businesses-without-websites-leads-scraper-google-maps": "xmiso-scrapers-businesses-without-websites-leads-scraper-google-maps",
+  "xmiso_scrapers__soon-to-open-businesses-leads-scraper-google-maps": "xmiso-scrapers-soon-to-open-businesses-leads-scraper-google-maps"
+}
