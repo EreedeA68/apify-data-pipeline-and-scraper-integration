@@ -333,7 +333,9 @@ class FakeApifyClient:
         return FakeDataset(self._dataset_items)
 
 
-INPUT_FILES = [f'inputs/input_{i:02d}.json' for i in range(1, 18)]
+# Prefer the packaged inputs under the `Apify_Handler/inputs` directory (moved from tests/inputs)
+INPUT_DIR = Path(__file__).resolve().parent.parent / 'inputs'
+INPUT_FILES = [str(INPUT_DIR / f'input_{i:02d}.json') for i in range(1, 18)]
 
 
 @pytest.mark.parametrize('input_file', INPUT_FILES)

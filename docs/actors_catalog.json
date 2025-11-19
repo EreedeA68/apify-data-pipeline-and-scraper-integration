@@ -3,7 +3,7 @@
     "slug": "apify__facebook-posts-scraper",
     "actor_id": "apify/facebook-posts-scraper",
     "jobs": [
-      "input_03_facebook_starturl"
+      "facebook_posts_scrape"
     ],
     "description": "Scrapes public Facebook posts, including text, images, reactions, and comments from pages or hashtags.",
     "examples": [
@@ -64,7 +64,7 @@
     "slug": "apify__google-search-scraper",
     "actor_id": "apify/google-search-scraper",
     "jobs": [
-      "input_07_search_queries"
+      "google_search_queries"
     ],
     "description": "Scrapes Google search results (titles, links, snippets) for given queries or keywords.",
     "examples": [
@@ -113,7 +113,7 @@
     "slug": "apify__instagram-scraper",
     "actor_id": "apify/instagram-scraper",
     "jobs": [
-      "input_01_instagram_hashtag"
+      "instagram_hashtag_scrape"
     ],
     "description": "Scrapes Instagram profiles, posts, and hashtags for public content.",
     "examples": [
@@ -194,7 +194,7 @@
     "slug": "apimaestro__linkedin-jobs-scraper-api",
     "actor_id": "apimaestro/linkedin-jobs-scraper-api",
     "jobs": [
-      "input_08_empty"
+      "linkedin_jobs_api_scrape"
     ],
     "description": "Scrapes LinkedIn job postings and details using the API.",
     "examples": [
@@ -263,7 +263,7 @@
     "slug": "apimaestro__linkedin-post-comments-replies-engagements-scraper-no-cookies",
     "actor_id": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
     "jobs": [
-      "input_13_linkedin_postids"
+      "linkedin_post_comments_scrape"
     ],
     "description": "Fetches LinkedIn post comments, replies, and engagement data without needing cookies.",
     "examples": [
@@ -318,7 +318,7 @@
     "slug": "apimaestro__linkedin-posts-search-scraper-no-cookies",
     "actor_id": "apimaestro/linkedin-posts-search-scraper-no-cookies",
     "jobs": [
-      "input_12_empty"
+      "linkedin_posts_search_scrape"
     ],
     "description": "Scrapes LinkedIn posts based on search queries without using cookies.",
     "examples": [
@@ -363,7 +363,7 @@
     "slug": "apimaestro__linkedin-profile-batch-scraper-no-cookies-required",
     "actor_id": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
     "jobs": [
-      "input_14_linkedin_usernames"
+      "linkedin_profile_batch_scrape"
     ],
     "description": "Scrapes multiple LinkedIn profiles in batch without requiring cookies.",
     "examples": [
@@ -413,7 +413,7 @@
     "slug": "borderline__indeed-scraper",
     "actor_id": "borderline/indeed-scraper",
     "jobs": [
-      "input_16_jobs_query"
+      "indeed_jobs_query"
     ],
     "description": "Scrapes job listings from Indeed for specified positions and locations.",
     "examples": [
@@ -503,7 +503,7 @@
     "slug": "clockworks__tiktok-scraper",
     "actor_id": "clockworks/tiktok-scraper",
     "jobs": [
-      "input_02_tiktok_hashtag"
+      "tiktok_hashtag_scrape"
     ],
     "description": "Scrapes TikTok videos and gathers basic stats like plays, likes, shares, and hashtags.",
     "examples": [
@@ -623,7 +623,7 @@
     "slug": "compass__crawler-google-places",
     "actor_id": "compass/crawler-google-places",
     "jobs": [
-      "input_04_places_restaurant"
+      "google_places_restaurant"
     ],
     "description": "Scrapes Google Maps places to get business info, phone numbers, and reviews.",
     "examples": [
@@ -763,7 +763,7 @@
     "slug": "curious_coder__linkedin-jobs-scraper",
     "actor_id": "curious_coder/linkedin-jobs-scraper",
     "jobs": [
-      "input_11_linkedin_jobs"
+      "linkedin_jobs_scrape"
     ],
     "description": "Scrapes LinkedIn to collect job postings and related details.",
     "examples": [
@@ -808,7 +808,7 @@
     "slug": "microworlds__leads-generator",
     "actor_id": "microworlds/leads-generator",
     "jobs": [
-      "input_09_company_email_status"
+      "company_email_status_leads"
     ],
     "description": "Generates business leads and contact information from various sources.",
     "examples": [
@@ -916,8 +916,8 @@
     "slug": "misceres__indeed-scraper",
     "actor_id": "misceres/indeed-scraper",
     "jobs": [
-      "input_10_jobs_sf",
-      "input_15_jobs_sf_dup"
+      "indeed_jobs_sf",
+      "indeed_jobs_sf_duplicate"
     ],
     "description": "Scrapes job listings from Indeed for multiple positions and locations.",
     "examples": [
@@ -977,7 +977,7 @@
     "slug": "valig__indeed-jobs-scraper",
     "actor_id": "valig/indeed-jobs-scraper",
     "jobs": [
-      "input_17_empty"
+      "indeed_jobs_valig"
     ],
     "description": "Extracts job postings from Indeed with details like title, company, and location.",
     "examples": [
@@ -1022,7 +1022,7 @@
     "slug": "xmiso_scrapers__businesses-without-websites-leads-scraper-google-maps",
     "actor_id": "xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps",
     "jobs": [
-      "input_05_business_search"
+      "businesses_without_websites_gmaps"
     ],
     "description": "Collects basic info of local businesses from Google Maps that don’t have websites.",
     "examples": [
@@ -1057,7 +1057,7 @@
     "slug": "xmiso_scrapers__soon-to-open-businesses-leads-scraper-google-maps",
     "actor_id": "xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps",
     "jobs": [
-      "input_06_business_opening_date"
+      "upcoming_business_openings_gmaps"
     ],
     "description": "Finds upcoming businesses on Google Maps and gathers their basic info.",
     "examples": [

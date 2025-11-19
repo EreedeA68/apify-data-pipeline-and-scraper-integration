@@ -8,6 +8,13 @@ from pathlib import Path
 from apify_wrapper import ApifyClientWrapper # Import the class
 from typing import Union
 
+# Optional color support on Windows terminals
+try:
+    import colorama
+    colorama.init()
+except Exception:
+    colorama = None
+
 # inputs & results root
 REPO_ROOT = Path(__file__).resolve().parent
 INPUTS_ROOT = REPO_ROOT / 'inputs'
@@ -42,6 +49,193 @@ def main(argv=None):
 
     # prepare argv for parsing (support shorthand)
     raw = list(argv) if argv is not None else sys.argv[1:]
+
+    # If no args provided, present an interactive menu (default)
+    if not raw:
+        # interactive menu will build a raw argv equivalent and fall back to plain input if questionary unavailable
+        try:
+            import questionary
+        except Exception:
+            questionary = None
+
+        # load jobs mapping to present friendly names
+        jobs_file_path = Path('jobs.json')
+        jobs_map = {}
+        if jobs_file_path.exists():
+            try:
+                jobs_map = json.loads(jobs_file_path.read_text(encoding='utf-8'))
+            except Exception:
+                jobs_map = {}
+
+        if jobs_map:
+            # Prefer richer interactive libraries when available
+            try:
+                from InquirerPy import inquirer as inquirer_py  # fuzzy select
+                INQUIRER_AVAILABLE = True
+            except Exception:
+                INQUIRER_AVAILABLE = False
+
+            try:
+                from rich.console import Console
+                from rich.table import Table
+                RICH_AVAILABLE = True
+                console = Console()
+            except Exception:
+                RICH_AVAILABLE = False
+
+            # Build choice structures. Labels for selection are compact (title only).
+            inquirer_choices = []
+            q_choices = []
+            entries = []  # keep actor_id, slug, title for table printing
+            for jn, jv in sorted(jobs_map.items()):
+                actor_id = jv.get('actor_id', '(no actor_id)')
+                title = jv.get('title', jn)
+                actor_slug = actor_id.split('/')[-1] if isinstance(actor_id, str) and '/' in actor_id else actor_id
+                entries.append((jn, title, actor_id, actor_slug))
+                # selection labels include actor id in brackets for clarity
+                label = f"{title}  [{actor_id}]"
+                inquirer_choices.append({"name": label, "value": jn})
+                try:
+                    q_choices.append(questionary.Choice(title=label, value=jn))
+                except Exception:
+                    q_choices.append(label)
+
+            # Skip printing a rich table for now; rely on interactive pickers (InquirerPy/questionary)
+            # or the simple numbered fallback for listing jobs. This avoids overlapping UIs.
+
+            # Selection: prefer InquirerPy fuzzy picker, then questionary autocomplete/select, then fallback to input list
+            sel = None
+            if INQUIRER_AVAILABLE:
+                try:
+                    sel = inquirer_py.fuzzy(message="Select the job to run:", choices=inquirer_choices, max_height=20).execute()
+                except Exception:
+                    sel = None
+
+            if sel is None and questionary:
+                try:
+                    if len(q_choices) > 30 and hasattr(questionary, 'autocomplete'):
+                        sel = questionary.autocomplete('Select the job to run (type to filter):', choices=q_choices, ignore_case=True).ask()
+                    else:
+                        sel = questionary.select('Select the job to run:', choices=q_choices).ask()
+                except Exception:
+                    sel = None
+
+            if sel is None:
+                # fallback simple numbered prompt
+                print('Interactive mode (text selection).')
+                items = sorted(jobs_map.items())
+                for i, (jn, jv) in enumerate(items, start=1):
+                    actor = jv.get('actor_id', '')
+                    title = jv.get('title', jn)
+                    print(f"  {i}) {title}  [{actor}]")
+                sel_in = input('Enter job number: ')
+                try:
+                    sel_idx = int(sel_in.strip()) - 1
+                    sel = items[sel_idx][0]
+                except Exception:
+                    print('Invalid selection, aborting.')
+                    sys.exit(1)
+
+            if sel is None:
+                print('Aborted.')
+                sys.exit(1)
+
+            job_name = sel if isinstance(sel, str) else str(sel)
+            job = jobs_map.get(job_name, {})
+            actor_id = job.get('actor_id')
+            title = job.get('title', job_name)
+
+            # list presets from inputs/<actor_slug>/
+            actor_slug = actor_id.replace('/', '__') if actor_id else None
+            presets = []
+            if actor_slug:
+                folder = INPUTS_ROOT / actor_slug
+                if folder.exists():
+                    presets = sorted([p.name for p in folder.glob('*.json')])
+
+            if presets:
+                # Prefer InquirerPy or questionary for preset picking as well
+                sel_p = None
+                prompt_title = title if title else job_name
+                prompt_message = f"Select the input file to run for '{prompt_title}':"
+
+                if INQUIRER_AVAILABLE:
+                    try:
+                        # simple select is fine for presets
+                        sel_p = inquirer_py.select(message=prompt_message, choices=[{'name': p, 'value': p} for p in presets]).execute()
+                    except Exception:
+                        sel_p = None
+                if sel_p is None and questionary:
+                    try:
+                        sel_p = questionary.select(prompt_message, choices=presets).ask()
+                    except Exception:
+                        sel_p = None
+
+                if sel_p is None:
+                    print('Aborted.')
+                    sys.exit(1)
+
+                # try to detect example-N.json form to get index, else pass as input_json
+                example_idx = None
+                if sel_p.startswith('example-') and sel_p.endswith('.json'):
+                    try:
+                        example_idx = int(sel_p.split('example-')[-1].split('.json')[0])
+                    except Exception:
+                        example_idx = None
+
+                if example_idx:
+                    raw = ['run', '--job', job_name, '--example', str(example_idx)]
+                else:
+                    # pass the chosen file path
+                    raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_slug / sel_p)]
+            else:
+                # no presets found — run mapped job using its params_file if present
+                raw = ['run', '--job', job_name]
+
+        else:
+            # fallback simple numbered prompt if questionary is not installed or jobs.json missing
+            print('Interactive mode (fallback).')
+            if jobs_map:
+                items = sorted(jobs_map.items())
+                for i, (jn, jv) in enumerate(items, start=1):
+                    actor = jv.get('actor_id', '')
+                    title = jv.get('title', jn)
+                    print(f"  {i}) {title} — {actor}")
+                sel = input('► ')
+                try:
+                    sel_idx = int(sel.strip()) - 1
+                    job_name = items[sel_idx][0]
+                except Exception:
+                    print('Invalid selection, aborting.')
+                    sys.exit(1)
+                job = jobs_map.get(job_name, {})
+                actor_id = job.get('actor_id')
+                actor_slug = actor_id.replace('/', '__') if actor_id else None
+                presets = []
+                if actor_slug:
+                    folder = INPUTS_ROOT / actor_slug
+                    if folder.exists():
+                        presets = sorted([p.name for p in folder.glob('*.json')])
+                if presets:
+                    for i, n in enumerate(presets, start=1):
+                        print(f"  {i}) {n}")
+                    selp = input('► ')
+                    try:
+                        selp_idx = int(selp.strip()) - 1
+                        sel_p = presets[selp_idx]
+                    except Exception:
+                        print('Invalid selection, aborting.')
+                        sys.exit(1)
+                    if sel_p.startswith('example-') and sel_p.endswith('.json'):
+                        try:
+                            example_idx = int(sel_p.split('example-')[-1].split('.json')[0])
+                            raw = ['run', '--job', job_name, '--example', str(example_idx)]
+                        except Exception:
+                            raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_slug / sel_p)]
+                    else:
+                        raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_slug / sel_p)]
+                else:
+                    raw = ['run', '--job', job_name]
     known_cmds = {"run", "get-last-run", "listen", "create-webhook", "catalog", "actors", "examples"}
     # If the first token is not a known command and not an option, treat it as shorthand run
     if raw and raw[0] not in known_cmds and not raw[0].startswith('-'):
@@ -75,7 +269,7 @@ def main(argv=None):
     # --- 'run' command ---
     # new behavior: run by job name using a mapping file (jobs.json by default).
     run_parser = subparsers.add_parser("run", help="Run a named job from a jobs file and get results.")
-    run_parser.add_argument("--job", help="The job name as defined in the jobs file (e.g., 'input_01_instagram_hashtag').")
+    run_parser.add_argument("--job", help="The job name as defined in the jobs file (e.g., 'instagram_hashtag_scrape').")
     # convenience positional actor id for simpler UX (backwards-compatible)
     run_parser.add_argument("--actor_id", help="(Backwards-compatible) The ID of the actor to run (e.g., 'username/actor-name').")
     run_parser.add_argument("--jobs-file", default='jobs.json', help="Path to the jobs mapping file (default: jobs.json)")

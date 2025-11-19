@@ -100,9 +100,9 @@ PowerShell examples (recommended for clients):
 
 ```powershell
 # Run example #4 for a mapped job name (uses `jobs.json` mapping)
-python run.py <job_name> example 4
+python run.py instagram_hashtag_scrape example 4
 
-# Or run directly by actor slug and example number:
+# Or run directly by actor id and example number:
 python run.py apify/facebook-posts-scraper example 1
 
 # If you need to validate/preview without contacting Apify (dry-run):
@@ -161,7 +161,7 @@ When using `--example`, the runner will prefer the per-actor example file over a
 Run a mapped job (example):
 
 ```powershell
-python run.py run --job "<job_name>" --dir results
+python run.py run --job "instagram_hashtag_scrape" --dir results
 ```
 
 Run a direct actor run (alternate):

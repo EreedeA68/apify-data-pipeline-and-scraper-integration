@@ -1,7 +1,6 @@
 """Single CLI entrypoint exposing repository tooling as subcommands.
 
 Usage examples:
-  python tools/cli.py merge-inputs
   python tools/cli.py validate-inputs
   python tools/cli.py generate-api-payloads
   python tools/cli.py inspect-api-payloads

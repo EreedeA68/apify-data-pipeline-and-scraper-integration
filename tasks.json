@@ -16,87 +16,87 @@
   "params_file": "inputs/job_scraper_KE649.json"
     },
     {
-      "name": "input_01_instagram_hashtag",
+      "name": "instagram_hashtag_scrape",
       "actor_id": "apify/instagram-scraper",
   "params_file": "inputs/input_01.json"
     },
     {
-      "name": "input_02_tiktok_hashtag",
+      "name": "tiktok_hashtag_scrape",
       "actor_id": "clockworks/tiktok-scraper",
   "params_file": "inputs/input_02.json"
     },
     {
-      "name": "input_03_facebook_starturl",
+      "name": "facebook_posts_scrape",
       "actor_id": "apify/facebook-posts-scraper",
   "params_file": "inputs/input_03.json"
     },
     {
-      "name": "input_04_places_restaurant",
+      "name": "google_places_restaurant",
       "actor_id": "compass/crawler-google-places",
   "params_file": "inputs/input_04.json"
     },
     {
-      "name": "input_05_business_search",
+      "name": "businesses_without_websites_gmaps",
       "actor_id": "xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps",
   "params_file": "inputs/input_05.json"
     },
     {
-      "name": "input_06_business_opening_date",
+      "name": "upcoming_business_openings_gmaps",
       "actor_id": "xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps",
   "params_file": "inputs/input_06.json"
     },
     {
-      "name": "input_07_search_queries",
+      "name": "google_search_queries",
       "actor_id": "apify/google-search-scraper",
   "params_file": "inputs/input_07.json"
     },
     {
-      "name": "input_08_empty",
+      "name": "linkedin_jobs_api_scrape",
       "actor_id": "apimaestro/linkedin-jobs-scraper-api",
   "params_file": "inputs/input_08.json"
     },
     {
-      "name": "input_09_company_email_status",
+      "name": "company_email_status_leads",
       "actor_id": "microworlds/leads-generator",
   "params_file": "inputs/input_09.json"
     },
     {
-      "name": "input_10_jobs_sf",
+      "name": "indeed_jobs_sf",
       "actor_id": "misceres/indeed-scraper",
   "params_file": "inputs/input_10.json"
     },
     {
-      "name": "input_11_linkedin_jobs",
+      "name": "linkedin_jobs_scrape",
       "actor_id": "curious_coder/linkedin-jobs-scraper",
   "params_file": "inputs/input_11.json"
     },
     {
-      "name": "input_12_empty",
+      "name": "linkedin_posts_search_scrape",
       "actor_id": "apimaestro/linkedin-posts-search-scraper-no-cookies",
   "params_file": "inputs/input_12.json"
     },
     {
-      "name": "input_13_linkedin_postids",
+      "name": "linkedin_post_comments_scrape",
       "actor_id": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
   "params_file": "inputs/input_13.json"
     },
     {
-      "name": "input_14_linkedin_usernames",
+      "name": "linkedin_profile_batch_scrape",
       "actor_id": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
   "params_file": "inputs/input_14.json"
     },
     {
-      "name": "input_15_jobs_sf_dup",
+      "name": "indeed_jobs_sf_duplicate",
       "actor_id": "misceres/indeed-scraper",
   "params_file": "inputs/input_15.json"
     },
     {
-      "name": "input_16_jobs_query",
+      "name": "indeed_jobs_query",
       "actor_id": "borderline/indeed-scraper",
   "params_file": "inputs/input_16.json"
     },
     {
-      "name": "input_17_empty",
+      "name": "indeed_jobs_valig",
       "actor_id": "valig/indeed-jobs-scraper",
   "params_file": "inputs/input_17.json"
     }

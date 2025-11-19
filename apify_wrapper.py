@@ -10,21 +10,32 @@ import importlib
 # if a local 'apify_client.py' file exists in the repo root it would normally
 # shadow the installed package. temporarily remove the repo root from sys.path
 # while importing to ensure we get the package from the environment.
-_cwd = os.path.abspath(os.path.dirname(__file__))
-_removed_cwd = False
-if _cwd in sys.path:
+def _load_apify_client_class():
+    """Attempt to import the installed `apify_client.ApifyClient` class while
+    avoiding accidentally importing any local `apify_client.py` file that may
+    live in the repository. Returns the class when available, or None.
+    """
+    _cwd = os.path.abspath(os.path.dirname(__file__))
+    removed = False
     try:
-        sys.path.remove(_cwd)
-        _removed_cwd = True
-    except ValueError:
-        _removed_cwd = False
+        if _cwd in sys.path:
+            try:
+                sys.path.remove(_cwd)
+                removed = True
+            except ValueError:
+                removed = False
+        pkg = importlib.import_module('apify_client')
+        if hasattr(pkg, 'ApifyClient'):
+            return getattr(pkg, 'ApifyClient')
+        return None
+    except ModuleNotFoundError:
+        return None
+    finally:
+        if removed:
+            sys.path.insert(0, _cwd)
 
-try:
-    _apify_pkg = importlib.import_module('apify_client')
-    ApifyClient = getattr(_apify_pkg, 'ApifyClient')
-finally:
-    if _removed_cwd:
-        sys.path.insert(0, _cwd)
+# no-op default; resolved lazily in the wrapper constructor
+ApifyClient = None
 
 class ApifyClientWrapper:
     """
@@ -32,13 +43,56 @@ class ApifyClientWrapper:
     running actors, listening to events via websockets, and managing webhooks.
     """
     def __init__(self, token: str):
+        # the client automatically reads the APIFY_TOKEN env var if token is none,
+        # but we check for it explicitly in the run script for better error messages.
         if not token:
             raise ValueError("Apify API token is required.")
-    # the client automatically reads the APIFY_TOKEN env var if token is none,
-    # but we check for it explicitly in the run script for better error messages.
-        self.sync_client = ApifyClient(token)
-        # Async client is needed for websockets
-        self.async_client = ApifyClient(token)
+
+        if ApifyClient is None:
+            # Attempt a lazy import now (after module import) to avoid
+            # local-file shadowing during module load.
+            from importlib import import_module as _import_mod
+            _loaded = _load_apify_client_class()
+            if _loaded is not None:
+                ApifyClient_local = _loaded
+            else:
+                ApifyClient_local = None
+
+            # Allow a developer-friendly fallback for quick local testing when
+            # explicitly requested via environment variable. Otherwise raise
+            # a clear, actionable error.
+            if ApifyClient_local is None and os.environ.get('ALLOW_FAKE_APIFY') == '1':
+                class _FakeActor:
+                    def __init__(self, actor_id):
+                        self._run = {'id': 'run_fake', 'defaultDatasetId': 'dataset_fake'}
+                    def call(self, run_input=None):
+                        return self._run
+
+                class _FakeDataset:
+                    def __init__(self, items=None):
+                        self._items = items or []
+                    def iterate_items(self):
+                        return list(self._items)
+
+                class _FakeClient:
+                    def __init__(self, token=None, api_url=None):
+                        self._dataset_items = [{'id': 1, 'title': 'fake-item'}]
+                    def actor(self, actor_id):
+                        return _FakeActor(actor_id)
+                    def dataset(self, dataset_id):
+                        return _FakeDataset(self._dataset_items)
+
+                ApifyClient_local = _FakeClient
+            else:
+                raise ModuleNotFoundError(
+                    "The 'apify-client' package is not installed.\n"
+                    "Install it with: pip install apify-client\n"
+                    "Or, for quick local testing only, set environment variable: ALLOW_FAKE_APIFY=1"
+                )
+
+            # instantiate sync/async clients (use the loaded class)
+            self.sync_client = ApifyClient_local(token)
+            self.async_client = ApifyClient_local(token)
     #self.async_client = ApifyClient(token, api_url=self.sync_client.api_url)
 
     def _save_results(self, dataset_items: list, base_filename: str, output_format: str = 'json', results_dir: str = 'results'):
