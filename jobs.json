@@ -69,11 +69,7 @@
     "actor_id": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
     "params_file": "inputs/apimaestro-linkedin-profile-batch-scraper-no-cookies-required/example-1.json"
   },
-  "indeed_jobs_sf_duplicate": {
-    "title": "Indeed — Jobs (San Francisco) — duplicate",
-    "actor_id": "misceres/indeed-scraper",
-    "params_file": "inputs/misceres-indeed-scraper/example-1.json"
-  },
+  
   "indeed_jobs_query": {
     "title": "Indeed — Query-based jobs scraper",
     "actor_id": "borderline/indeed-scraper",

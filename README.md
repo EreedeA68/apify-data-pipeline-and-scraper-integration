@@ -14,128 +14,160 @@ This README is written to be client-friendly and gives step-by-step instructions
 
 ## Quickstart (local development)
 
-Prerequisites
-- Python 3.10+ (recommended)
-- Git
-- An Apify API token (set as env var `APIFY_TOKEN` when running live actors)
+# Apify_Handler  
+A simple runner for testing Apify actors locally using clean, per-file JSON inputs.
 
-Install
+This tool makes it easy to:
+- List available actors  
+- View example input files  
+- Run actors with local JSON inputs  
+- Validate inputs with `--dry-run`  
+- Save results automatically under `results/`  
 
-```powershell
-cd 'c:\Users\abdulmalik\Desktop\clients repo\Apify_Handler'
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-Run tests
-
-```powershell
-python -m pytest -q
-```
-
-
-
-```powershell
-#+ Apify_Handler
-
-A small, testable runner and tooling collection for running Apify actors and managing per-file input examples.
-
-This repository provides:
-- a canonical job registry (`jobs.json`) mapping friendly job names to `actor_id` and `params_file`
-- a `run.py` driver to run jobs and stream results to disk (supports `--example` to use per-actor example inputs)
-- `tools/cli.py` — a single CLI for generating and managing per-actor examples and auxiliary input tooling
-- test fixtures and a deterministic fake Apify client for offline tests (`tests/conftest.py`)
-
-This README documents the current per-file inputs workflow (preferred) and the available tooling.
-
-## Quickstart (local development)
-
-Prerequisites
-- Python 3.10+ (recommended)
-- Git
-- An Apify API token (set as env var `APIFY_TOKEN` or `APIFY_API_TOKEN` when running live actors)
-
-Install
-
-```powershell
-cd 'c:\Users\abdulmalik\Desktop\clients repo\Apify_Handler'
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-```
-
-Run tests
-
-```powershell
-python -m pytest -q
-```
-
-## Per-file inputs (recommended)
-
-We now prefer a per-file inputs workflow where each actor/job has small, editable JSON example files. Put them under:
-
-```
-inputs/<actor_slug>/example-<n>.json
-```
-
-Why per-file examples?
-- Easier to edit and review small examples during iterative testing
-- Simpler to run single examples locally.
-- Works well with the interactive rerun and backup flows implemented in the runner
-
-Generate per-actor example files
-
-```powershell
-python tools/cli.py populate-examples --actor <actor_slug> [--count N]
-```
-
-This writes example JSONs to `inputs/<actor_slug>/` and (optionally) an Excel workbook under `docs/actors/<actor_slug>/` for review.
-
-Running examples (client-friendly)
-
-We recommend the short, client-friendly shorthand for running examples locally. Use the runner's shorthand form to pick a per-actor example quickly.
-
-PowerShell examples (recommended for clients):
-
-```powershell
-# Run example #4 for a mapped job name (uses `jobs.json` mapping)
-python run.py instagram_hashtag_scrape example 4
-
-# Or run directly by actor id and example number:
-python run.py apify/facebook-posts-scraper example 1
-
-# If you need to validate/preview without contacting Apify (dry-run):
-python run.py run --actor_id apify/facebook-posts-scraper --example 1 --dry-run
-```
-
-Notes:
-# Apify_Handler — Quick Start & Usage
-
-A small, client-friendly runner for running Apify actors with per-file example inputs.
-
-This README gives short, practical instructions so clients can list actors, inspect examples, and run them locally.
-
-**Key points (short)**
-- Examples live under `inputs/<actor-folder>/` and use numeric, descriptive filenames like `01-natgeo.json`.
-- `run.py` resolves actor IDs or slugs to vendor-preserving folders (e.g., `apify/facebook-posts-scraper` → `apify-facebook-posts-scraper`).
-- API runs require an environment variable `APIFY_TOKEN` or `APIFY_API_TOKEN` (no interactive token setup).
-- The `scripts/` migration helpers have been archived; runtime no longer depends on them.
+It’s built to be straightforward for clients and fast for developers.
 
 ---
 
-## Quick setup (Windows PowerShell)
+## 🚀 Quick Start (Windows PowerShell)
 
+### 1. Create virtual environment & install dependencies
 ```powershell
-cd 'C:\Users\abdulmalik\Desktop\clients repo\Apify_Handler'
+cd "C:\Users\abdulmalik\Desktop\clients repo\Apify_Handler"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-Note: tests and CI expect Python 3.10+.
+### 2. (Optional) Run tests
+```powershell
+python -m pytest -q
+```
 
-## Common commands (client-friendly)
+---
+
+## 📁 Input Examples (Recommended Workflow)
+
+Each actor has its own folder:
+
+```
+inputs/<vendor>-<actor-name>/
+```
+
+Example files use numeric prefixes:
+
+```
+01-natgeo.json
+02-keyword-search.json
+```
+
+This keeps examples easy to review and consistent.
+
+### Auto-generate example files
+```powershell
+python tools/cli.py populate-examples --actor apify-facebook-posts-scraper --count 3
+```
+
+---
+
+## 🔧 Common Commands
+
+### List actors
+```powershell
+python run.py actors
+```
+
+### List example files for an actor
+```powershell
+python run.py examples apify-facebook-posts-scraper
+```
+
+### Run a job from `jobs.json`
+```powershell
+python run.py run --job instagram_hashtag_scrape --example 4
+```
+
+### Run directly with a JSON file
+```powershell
+python run.py run --actor_id apify/facebook-posts-scraper --input_json inputs/apify-facebook-posts-scraper/01-natgeo.json
+```
+
+### Dry-run (validate without calling Apify)
+```powershell
+python run.py run --job instagram_hashtag_scrape --example 4 --dry-run
+```
+
+---
+
+## 🔑 Authentication
+
+Set your Apify API token (required for live API calls):
+
+```powershell
+setx APIFY_TOKEN "your_token_here"
+```
+
+Restart your terminal after setting it.
+
+---
+
+## 📊 Results
+
+Each run creates a results folder:
+
+```
+results/<actor>/<timestamp>/result.json
+results/<actor>/<timestamp>/manifest.json
+```
+
+If you use `--overwrite`, older results are automatically archived under:
+
+```
+results/backups_auto/<actor>/
+```
+
+---
+
+## 🖥 Interactive Mode
+
+Run the script with no arguments:
+
+```powershell
+python run.py
+```
+
+An interactive menu will let you:
+1. Choose a job  
+2. Choose an example  
+3. Run it  
+
+(Current mode exits after one run. A looped version can be added easily — just ask.)
+
+---
+
+## 🛠 Troubleshooting
+
+- **Examples not showing?**  
+  Ensure the folder name matches `inputs/<vendor>-<actor-name>/`.
+
+- **API calls failing?**  
+  Confirm `APIFY_TOKEN` is set.
+
+- **JSON errors?**  
+  Try `--dry-run` to validate before running live.
+
+- **Encoding problems on Windows?**  
+  Make sure you're running the virtualenv Python and saving files in UTF-8.
+
+---
+
+## 📝 Maintainers
+
+Recommended CI tasks:
+- `pytest`  
+- `python run.py actors`  
+- `python run.py examples <known-actor>`  
+
+Archived migration helpers live in Git history under the old `scripts/` folder.
 
 - List available actor folders:
 
@@ -143,34 +175,36 @@ Note: tests and CI expect Python 3.10+.
 python run.py actors
 ```
 
-- List example files for an actor (accepts slug or actor id):
+ - List example files for an actor (use the vendor-preserving folder name):
 
 ```powershell
-python run.py examples apify__facebook-posts-scraper
-# or using actor id
-python run.py examples apify/facebook-posts-scraper
+python run.py examples apify-facebook-posts-scraper
 ```
 
-- Run a job by job name (uses `jobs.json` mapping):
+- Run a job by job name (uses the `jobs.json` mapping).
+
+  Recommended, user-friendly form: use the job key from `jobs.json` and an example index. The runner will prefer per-actor example files (both `example-<n>.json` and `01-...` numeric prefixes are supported).
 
 ```powershell
-python run.py run --job instagram_hashtag_scrape
+# Mapped job (job key defined in jobs.json) using example index
+python run.py run --job instagram_hashtag_scrape --example 4
 ```
 
-- Run an actor example directly (shorthand):
+Notes:
+- `--job <name>`: `<name>` is the job key defined in `jobs.json` (e.g., `instagram_hashtag_scrape`).
+- When `--example N` is provided, the runner looks under the resolved `inputs/<actor-folder>/` for `example-N.json` or `NN-*.json` (numeric-prefixed) and uses that file automatically.
+
+- Quick shorthand (direct actor run) remains available for power users who prefer a one-liner:
 
 ```powershell
-# shorthand: actor id + example index
+# Shorthand: actor id + example index (convenient for quick local runs)
 python run.py apify/facebook-posts-scraper example 1
-
-# explicit mode using run command
-python run.py run --actor_id apify/facebook-posts-scraper --example 1
 ```
 
-- Dry-run (preview inputs without contacting Apify):
+- Dry-run (validate & preview without contacting Apify):
 
 ```powershell
-python run.py run --actor_id apify/facebook-posts-scraper --example 1 --dry-run
+python run.py run --job instagram_hashtag_scrape --example 4 --dry-run
 ```
 
 ## Example filename & folder conventions
