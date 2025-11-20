@@ -23,6 +23,39 @@ DOCS_DIR = REPO_ROOT / 'docs'
 ACTORS_CATALOG = DOCS_DIR / 'actors_catalog.json'
 
 
+# Note: API token must be provided via environment variables: APIFY_TOKEN or APIFY_API_TOKEN
+
+
+def resolve_actor_folder(actor_identifier: str) -> str:
+    """Resolve the inputs folder name for an actor identifier or slug.
+
+    Accepts either an actor id (username/actor-name) or a slug (username__actor-name).
+    This function now deterministically computes a vendor-preserving folder name
+    without relying on an external mapping file. The vendor (username) portion has
+    underscores converted to hyphens and is joined to the actor part with a hyphen.
+    Examples:
+      - 'apify/facebook-posts-scraper' -> 'apify-facebook-posts-scraper'
+      - 'xmiso_scrapers__businesses-without-websites' -> 'xmiso-scrapers-businesses-without-websites'
+    """
+    if not actor_identifier:
+        return ''
+
+    # If given as actor id (username/actor-name), split on '/'
+    if '/' in actor_identifier:
+        vendor, rest = actor_identifier.split('/', 1)
+        vendor_norm = vendor.replace('_', '-')
+        return f"{vendor_norm}-{rest}"
+
+    # If given as slug form username__actor-name, split on '__'
+    if '__' in actor_identifier:
+        vendor, rest = actor_identifier.split('__', 1)
+        vendor_norm = vendor.replace('_', '-')
+        return f"{vendor_norm}-{rest}"
+
+    # Fallback: replace common separators with hyphens
+    return actor_identifier.replace('__', '-').replace('/', '-').replace('_', '-')
+
+
 def load_input_json(filepath: str) -> Union[dict, None]:
     """Safely loads a JSON file from a given path."""
     try:
@@ -145,11 +178,12 @@ def main(argv=None):
             actor_id = job.get('actor_id')
             title = job.get('title', job_name)
 
-            # list presets from inputs/<actor_slug>/
+            # list presets from inputs/<actor_folder>/ (resolve via mapping when present)
             actor_slug = actor_id.replace('/', '__') if actor_id else None
+            actor_folder = resolve_actor_folder(actor_id) if actor_id else None
             presets = []
-            if actor_slug:
-                folder = INPUTS_ROOT / actor_slug
+            if actor_folder:
+                folder = INPUTS_ROOT / actor_folder
                 if folder.exists():
                     presets = sorted([p.name for p in folder.glob('*.json')])
 
@@ -175,19 +209,26 @@ def main(argv=None):
                     print('Aborted.')
                     sys.exit(1)
 
-                # try to detect example-N.json form to get index, else pass as input_json
+                # try to detect example-N.json or 01-name.json form to get index, else pass as input_json
                 example_idx = None
+                # example-<n>.json
                 if sel_p.startswith('example-') and sel_p.endswith('.json'):
                     try:
                         example_idx = int(sel_p.split('example-')[-1].split('.json')[0])
+                    except Exception:
+                        example_idx = None
+                # OR numeric-prefixed like 01-name.json
+                elif len(sel_p) >= 6 and sel_p[0:2].isdigit() and sel_p[2] == '-' and sel_p.endswith('.json'):
+                    try:
+                        example_idx = int(sel_p[0:2])
                     except Exception:
                         example_idx = None
 
                 if example_idx:
                     raw = ['run', '--job', job_name, '--example', str(example_idx)]
                 else:
-                    # pass the chosen file path
-                    raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_slug / sel_p)]
+                    # pass the chosen file path (use resolved folder)
+                    raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_folder / sel_p)]
             else:
                 # no presets found — run mapped job using its params_file if present
                 raw = ['run', '--job', job_name]
@@ -211,9 +252,10 @@ def main(argv=None):
                 job = jobs_map.get(job_name, {})
                 actor_id = job.get('actor_id')
                 actor_slug = actor_id.replace('/', '__') if actor_id else None
+                actor_folder = resolve_actor_folder(actor_id) if actor_id else None
                 presets = []
-                if actor_slug:
-                    folder = INPUTS_ROOT / actor_slug
+                if actor_folder:
+                    folder = INPUTS_ROOT / actor_folder
                     if folder.exists():
                         presets = sorted([p.name for p in folder.glob('*.json')])
                 if presets:
@@ -231,9 +273,9 @@ def main(argv=None):
                             example_idx = int(sel_p.split('example-')[-1].split('.json')[0])
                             raw = ['run', '--job', job_name, '--example', str(example_idx)]
                         except Exception:
-                            raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_slug / sel_p)]
+                            raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_folder / sel_p)]
                     else:
-                        raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_slug / sel_p)]
+                        raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_folder / sel_p)]
                 else:
                     raw = ['run', '--job', job_name]
     known_cmds = {"run", "get-last-run", "listen", "create-webhook", "catalog", "actors", "examples"}
@@ -265,6 +307,8 @@ def main(argv=None):
         epilog=examples_epilog,
     )
     subparsers = parser.add_subparsers(dest="command", required=True, help="The command to execute.")
+
+    # (no config subcommand — tokens must be provided via environment variables)
 
     # --- 'run' command ---
     # new behavior: run by job name using a mapping file (jobs.json by default).
@@ -329,20 +373,16 @@ if __name__ == "__main__":
     # Commands that require an authenticated Apify client
     needs_client = {"get-last-run", "listen", "create-webhook"}
     client = None
-    # only require an authenticated client for commands that actually call the Apify API
     require_client = args.command in needs_client or (args.command == 'run' and not getattr(args, 'dry_run', False))
     if require_client:
-        # 1. get api token (accept either APIFY_TOKEN or APIFY_API_TOKEN)
-        api_token = os.getenv("APIFY_TOKEN") or os.getenv("APIFY_API_TOKEN")
+        # 1. get api token from environment only
+        api_token = os.getenv('APIFY_TOKEN') or os.getenv('APIFY_API_TOKEN')
         if not api_token:
-            print("❌ Error: APIFY_TOKEN or APIFY_API_TOKEN environment variable is not set.", file=sys.stderr)
-            print("Please set it before running the script:", file=sys.stderr)
-            print("  (Linux/macOS) export APIFY_TOKEN='your_token_here'", file=sys.stderr)
-            print("  (Windows)     set APIFY_TOKEN='your_token_here'", file=sys.stderr)
+            print("❌ Error: APIFY_TOKEN or APIFY_API_TOKEN environment variable not set.", file=sys.stderr)
+            print("(Windows) setx APIFY_TOKEN \"your_token_here\"", file=sys.stderr)
             sys.exit(1)
         else:
-            used = 'APIFY_TOKEN' if os.getenv('APIFY_TOKEN') else 'APIFY_API_TOKEN'
-            print(f"Using {used} for Apify authentication")
+            print("Using APIFY token from environment for Apify authentication")
 
         # 2. initialize client
         try:
@@ -387,10 +427,23 @@ if __name__ == "__main__":
                 example_file_path = None
                 if args.example:
                     actor_slug = actor_id.replace('/', '__')
-                    candidate = INPUTS_ROOT / actor_slug / f'example-{args.example}.json'
+                    actor_folder = resolve_actor_folder(actor_id)
+                    # prefer explicit example-N file, fall back to numeric-indexed files like 01-name.json
+                    candidate = INPUTS_ROOT / actor_folder / f'example-{args.example}.json'
                     example_file_path = candidate
                     if not candidate.exists():
-                        # try to auto-populate examples using tools.cli if available
+                        # try numeric index pattern
+                        try:
+                            idx = int(args.example)
+                            pattern = f"{idx:02d}-*.json"
+                            candidates = list((INPUTS_ROOT / actor_folder).glob(pattern))
+                            if candidates:
+                                candidate = candidates[0]
+                                example_file_path = candidate
+                        except Exception:
+                            pass
+                    if not candidate.exists():
+                        # try to auto-populate examples using tools.cli if available (tools expects slug)
                         try:
                             import tools.cli as tools_cli
                             ns = argparse.Namespace(use_archived=False, actor=actor_slug, count=6, force=False, dry_run=False)
@@ -416,8 +469,20 @@ if __name__ == "__main__":
                 # allow actor + example shorthand in direct mode
                 if args.example:
                     actor_slug = actor_id.replace('/', '__')
-                    candidate = INPUTS_ROOT / actor_slug / f'example-{args.example}.json'
+                    actor_folder = resolve_actor_folder(actor_id)
+                    candidate = INPUTS_ROOT / actor_folder / f'example-{args.example}.json'
                     example_file_path = candidate
+                    if not candidate.exists():
+                        # try numeric index pattern (01-name.json)
+                        try:
+                            idx = int(args.example)
+                            pattern = f"{idx:02d}-*.json"
+                            matches = list((INPUTS_ROOT / actor_folder).glob(pattern))
+                            if matches:
+                                candidate = matches[0]
+                                example_file_path = candidate
+                        except Exception:
+                            pass
                     if not candidate.exists():
                         try:
                             import tools.cli as tools_cli
@@ -442,11 +507,13 @@ if __name__ == "__main__":
             # If user only wanted to list examples, show them numbered and exit
             if getattr(args, 'list_examples', False):
                 actor_slug = actor_id.replace('/', '__')
-                input_dir = INPUTS_ROOT / actor_slug
+                actor_folder = resolve_actor_folder(actor_id)
+                input_dir = INPUTS_ROOT / actor_folder
                 if not input_dir.exists():
                     print(f'No examples directory found for actor: {actor_slug}')
                     sys.exit(2)
-                files = sorted([p for p in input_dir.glob('example-*.json')])
+                # list both legacy example-*.json and numeric-prefixed files like 01-name.json
+                files = sorted(list({p.name: p for p in input_dir.glob('example-*.json')}.values()) + list(input_dir.glob('[0-9][0-9]-*.json')))
                 for i, p in enumerate(files, start=1):
                     print(f"{i}) {p.name}")
                 sys.exit(0)
@@ -566,10 +633,17 @@ if __name__ == "__main__":
             except Exception as e:
                 print('Failed to read actors catalog:', e)
                 sys.exit(2)
+            # Print only the resolved (vendor-preserving) actor folder name, one per line.
+            # This avoids printing slug or extra metadata and matches the user's requested format.
+            seen = set()
             for entry in catalog:
                 slug = entry.get('slug')
-                name = entry.get('title') or entry.get('name') or ''
-                print(f"{slug}\t{name}")
+                if not slug:
+                    continue
+                folder = resolve_actor_folder(slug)
+                if folder and folder not in seen:
+                    print(folder)
+                    seen.add(folder)
             sys.exit(0)
 
         elif args.command == 'examples':
@@ -578,14 +652,20 @@ if __name__ == "__main__":
                 print('Please provide an actor slug to list examples for.', file=sys.stderr)
                 sys.exit(2)
             actor_slug = actor_param.replace('/', '__')
-            input_dir = INPUTS_ROOT / actor_slug
+            actor_folder = resolve_actor_folder(actor_param)
+            input_dir = INPUTS_ROOT / actor_folder
             if not input_dir.exists():
                 print(f'No examples directory found for actor: {actor_slug}', file=sys.stderr)
                 sys.exit(2)
-            files = sorted([p for p in input_dir.glob('example-*.json')])
+            # include legacy example-*.json and numeric-prefixed files like 01-name.json
+            files_map = {p.name: p for p in input_dir.glob('example-*.json')}
+            for p in input_dir.glob('[0-9][0-9]-*.json'):
+                files_map.setdefault(p.name, p)
+            files = sorted(files_map.values())
             for i, p in enumerate(files, start=1):
                 print(f"{i}) {p.name}")
             sys.exit(0)
+        # no config handling here; token must be set in environment
             
     except Exception as e:
         print(f"❌ An unexpected error occurred: {e}", file=sys.stderr)

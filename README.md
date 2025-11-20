@@ -194,7 +194,7 @@ If you need help, open an issue or contact the repository maintainer.
 ---
 
 This README focuses on the current per-file example workflow. The legacy bundle workflow is preserved only for compatibility and CI determinism; prefer per-actor `example-*.json` files for development and interactive testing.
-- CLI: `run.py`
+python run.py examples apify-facebook-posts-scraper
 
 - Jobs mapping: `jobs.json`
 
@@ -216,7 +216,7 @@ python run.py examples apify__facebook-posts-scraper
 
 Run example #1 for an actor (shorthand):
 
-```powershell
+python run.py examples apify-facebook-posts-scraper
 python run.py apify/facebook-posts-scraper example 1
 ```
 

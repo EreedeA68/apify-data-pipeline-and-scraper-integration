@@ -2,86 +2,86 @@
   "instagram_hashtag_scrape": {
     "title": "Instagram — Hashtag scraper",
     "actor_id": "apify/instagram-scraper",
-    "params_file": "inputs/apify__instagram-scraper/example-1.json"
+    "params_file": "inputs/apify-instagram-scraper/example-1.json"
   },
   "tiktok_hashtag_scrape": {
     "title": "TikTok — Hashtag scraper",
     "actor_id": "clockworks/tiktok-scraper",
-    "params_file": "inputs/clockworks__tiktok-scraper/example-1.json"
+    "params_file": "inputs/clockworks-tiktok-scraper/example-1.json"
   },
   "facebook_posts_scrape": {
     "title": "Facebook — Posts scraper (start URL)",
     "actor_id": "apify/facebook-posts-scraper",
-    "params_file": "inputs/apify__facebook-posts-scraper/example-1.json"
+    "params_file": "inputs/apify-facebook-posts-scraper/example-1.json"
   },
   "google_places_restaurant": {
     "title": "Google Places — Restaurant search",
     "actor_id": "compass/crawler-google-places",
-    "params_file": "inputs/compass__crawler-google-places/example-1.json"
+    "params_file": "inputs/compass-crawler-google-places/example-1.json"
   },
   "businesses_without_websites_gmaps": {
     "title": "Google Maps — Businesses without websites",
     "actor_id": "xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps",
-    "params_file": "inputs/xmiso_scrapers__businesses-without-websites-leads-scraper-google-maps/example-1.json"
+    "params_file": "inputs/xmiso-scrapers-businesses-without-websites-leads-scraper-google-maps/example-1.json"
   },
   "upcoming_business_openings_gmaps": {
     "title": "Google Maps — Soon-to-open businesses",
     "actor_id": "xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps",
-    "params_file": "inputs/xmiso_scrapers__soon-to-open-businesses-leads-scraper-google-maps/example-1.json"
+    "params_file": "inputs/xmiso-scrapers-soon-to-open-businesses-leads-scraper-google-maps/example-1.json"
   },
   "google_search_queries": {
     "title": "Google Search — Query-based scraper",
     "actor_id": "apify/google-search-scraper",
-    "params_file": "inputs/apify__google-search-scraper/example-1.json"
+    "params_file": "inputs/apify-google-search-scraper/example-1.json"
   },
   "linkedin_jobs_api_scrape": {
     "title": "LinkedIn — Jobs (API-based)",
     "actor_id": "apimaestro/linkedin-jobs-scraper-api",
-    "params_file": "inputs/apimaestro__linkedin-jobs-scraper-api/example-1.json"
+    "params_file": "inputs/apimaestro-linkedin-jobs-scraper-api/example-1.json"
   },
   "company_email_status_leads": {
     "title": "Leads — Company email / enrichment",
     "actor_id": "microworlds/leads-generator",
-    "params_file": "inputs/microworlds__leads-generator/example-1.json"
+    "params_file": "inputs/microworlds-leads-generator/example-1.json"
   },
   "indeed_jobs_sf": {
     "title": "Indeed — Jobs (San Francisco)",
     "actor_id": "misceres/indeed-scraper",
-    "params_file": "inputs/misceres__indeed-scraper/example-1.json"
+    "params_file": "inputs/misceres-indeed-scraper/example-1.json"
   },
   "linkedin_jobs_scrape": {
     "title": "LinkedIn — Jobs scraper",
     "actor_id": "curious_coder/linkedin-jobs-scraper",
-    "params_file": "inputs/curious_coder__linkedin-jobs-scraper/example-1.json"
+    "params_file": "inputs/curious-coder-linkedin-jobs-scraper/example-1.json"
   },
   "linkedin_posts_search_scrape": {
     "title": "LinkedIn — Posts search scraper",
     "actor_id": "apimaestro/linkedin-posts-search-scraper-no-cookies",
-    "params_file": "inputs/apimaestro__linkedin-posts-search-scraper-no-cookies/example-1.json"
+    "params_file": "inputs/apimaestro-linkedin-posts-search-scraper-no-cookies/example-1.json"
   },
   "linkedin_post_comments_scrape": {
     "title": "LinkedIn — Post comments & replies",
     "actor_id": "apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies",
-    "params_file": "inputs/apimaestro__linkedin-post-comments-replies-engagements-scraper-no-cookies/example-1.json"
+    "params_file": "inputs/apimaestro-linkedin-post-comments-replies-engagements-scraper-no-cookies/example-1.json"
   },
   "linkedin_profile_batch_scrape": {
     "title": "LinkedIn — Profile batch scraper",
     "actor_id": "apimaestro/linkedin-profile-batch-scraper-no-cookies-required",
-    "params_file": "inputs/apimaestro__linkedin-profile-batch-scraper-no-cookies-required/example-1.json"
+    "params_file": "inputs/apimaestro-linkedin-profile-batch-scraper-no-cookies-required/example-1.json"
   },
   "indeed_jobs_sf_duplicate": {
     "title": "Indeed — Jobs (San Francisco) — duplicate",
     "actor_id": "misceres/indeed-scraper",
-    "params_file": "inputs/misceres__indeed-scraper/example-1.json"
+    "params_file": "inputs/misceres-indeed-scraper/example-1.json"
   },
   "indeed_jobs_query": {
     "title": "Indeed — Query-based jobs scraper",
     "actor_id": "borderline/indeed-scraper",
-    "params_file": "inputs/borderline__indeed-scraper/example-1.json"
+    "params_file": "inputs/borderline-indeed-scraper/example-1.json"
   },
   "indeed_jobs_valig": {
     "title": "Indeed — Jobs (valig scraper)",
     "actor_id": "valig/indeed-jobs-scraper",
-    "params_file": "inputs/valig__indeed-jobs-scraper/example-1.json"
+    "params_file": "inputs/valig-indeed-jobs-scraper/example-1.json"
   }
 }
