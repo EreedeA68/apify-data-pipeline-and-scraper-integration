@@ -32,7 +32,6 @@ It’s built to be straightforward for clients and fast for developers.
 
 ### 1. Create virtual environment & install dependencies
 ```powershell
-cd "C:\Users\abdulmalik\Desktop\clients repo\Apify_Handler"
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
