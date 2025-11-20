@@ -110,124 +110,122 @@ python run.py run --actor_id apify/facebook-posts-scraper --example 1 --dry-run
 ```
 
 Notes:
+# Apify_Handler — Quick Start & Usage
 
-- `--example <n>` picks `inputs/<actor_slug>/example-<n>.json` (if present)
-- For live runs set an Apify token first:
+A small, client-friendly runner for running Apify actors with per-file example inputs.
 
-```powershell
-setx APIFY_TOKEN "<your_token>"
-```
+This README gives short, practical instructions so clients can list actors, inspect examples, and run them locally.
 
-- `--overwrite` triggers safe-archive behavior: prior matching run folders are moved into `results/backups_auto/<actor_slug>/` rather than deleted. Use `--force` to permanently remove backups.
-
-Saved results and logs (current behavior)
-
-- Per-run directories: `results/<actor_slug>/<TIMESTAMP>_<id>/` which contain `result.json` and `manifest.json` for traceability
-- Automatic safe backups: archived prior runs are kept under `results/backups_auto/<actor_slug>/`
-- Interactive logs: `logs/interactive/<actor_slug>/example-<n>_<timestamp>.log`
-
-Encoding and Windows notes
-
-- JSON files are read with `utf-8-sig` to handle BOMs.
-- When the runner spawns child Python processes it forces UTF-8 in the environment (`PYTHONIOENCODING='utf-8'`, `PYTHONUTF8='1'`) to avoid encoding issues on Windows.
-
-## Notes on inputs
-
-This project uses per-file inputs as the recommended workflow. Put example files under `inputs/<actor_slug>/example-<n>.json` and run them directly with the runner. Tests include fixtures that recreate any required per-file inputs during test setup.
-
-## Jobs configuration (`jobs.json`)
-
-`jobs.json` maps friendly job names to `actor_id` and a `params_file` (path to a JSON payload in `inputs/`). Example:
-
-```json
-{
-  "job_scraper_sf": {
-    "actor_id": "apify/instagram-scraper",
-  "params_file": "inputs/xmiso_scrapers__example-actor/example-1.json"
-  }
-}
-```
-
-When using `--example`, the runner will prefer the per-actor example file over a bundle lookup.
-
-## Tools & useful commands
-
-- `tools/cli.py populate-examples --actor <slug> [--count N]` — create example JSONs for an actor
-- `tools/cli.py validate-inputs` — schema checks for inputs
-```
-- `tools/cli.py validate-inputs` — schema checks for inputs
-- Rerun helpers (under `tools/`): identify failing examples (`failing_examples.json`), rerun only failed examples with safe backups, and produce rerun summaries. These are used during live-testing iterations.
-
-Run a mapped job (example):
-
-```powershell
-python run.py run --job "instagram_hashtag_scrape" --dir results
-```
-
-Run a direct actor run (alternate):
-
-```powershell
-python run.py run --actor_id apify/some-actor --input_json inputs/input_01.json --dir results
-```
-
-## Tests and fixtures
-
-- The test suite uses pytest. `tests/conftest.py` provides the `mock_apify_client` fixture which uses a `FakeApifyClient` so tests run offline and deterministically.
-
-Run tests:
-
-```powershell
-pytest -q
-```
-
-## Troubleshooting & best practices
-
-- Keep `APIFY_TOKEN`/`APIFY_API_TOKEN` secret and set it in your environment when performing live runs.
-- If a run fails with schema validation errors, open the example file under `inputs/<actor_slug>/` and adjust fields to match the actor input schema (see `docs/ACTORS_CATALOG.md` for canonical schemas and allowed enum values).
-- For interactive debugging, run a single example and tee the output to a log file (PowerShell example above).
-- If you hit Apify account limits (e.g., "Monthly usage hard limit exceeded"), either reduce run intensity or upgrade your Apify plan.
-
-## Contact & support
-
-If you need help, open an issue or contact the repository maintainer.
+**Key points (short)**
+- Examples live under `inputs/<actor-folder>/` and use numeric, descriptive filenames like `01-natgeo.json`.
+- `run.py` resolves actor IDs or slugs to vendor-preserving folders (e.g., `apify/facebook-posts-scraper` → `apify-facebook-posts-scraper`).
+- API runs require an environment variable `APIFY_TOKEN` or `APIFY_API_TOKEN` (no interactive token setup).
+- The `scripts/` migration helpers have been archived; runtime no longer depends on them.
 
 ---
 
-This README focuses on the current per-file example workflow. The legacy bundle workflow is preserved only for compatibility and CI determinism; prefer per-actor `example-*.json` files for development and interactive testing.
-python run.py examples apify-facebook-posts-scraper
+## Quick setup (Windows PowerShell)
 
-- Jobs mapping: `jobs.json`
+```powershell
+cd 'C:\Users\abdulmalik\Desktop\clients repo\Apify_Handler'
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
 
-## Client cheat-sheet
+Note: tests and CI expect Python 3.10+.
 
-One-line commands clients can use (PowerShell):
+## Common commands (client-friendly)
 
-List actors (no token needed):
+- List available actor folders:
 
 ```powershell
 python run.py actors
 ```
 
-List examples for an actor (shows numbered list):
+- List example files for an actor (accepts slug or actor id):
 
 ```powershell
 python run.py examples apify__facebook-posts-scraper
+# or using actor id
+python run.py examples apify/facebook-posts-scraper
 ```
 
-Run example #1 for an actor (shorthand):
+- Run a job by job name (uses `jobs.json` mapping):
 
-python run.py examples apify-facebook-posts-scraper
+```powershell
+python run.py run --job instagram_hashtag_scrape
+```
+
+- Run an actor example directly (shorthand):
+
+```powershell
+# shorthand: actor id + example index
 python run.py apify/facebook-posts-scraper example 1
+
+# explicit mode using run command
+python run.py run --actor_id apify/facebook-posts-scraper --example 1
 ```
 
-Dry-run (validate & preview without contacting Apify):
+- Dry-run (preview inputs without contacting Apify):
 
 ```powershell
 python run.py run --actor_id apify/facebook-posts-scraper --example 1 --dry-run
 ```
 
+## Example filename & folder conventions
+
+- Actor folders: `inputs/<vendor>-<actor-name>/` (vendor underscores converted to hyphens).
+  - Example: `apify-facebook-posts-scraper`
+- Example files: use a numeric prefix and short descriptive token: `01-short-desc.json`, `02-other.json`, etc.
+  - This makes listing stable and human-readable.
+- Legacy `example-<n>.json` files are still supported; the runner lists both forms.
+
+## Authentication
+
+- The runner requires an Apify token for live API calls. Set one of these environment variables:
+
+PowerShell example:
+
+```powershell
+setx APIFY_TOKEN "your_token_here"
+# After setx you need to open a new shell for the var to be available.
+```
+
+When running commands that call Apify (e.g. `run` without `--dry-run`) the script will abort if no token is present.
+
+## Interactive mode
+
+- Running `python run.py` with no arguments launches an interactive menu to pick a job and an example.
+- Current behavior: interactive mode selects a single job/preset and then the script runs and exits. To run another actor, re-run `python run.py`.
+- If you prefer to run multiple jobs in one session, we can add a simple menu loop that re-displays the choices after each run — tell us if you want that UX change.
+
+## Results & logs
+
+- Results are saved under `results/<actor_slug>/<TIMESTAMP>_<id>/result.json` with a `manifest.json` for traceability.
+- If `--overwrite` is used the runner archives matching prior runs under `results/backups_auto/<actor_slug>/` (safe-archive behavior).
+
+## Troubleshooting & tips
+
+- If examples are missing, confirm the folder name under `inputs/` and that files follow the `01-*.json` or `example-*.json` patterns.
+- Use `--dry-run` to validate inputs and preview the first few lines of the JSON payload without consuming Apify resources.
+- To debug encoding issues on Windows, ensure the virtualenv Python is used and files are saved in UTF-8.
+
+## For maintainers (brief)
+
+- Migration helpers previously lived under `scripts/`; they were archived during the reorg. Git history contains the original migration scripts if you need them.
+- Recommended CI checks: `python -m pytest -q`, `python run.py actors`, and `python run.py examples <known-actor>` as a smoke test in PRs.
+
+---
+
+If you want, I can:
+- Add an interactive loop so users can run multiple jobs without restarting the script.
+- Add short client-facing email text summarizing this change.
+- Create a short `docs/CHANGELOG.md` entry describing the rename/migration.
+
+What would you like next?
+```
+
+
+
 Note about commit hooks
-
-The optional local `commit-msg` hook and installer script were removed from the repository by request. If you want to reintroduce a local hook, add it to `.githooks/` and set `git config --local core.hooksPath .githooks` on your machine.
-
-
