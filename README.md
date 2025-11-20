@@ -251,14 +251,3 @@ When running commands that call Apify (e.g. `run` without `--dry-run`) the scrip
 
 ---
 
-If you want, I can:
-- Add an interactive loop so users can run multiple jobs without restarting the script.
-- Add short client-facing email text summarizing this change.
-- Create a short `docs/CHANGELOG.md` entry describing the rename/migration.
-
-What would you like next?
-```
-
-
-
-Note about commit hooks
