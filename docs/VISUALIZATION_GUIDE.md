@@ -4,6 +4,10 @@ Use these files to present the project to future clients:
 
 - docs/CLIENT_OVERVIEW.html
 - docs/PROJECT_OVERVIEW.md
+- docs/CLIENT_ONBOARDING.md
+- docs/CLIENT_PROFILES.md
+- docs/SECURITY_AND_PRIVACY.md
+- docs/samples/
 
 ## Quick demo flow (5 minutes)
 
@@ -12,6 +16,8 @@ Use these files to present the project to future clients:
 3. Walk through the pipeline flow row.
 4. Scroll the coverage matrix and show actor/job coverage.
 5. Open docs/PROJECT_OVERVIEW.md to show architecture and lifecycle.
+6. Open docs/CLIENT_ONBOARDING.md when discussing process and timeline.
+7. Open docs/samples/ to preview expected output format and quality.
 
 ## Talking points
 
@@ -19,6 +25,21 @@ Use these files to present the project to future clients:
 - Inputs are versioned templates under inputs/.
 - Runs are reproducible through run.py and tools/cli.py.
 - Outputs are auditable through results plus manifest and logs.
+
+## One-command profile execution
+
+For non-technical operators, run client bundles with:
+
+```powershell
+python tools/run_client_bundle.py --profile lead_gen --dry-run
+```
+
+Available profiles:
+
+- lead_gen
+- hiring_intel
+- social_discovery
+- local_research
 
 ## Optional add-ons
 

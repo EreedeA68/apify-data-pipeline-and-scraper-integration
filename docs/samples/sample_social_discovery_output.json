@@ -1,0 +1,18 @@
+[
+  {
+    "platform": "instagram",
+    "query": "#sustainablefashion",
+    "account": "@urbanthreadsco",
+    "post_url": "https://example.com/post/1001",
+    "engagement_score": 82,
+    "record_id": "social_001"
+  },
+  {
+    "platform": "tiktok",
+    "query": "#mealprep",
+    "account": "@fitkitchenlab",
+    "post_url": "https://example.com/post/1002",
+    "engagement_score": 76,
+    "record_id": "social_002"
+  }
+]

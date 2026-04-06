@@ -137,12 +137,59 @@
       margin-right: 4px;
       margin-bottom: 4px;
     }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .kpi {
+      background: #ffffff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .kpi b {
+      display: block;
+      font-size: 1.35rem;
+      color: #0f766e;
+      margin-bottom: 4px;
+    }
+    .kpi small {
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+    .links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .link-card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+      background: #ffffff;
+    }
+    .link-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.98rem;
+      color: #174b48;
+    }
+    .link-card p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
     @keyframes rise {
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
     @media (max-width: 860px) {
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .links { grid-template-columns: 1fr; }
       .flow { grid-template-columns: 1fr; }
       .node:not(:last-child)::after { content: "v"; right: 50%; top: auto; bottom: -11px; transform: translateX(50%); }
     }
@@ -211,6 +258,38 @@
             <tr><td>indeed_jobs_valig</td><td>Indeed - Jobs (valig scraper)</td><td>valig/indeed-jobs-scraper</td><td>inputs/valig-indeed-jobs-scraper/example-1.json</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Run Quality KPIs (Template)</h2>
+      <div class="kpi-grid">
+        <div class="kpi"><b>98.2%</b>Success Rate<small>Runs completed without failure in reporting period</small></div>
+        <div class="kpi"><b>11m 24s</b>Average Runtime<small>Mean execution time across completed jobs</small></div>
+        <div class="kpi"><b>42,180</b>Records Collected<small>Total rows captured this reporting period</small></div>
+        <div class="kpi"><b>3</b>Failed Jobs<small>Jobs requiring retry or parameter adjustment</small></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Client Resources</h2>
+      <div class="links">
+        <div class="link-card">
+          <h3>Onboarding Guide</h3>
+          <p>See docs/CLIENT_ONBOARDING.md for intake, timelines, and handoff checklist.</p>
+        </div>
+        <div class="link-card">
+          <h3>Client Profiles</h3>
+          <p>See docs/CLIENT_PROFILES.md for lead-gen, hiring, social, and local-research presets.</p>
+        </div>
+        <div class="link-card">
+          <h3>Security and Privacy</h3>
+          <p>See docs/SECURITY_AND_PRIVACY.md for data handling, retention, and token safety notes.</p>
+        </div>
+        <div class="link-card">
+          <h3>Sample Deliverables</h3>
+          <p>See docs/samples for anonymized output examples you can share during pre-sales demos.</p>
+        </div>
       </div>
     </section>
   </div>
