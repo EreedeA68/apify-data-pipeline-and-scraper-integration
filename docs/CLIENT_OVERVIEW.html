@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Apify Pipeline - Client Overview</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --ink: #1c1c1c;
+      --muted: #5a5a5a;
+      --card: #fffdf8;
+      --line: #ded7c9;
+      --accent: #0f766e;
+      --accent-2: #7c3aed;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 600px at 95% -10%, #d9f1ee 0%, transparent 60%),
+        radial-gradient(800px 500px at -15% 20%, #efe5cf 0%, transparent 65%),
+        var(--bg);
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 18px 44px;
+    }
+    .hero {
+      background: linear-gradient(130deg, #0f766e 0%, #115e59 55%, #7c3aed 100%);
+      color: white;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 18px 34px rgba(15, 118, 110, 0.22);
+      animation: rise 500ms ease-out;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.5rem, 2.6vw, 2.3rem);
+      line-height: 1.15;
+    }
+    .hero p {
+      margin: 0;
+      opacity: 0.93;
+      line-height: 1.5;
+      max-width: 78ch;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .stat {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .stat b { display: block; font-size: 1.35rem; }
+    .section {
+      margin-top: 22px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      animation: rise 600ms ease-out;
+    }
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #174b48;
+    }
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      text-align: center;
+    }
+    .node {
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      padding: 10px 8px;
+      background: #fff;
+      position: relative;
+      min-height: 58px;
+      display: grid;
+      place-content: center;
+      font-size: 0.92rem;
+    }
+    .node:not(:last-child)::after {
+      content: ">";
+      position: absolute;
+      right: -8px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--card);
+      padding: 0 4px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 9px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      color: #174b48;
+      background: #f7fbfa;
+      position: sticky;
+      top: 0;
+    }
+    .table-wrap {
+      overflow: auto;
+      max-height: 420px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .pill {
+      display: inline-block;
+      border-radius: 999px;
+      background: #ecfdf5;
+      color: #166534;
+      border: 1px solid #bbf7d0;
+      padding: 2px 9px;
+      font-size: 0.78rem;
+      margin-right: 4px;
+      margin-bottom: 4px;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 860px) {
+      .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .flow { grid-template-columns: 1fr; }
+      .node:not(:last-child)::after { content: "v"; right: 50%; top: auto; bottom: -11px; transform: translateX(50%); }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <h1>Apify Data Pipeline and Scraper Integration</h1>
+      <p>Client-facing view of the pipeline that maps business jobs to Apify actors, runs with controlled input templates, and saves auditable outputs in a structured results layer.</p>
+      <div class="stats">
+        <div class="stat"><b>16</b>Configured jobs</div>
+        <div class="stat"><b>16</b>Actor mappings</div>
+        <div class="stat"><b>3</b>Main execution surfaces</div>
+        <div class="stat"><b>100%</b>Manifested output traceability</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Pipeline Flow</h2>
+      <div class="flow">
+        <div class="node">Job key from jobs.json</div>
+        <div class="node">Input template from inputs/</div>
+        <div class="node">Runner: run.py or tools/cli.py</div>
+        <div class="node">Apify actor execution</div>
+        <div class="node">Results + manifest + logs</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Coverage Matrix</h2>
+      <p>
+        <span class="pill">Instagram</span>
+        <span class="pill">TikTok</span>
+        <span class="pill">Facebook</span>
+        <span class="pill">Google Search/Places</span>
+        <span class="pill">LinkedIn</span>
+        <span class="pill">Indeed</span>
+      </p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Job key</th>
+              <th>Title</th>
+              <th>Actor</th>
+              <th>Input template</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>instagram_hashtag_scrape</td><td>Instagram - Hashtag scraper</td><td>apify/instagram-scraper</td><td>inputs/apify-instagram-scraper/example-1.json</td></tr>
+            <tr><td>tiktok_hashtag_scrape</td><td>TikTok - Hashtag scraper</td><td>clockworks/tiktok-scraper</td><td>inputs/clockworks-tiktok-scraper/example-1.json</td></tr>
+            <tr><td>facebook_posts_scrape</td><td>Facebook - Posts scraper (start URL)</td><td>apify/facebook-posts-scraper</td><td>inputs/apify-facebook-posts-scraper/example-1.json</td></tr>
+            <tr><td>google_places_restaurant</td><td>Google Places - Restaurant search</td><td>compass/crawler-google-places</td><td>inputs/compass-crawler-google-places/example-1.json</td></tr>
+            <tr><td>businesses_without_websites_gmaps</td><td>Google Maps - Businesses without websites</td><td>xmiso_scrapers/businesses-without-websites-leads-scraper-google-maps</td><td>inputs/xmiso-scrapers-businesses-without-websites-leads-scraper-google-maps/example-1.json</td></tr>
+            <tr><td>upcoming_business_openings_gmaps</td><td>Google Maps - Soon-to-open businesses</td><td>xmiso_scrapers/soon-to-open-businesses-leads-scraper-google-maps</td><td>inputs/xmiso-scrapers-soon-to-open-businesses-leads-scraper-google-maps/example-1.json</td></tr>
+            <tr><td>google_search_queries</td><td>Google Search - Query-based scraper</td><td>apify/google-search-scraper</td><td>inputs/apify-google-search-scraper/example-1.json</td></tr>
+            <tr><td>linkedin_jobs_api_scrape</td><td>LinkedIn - Jobs (API-based)</td><td>apimaestro/linkedin-jobs-scraper-api</td><td>inputs/apimaestro-linkedin-jobs-scraper-api/example-1.json</td></tr>
+            <tr><td>company_email_status_leads</td><td>Leads - Company email / enrichment</td><td>microworlds/leads-generator</td><td>inputs/microworlds-leads-generator/example-1.json</td></tr>
+            <tr><td>indeed_jobs_sf</td><td>Indeed - Jobs (San Francisco)</td><td>misceres/indeed-scraper</td><td>inputs/misceres-indeed-scraper/example-1.json</td></tr>
+            <tr><td>linkedin_jobs_scrape</td><td>LinkedIn - Jobs scraper</td><td>curious_coder/linkedin-jobs-scraper</td><td>inputs/curious-coder-linkedin-jobs-scraper/example-1.json</td></tr>
+            <tr><td>linkedin_posts_search_scrape</td><td>LinkedIn - Posts search scraper</td><td>apimaestro/linkedin-posts-search-scraper-no-cookies</td><td>inputs/apimaestro-linkedin-posts-search-scraper-no-cookies/example-1.json</td></tr>
+            <tr><td>linkedin_post_comments_scrape</td><td>LinkedIn - Post comments and replies</td><td>apimaestro/linkedin-post-comments-replies-engagements-scraper-no-cookies</td><td>inputs/apimaestro-linkedin-post-comments-replies-engagements-scraper-no-cookies/example-1.json</td></tr>
+            <tr><td>linkedin_profile_batch_scrape</td><td>LinkedIn - Profile batch scraper</td><td>apimaestro/linkedin-profile-batch-scraper-no-cookies-required</td><td>inputs/apimaestro-linkedin-profile-batch-scraper-no-cookies-required/example-1.json</td></tr>
+            <tr><td>indeed_jobs_query</td><td>Indeed - Query-based jobs scraper</td><td>borderline/indeed-scraper</td><td>inputs/borderline-indeed-scraper/example-1.json</td></tr>
+            <tr><td>indeed_jobs_valig</td><td>Indeed - Jobs (valig scraper)</td><td>valig/indeed-jobs-scraper</td><td>inputs/valig-indeed-jobs-scraper/example-1.json</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

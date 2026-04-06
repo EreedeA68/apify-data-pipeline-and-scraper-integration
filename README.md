@@ -119,3 +119,11 @@ python -m pytest -q
 python run.py actors
 python run.py examples apify-facebook-posts-scraper
 ```
+
+## Client visualization pack
+
+For client demos and non-technical walkthroughs:
+
+- docs/CLIENT_OVERVIEW.html
+- docs/PROJECT_OVERVIEW.md
+- docs/VISUALIZATION_GUIDE.md
