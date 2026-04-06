@@ -93,6 +93,27 @@ class ApifyClientWrapper:
             # instantiate sync/async clients (use the loaded class)
             self.sync_client = ApifyClient_local(token)
             self.async_client = ApifyClient_local(token)
+        else:
+            # If a global `ApifyClient` has been provided (for example tests
+            # monkeypatch `apify_wrapper.ApifyClient`), instantiate the
+            # sync/async clients from that class so `self.sync_client` always
+            # exists. Attempt to pass `api_url` to async client when possible.
+            try:
+                self.sync_client = ApifyClient(token)
+                # some ApifyClient implementations accept an `api_url`
+                api_url = getattr(self.sync_client, 'api_url', None)
+                if api_url is not None:
+                    try:
+                        self.async_client = ApifyClient(token, api_url=api_url)
+                    except TypeError:
+                        # fallback if the constructor doesn't accept api_url
+                        self.async_client = ApifyClient(token)
+                else:
+                    self.async_client = ApifyClient(token)
+            except Exception:
+                # re-raise a clearer error for callers/tests
+                raise
+
     #self.async_client = ApifyClient(token, api_url=self.sync_client.api_url)
 
     def _save_results(self, dataset_items: list, base_filename: str, output_format: str = 'json', results_dir: str = 'results'):
