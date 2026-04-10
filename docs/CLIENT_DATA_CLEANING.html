@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Cleaning | Apify Data Pipeline</title>
+  <link rel="stylesheet" href="client_site.css" />
+</head>
+<body>
+  <div class="site-wrap">
+    <div class="nav">
+      <div class="brand">Apify Data Pipeline</div>
+      <div class="nav-links">
+        <a href="CLIENT_OVERVIEW.html">Overview</a>
+        <a href="CLIENT_DATA_FLOW.html">Data Flow</a>
+        <a href="CLIENT_DATA_CLEANING.html">Data Cleaning</a>
+        <a href="CLIENT_INPUT_SPEC.html">Input Spec</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>Data Cleaning and Quality Controls</h1>
+      <p>Raw scrape output is transformed into consistent, analysis-ready records through repeatable cleaning rules.</p>
+      <div class="stat-grid">
+        <div class="stat"><b>Validation</b>Required field checks</div>
+        <div class="stat"><b>Normalization</b>Standard formats</div>
+        <div class="stat"><b>Deduping</b>Record uniqueness rules</div>
+        <div class="stat"><b>QA</b>Delivery sanity checks</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Cleaning Flow</h2>
+      <div class="flow">
+        <div class="node">Raw actor data</div>
+        <div class="node">Field validation</div>
+        <div class="node">Type and format normalization</div>
+        <div class="node">Deduplicate and filter</div>
+        <div class="node">Client-ready output</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Typical Cleaning Rules</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rule group</th>
+              <th>Example operation</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Required fields</td>
+              <td>Drop records missing key identity fields</td>
+              <td>Prevents unusable entries in final delivery</td>
+            </tr>
+            <tr>
+              <td>Text normalization</td>
+              <td>Trim spaces, collapse repeated whitespace</td>
+              <td>Improves matching and downstream analytics</td>
+            </tr>
+            <tr>
+              <td>URL normalization</td>
+              <td>Normalize scheme and canonical host form</td>
+              <td>Reduces false duplicates</td>
+            </tr>
+            <tr>
+              <td>Date formatting</td>
+              <td>Convert to ISO 8601 strings where applicable</td>
+              <td>Stable reporting and easier comparisons</td>
+            </tr>
+            <tr>
+              <td>Deduplication</td>
+              <td>Unique key by source + entity + URL</td>
+              <td>Avoids inflated counts and repeated outreach</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Before / After Example</h2>
+      <pre>// Before
+{"name":"  Acme   Labs ","url":"HTTP://Example.com/","posted":"4/10/26"}
+
+// After
+{"name":"Acme Labs","url":"https://example.com","posted":"2026-04-10"}</pre>
+    </section>
+  </div>
+</body>
+</html>

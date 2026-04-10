@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Input Specification | Apify Data Pipeline</title>
+  <link rel="stylesheet" href="client_site.css" />
+</head>
+<body>
+  <div class="site-wrap">
+    <div class="nav">
+      <div class="brand">Apify Data Pipeline</div>
+      <div class="nav-links">
+        <a href="CLIENT_OVERVIEW.html">Overview</a>
+        <a href="CLIENT_DATA_FLOW.html">Data Flow</a>
+        <a href="CLIENT_DATA_CLEANING.html">Data Cleaning</a>
+        <a href="CLIENT_INPUT_SPEC.html">Input Spec</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>Input Payload Specification</h1>
+      <p>Clients can understand exactly what input structure is expected before launch, reducing revision cycles.</p>
+      <div class="stat-grid">
+        <div class="stat"><b>Source</b>jobs.json mapping</div>
+        <div class="stat"><b>Payloads</b>inputs/&lt;actor&gt;/example-N.json</div>
+        <div class="stat"><b>Mode</b>Dry-run validation available</div>
+        <div class="stat"><b>Goal</b>Predictable run behavior</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>What an Input Package Contains</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Component</th>
+              <th>Description</th>
+              <th>Example</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>job key</td>
+              <td>Business-friendly name mapped to actor configuration</td>
+              <td>instagram_hashtag_scrape</td>
+            </tr>
+            <tr>
+              <td>actor id</td>
+              <td>Apify actor endpoint to run</td>
+              <td>apify/instagram-scraper</td>
+            </tr>
+            <tr>
+              <td>params file</td>
+              <td>Template payload used by the actor</td>
+              <td>inputs/apify-instagram-scraper/example-1.json</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Sample Input Template</h2>
+      <pre>{
+  "search": "#sustainablefashion",
+  "resultsLimit": 50,
+  "language": "en",
+  "includeTags": true,
+  "dateRange": {
+    "from": "2026-04-01",
+    "to": "2026-04-10"
+  }
+}</pre>
+    </section>
+
+    <section class="section">
+      <h2>Client Input Checklist</h2>
+      <div class="card-grid">
+        <div class="feature-card">
+          <h3>Scope clarity</h3>
+          <p>Define the exact platform, geography, and target entities.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Field expectations</h3>
+          <p>List required fields for delivery before first run.</p>
+        </div>
+        <div class="feature-card">
+          <h3>Pilot first</h3>
+          <p>Run dry-run or low-volume sample to confirm fit.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

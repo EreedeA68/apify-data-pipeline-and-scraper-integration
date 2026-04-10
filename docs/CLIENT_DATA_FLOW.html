@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Data Flow | Apify Data Pipeline</title>
+  <link rel="stylesheet" href="client_site.css" />
+</head>
+<body>
+  <div class="site-wrap">
+    <div class="nav">
+      <div class="brand">Apify Data Pipeline</div>
+      <div class="nav-links">
+        <a href="CLIENT_OVERVIEW.html">Overview</a>
+        <a href="CLIENT_DATA_FLOW.html">Data Flow</a>
+        <a href="CLIENT_DATA_CLEANING.html">Data Cleaning</a>
+        <a href="CLIENT_INPUT_SPEC.html">Input Spec</a>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>Data Flow: End-to-End Pipeline</h1>
+      <p>Each run follows a deterministic path so stakeholders can validate both process and output lineage.</p>
+      <div class="stat-grid">
+        <div class="stat"><b>Step 1</b>Client scope captured</div>
+        <div class="stat"><b>Step 2</b>Job and input selected</div>
+        <div class="stat"><b>Step 3</b>Actor executed via runner</div>
+        <div class="stat"><b>Step 4</b>Results stored and delivered</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Execution Map</h2>
+      <div class="flow">
+        <div class="node">Client request</div>
+        <div class="node">jobs.json mapping</div>
+        <div class="node">inputs/example payload</div>
+        <div class="node">run.py and Apify actor</div>
+        <div class="node">results + logs + manifest</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Stage Breakdown</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Stage</th>
+              <th>Primary artifact</th>
+              <th>Purpose</th>
+              <th>Client value</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Intake</td>
+              <td>Client brief</td>
+              <td>Define objective, target source, and expected fields</td>
+              <td>Scope clarity before execution</td>
+            </tr>
+            <tr>
+              <td>Configuration</td>
+              <td>jobs.json + inputs/</td>
+              <td>Map business request to actor and payload template</td>
+              <td>Repeatable runs with controlled parameters</td>
+            </tr>
+            <tr>
+              <td>Execution</td>
+              <td>run.py</td>
+              <td>Invoke actor, collect dataset items, save output</td>
+              <td>Consistent and auditable runtime behavior</td>
+            </tr>
+            <tr>
+              <td>Post-run</td>
+              <td>result file + manifest</td>
+              <td>Persist output with trace context and run metadata</td>
+              <td>Trustworthy delivery and QA trail</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>How to Demo This in 60 Seconds</h2>
+      <pre>1) Show jobs.json mapping as "business intent to actor".
+2) Show one input file under inputs/<actor>/example-1.json.
+3) Show output in results/ and mention manifest traceability.
+4) Emphasize that process is repeatable for every new client.</pre>
+    </section>
+  </div>
+</body>
+</html>

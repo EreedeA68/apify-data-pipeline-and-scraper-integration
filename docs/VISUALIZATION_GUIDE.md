@@ -3,6 +3,9 @@
 Use these files to present the project to future clients:
 
 - docs/CLIENT_OVERVIEW.html
+- docs/CLIENT_DATA_FLOW.html
+- docs/CLIENT_DATA_CLEANING.html
+- docs/CLIENT_INPUT_SPEC.html
 - docs/PROJECT_OVERVIEW.md
 - docs/CLIENT_ONBOARDING.md
 - docs/CLIENT_PROFILES.md
@@ -12,9 +15,9 @@ Use these files to present the project to future clients:
 ## Quick demo flow (5 minutes)
 
 1. Open docs/CLIENT_OVERVIEW.html in a browser.
-2. Explain the top metrics cards.
-3. Walk through the pipeline flow row.
-4. Scroll the coverage matrix and show actor/job coverage.
+2. Open docs/CLIENT_DATA_FLOW.html for lifecycle explanation.
+3. Open docs/CLIENT_DATA_CLEANING.html to show quality controls.
+4. Open docs/CLIENT_INPUT_SPEC.html to show payload expectations.
 5. Open docs/PROJECT_OVERVIEW.md to show architecture and lifecycle.
 6. Open docs/CLIENT_ONBOARDING.md when discussing process and timeline.
 7. Open docs/samples/ to preview expected output format and quality.
