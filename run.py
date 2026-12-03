@@ -278,7 +278,7 @@ def main(argv=None):
                         raw = ['run', '--job', job_name, '--input_json', str(INPUTS_ROOT / actor_folder / sel_p)]
                 else:
                     raw = ['run', '--job', job_name]
-    known_cmds = {"run", "get-last-run", "listen", "create-webhook", "catalog", "actors", "examples"}
+    known_cmds = {"run", "get-last-run", "listen", "create-webhook", "actors", "examples"}
     # If the first token is not a known command and not an option, treat it as shorthand run
     if raw and raw[0] not in known_cmds and not raw[0].startswith('-'):
         translated = ['run', '--actor_id', raw[0]]
@@ -347,12 +347,6 @@ def main(argv=None):
     wh_parser.add_argument("--url", required=True, help="The target URL for the webhook to send requests to.")
     wh_parser.add_argument("--events", nargs='+', required=True, 
                              help="List of event types (e.g., 'ACTOR.RUN.SUCCEEDED' 'ACTOR.RUN.FAILED').")
-
-    # --- 'catalog' command ---
-    # this replaces a simple --list flag. it lists job names from a jobs mapping file.
-    catalog_parser = subparsers.add_parser("catalog", help="Show available jobs from a jobs file.")
-    catalog_parser.add_argument("--jobs-file", default='jobs.json', help="Path to the jobs mapping file (default: jobs.json)")
-    catalog_parser.add_argument("--show-actors", action='store_true', help="Also show actor ids alongside job names.")
 
     # --- 'actors' command ---
     actors_parser = subparsers.add_parser("actors", help="List known actors from docs/actors_catalog.json")
@@ -568,7 +562,19 @@ if __name__ == "__main__":
                         # fallback: try best-effort removal
                         try:
                             for r in dest_dir.iterdir():
-                                if r.is_dir() and ex_part in r.name:
+                                if not r.is_dir():
+                                    continue
+                                matches = ex_part in r.name
+                                manifest_path = r / 'manifest.json'
+                                if manifest_path.exists():
+                                    try:
+                                        with manifest_path.open('r', encoding='utf-8') as mf:
+                                            example = json.load(mf).get('example')
+                                        run_tag = f"example-{example}" if example is not None else 'live'
+                                        matches = run_tag == ex_part
+                                    except Exception:
+                                        pass
+                                if matches:
                                     for p in r.glob('*'):
                                         try:
                                             p.unlink()

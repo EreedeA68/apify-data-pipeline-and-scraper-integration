@@ -438,3 +438,103 @@ def test_all_inputs(monkeypatch, mock_apify_client, input_file, tmp_path):
         assert isinstance(filepath, str) and filepath
 
 # ------------------ END FILE: test_all_inputs.py -----------------------------
+
+
+# ------------------ BEGIN FILE: test_agensi_step1_fixes.py -------------------
+import re
+import subprocess
+
+
+def test_wrapper_uses_installed_apify_client_when_available(monkeypatch):
+    """The wrapper must use the real installed client, not raise, when it exists."""
+    class InstalledClient:
+        def __init__(self, token=None, api_url=None):
+            self.token = token
+
+    monkeypatch.setattr(apify_wrapper, 'ApifyClient', None)
+    monkeypatch.setattr(apify_wrapper, '_load_apify_client_class', lambda: InstalledClient)
+    monkeypatch.delenv('ALLOW_FAKE_APIFY', raising=False)
+
+    wrapper = apify_wrapper.ApifyClientWrapper(token='fake')
+
+    assert isinstance(wrapper.sync_client, InstalledClient)
+    assert isinstance(wrapper.async_client, InstalledClient)
+
+
+def test_jobs_params_files_are_valid():
+    """validate-inputs must report zero missing params_file entries."""
+    result = subprocess.run(
+        [sys.executable, 'tools/cli.py', 'validate-inputs'],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_archive_matching_run_dirs_matches_manifest_example(tmp_path):
+    """--overwrite must match run folders by manifest.json's example field."""
+    from tools.cli import archive_matching_run_dirs
+
+    dest = tmp_path / 'actor'
+    dest.mkdir()
+    matching = dest / '20240101T000000Z_aaaaaaaa'
+    matching.mkdir()
+    (matching / 'manifest.json').write_text(json.dumps({'example': 1}), encoding='utf-8')
+    other = dest / '20240101T000000Z_bbbbbbbb'
+    other.mkdir()
+    (other / 'manifest.json').write_text(json.dumps({'example': 2}), encoding='utf-8')
+
+    moved = archive_matching_run_dirs(
+        dest, 'example-1', 'actor', backups_root=tmp_path / 'backups'
+    )
+
+    assert len(moved) == 1
+    assert not matching.exists()
+    assert other.exists()
+
+
+def test_duplicate_apify_client_modules_removed():
+    """The dead local client duplicates must be gone."""
+    assert not (Path(ROOT) / 'apify_client.py').exists()
+    assert not (Path(ROOT) / 'helpers' / 'local_apify_client.py').exists()
+
+
+def test_catalog_subcommand_removed():
+    """The unhandled catalog subcommand must no longer be advertised."""
+    result = subprocess.run(
+        [sys.executable, 'run.py', '--help'],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0
+    assert 'Show available jobs from a jobs file.' not in result.stdout
+
+
+def test_requirements_has_no_duplicates_or_unused_packages():
+    text = (Path(ROOT) / 'requirements.txt').read_text(encoding='utf-8')
+    packages = [
+        re.split(r'[<>=!~]', line.strip())[0].strip().lower()
+        for line in text.splitlines()
+        if line.strip() and not line.strip().startswith('#')
+    ]
+
+    assert len(packages) == len(set(packages)), packages
+    assert 'requests' not in packages
+    assert 'python-dotenv' not in packages
+    assert 'colorama' in packages
+
+
+def test_profile_batch_inputs_do_not_include_email():
+    """Privacy: the LinkedIn profile batch inputs must not request emails."""
+    folder = (
+        Path(ROOT)
+        / 'inputs'
+        / 'apimaestro-linkedin-profile-batch-scraper-no-cookies-required'
+    )
+    for name in ('02-jeffweiner08.json', '04-tim_cook.json'):
+        payload = json.loads((folder / name).read_text(encoding='utf-8'))
+        assert payload.get('includeEmail') is not True
+
+# ------------------ END FILE: test_agensi_step1_fixes.py ---------------------

@@ -65,7 +65,11 @@ def run_archived(script_name: str, argv: list[str]) -> int:
 
 
 def archive_matching_run_dirs(dest_dir: Path, match_tag: str, actor_slug: str, backups_root: Path | None = None) -> List[Path]:
-    """Move run directories under dest_dir whose name contains match_tag into backups_root/<actor_slug>/. 
+    """Move run directories under dest_dir that match match_tag into backups_root/<actor_slug>/.
+
+    A run directory matches through its manifest.json `example` field when present
+    (e.g. match_tag "example-1", or "live" for a null example); otherwise the
+    folder name is used for backwards compatibility.
 
     Returns list of new paths for moved directories.
     """
@@ -77,7 +81,20 @@ def archive_matching_run_dirs(dest_dir: Path, match_tag: str, actor_slug: str, b
 
     ts = datetime.utcnow().strftime('%Y%m%dT%H%M%SZ')
     for r in list(dest_dir.iterdir()):
-        if r.is_dir() and match_tag in r.name:
+        if not r.is_dir():
+            continue
+
+        matches = match_tag in r.name
+        manifest_path = r / 'manifest.json'
+        if manifest_path.exists():
+            try:
+                example = _load_json(manifest_path).get('example')
+                run_tag = f"example-{example}" if example is not None else 'live'
+                matches = run_tag == match_tag
+            except Exception:
+                pass
+
+        if matches:
             target = backups_actor / f"{ts}_{r.name}"
             # use shutil.move to preserve contents
             shutil.move(str(r), str(target))

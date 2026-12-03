@@ -3,36 +3,15 @@ import json
 import csv
 import asyncio
 from typing import Optional
-import sys
-import importlib
 
-# import the installed 'apify_client' package while avoiding local shadowing.
-# if a local 'apify_client.py' file exists in the repo root it would normally
-# shadow the installed package. temporarily remove the repo root from sys.path
-# while importing to ensure we get the package from the environment.
+
 def _load_apify_client_class():
-    """Attempt to import the installed `apify_client.ApifyClient` class while
-    avoiding accidentally importing any local `apify_client.py` file that may
-    live in the repository. Returns the class when available, or None.
-    """
-    _cwd = os.path.abspath(os.path.dirname(__file__))
-    removed = False
+    """Return the installed `apify_client.ApifyClient` class, or None if unavailable."""
     try:
-        if _cwd in sys.path:
-            try:
-                sys.path.remove(_cwd)
-                removed = True
-            except ValueError:
-                removed = False
-        pkg = importlib.import_module('apify_client')
-        if hasattr(pkg, 'ApifyClient'):
-            return getattr(pkg, 'ApifyClient')
-        return None
+        from apify_client import ApifyClient as _ApifyClient
+        return _ApifyClient
     except ModuleNotFoundError:
         return None
-    finally:
-        if removed:
-            sys.path.insert(0, _cwd)
 
 # no-op default; resolved lazily in the wrapper constructor
 ApifyClient = None
@@ -83,7 +62,7 @@ class ApifyClientWrapper:
                         return _FakeDataset(self._dataset_items)
 
                 ApifyClient_local = _FakeClient
-            else:
+            elif ApifyClient_local is None:
                 raise ModuleNotFoundError(
                     "The 'apify-client' package is not installed.\n"
                     "Install it with: pip install apify-client\n"
