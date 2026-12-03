@@ -52,8 +52,9 @@ No extra query parameters are required by the connector for this tool. The
 
 Cost: $0.0206 per 10 results.
 
-The Instagram tool is slow. `run_tool` returns a job id, so poll `check_job`
-every 1 to 5 minutes until the job finishes, then read the result.
+The Instagram tool is slow. `run_tool` returns a job id, so call `check_job`
+repeatedly with the job id (each call waits up to 20 seconds) until the status
+is done; Instagram jobs usually take 1 to 5 minutes in total.
 
 ### Partial results
 
@@ -81,7 +82,8 @@ than a like. Missing metrics count as zero.
 3. Ask for confirmation whenever the estimate is over $0.25 or there is more
    than one paged call. Default cap: 20 results.
 4. Call `run_tool`, then use `check_job` and `read_result` for large or slow
-   results. For Instagram, wait and poll `check_job` before reading the result.
+   results. For Instagram, call `check_job` repeatedly with the job id before
+   reading the result.
 5. Save the raw result to `./agensi-results/social-discovery/<ts>/raw.json`.
 6. Run the bundled script `social_clean.py` with arguments:
 

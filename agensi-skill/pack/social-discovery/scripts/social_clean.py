@@ -308,7 +308,7 @@ def as_number(value):
         return 0.0
 
 
-def flatten_record(record):
+def flatten_record(record, csv_transform=None):
     """Return a copy of a record with dict/list values serialized for CSV."""
     flattened = {}
     for key, value in record.items():
@@ -316,6 +316,8 @@ def flatten_record(record):
             flattened[key] = json.dumps(value, ensure_ascii=False, sort_keys=True)
         else:
             flattened[key] = value
+    if csv_transform is not None:
+        flattened = csv_transform(flattened)
     return {
         key: _safe_csv_value(value)
         for key, value in flattened.items()
@@ -360,6 +362,7 @@ def write_outputs(
     history_path=None,
     partial=False,
     partial_message=None,
+    csv_transform=None,
 ):
     """Write results.csv, results.json, manifest.json and append run history."""
     out_dir = Path(output_dir)
@@ -378,7 +381,7 @@ def write_outputs(
             writer = csv.DictWriter(handle, fieldnames=headers, extrasaction='ignore')
             writer.writeheader()
             for row in rows:
-                writer.writerow(flatten_record(row))
+                writer.writerow(flatten_record(row, csv_transform))
     else:
         results_csv.write_text('', encoding='utf-8')
 
@@ -470,7 +473,14 @@ def build_parser(skill, description, configure=None):
     return parser
 
 
-def run_cli(skill, description, processor, configure=None, argv=None):
+def run_cli(
+    skill,
+    description,
+    processor,
+    configure=None,
+    argv=None,
+    csv_transform=None,
+):
     """Run a cleanup CLI; processor(records, args) returns (rows, extra_counts)."""
     parser = build_parser(skill, description, configure=configure)
     args = parser.parse_args(argv)
@@ -502,6 +512,7 @@ def run_cli(skill, description, processor, configure=None, argv=None):
             history_path=args.history,
             partial=partial,
             partial_message=partial_message,
+            csv_transform=csv_transform,
         )
     except FieldMappingError as exc:
         print(f'ERROR: {exc}', file=sys.stderr)

@@ -29,6 +29,15 @@ def _lead_key(row):
     return name, place
 
 
+def csv_phone_transform(row):
+    """Keep the CSV phone national and unescaped; JSON keeps the original."""
+    phone = row.get('phone')
+    if isinstance(phone, str) and phone.startswith('+'):
+        row = dict(row)
+        row['phone'] = phone[1:]
+    return row
+
+
 def process_records(records, args):
     rows = []
     seen = set()
@@ -79,7 +88,14 @@ def configure(parser):
 
 
 def main(argv=None):
-    return run_cli(SKILL_NAME, DESCRIPTION, process_records, configure, argv)
+    return run_cli(
+        SKILL_NAME,
+        DESCRIPTION,
+        process_records,
+        configure,
+        argv,
+        csv_transform=csv_phone_transform,
+    )
 
 
 if __name__ == '__main__':

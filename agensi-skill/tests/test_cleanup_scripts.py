@@ -148,6 +148,21 @@ def test_leads_real_fixture_outputs_and_partial(built_pack, tmp_path):
     assert len([line for line in history.splitlines() if line.strip()]) == 1
 
 
+def test_leads_csv_phone_drops_leading_plus(built_pack, tmp_path):
+    out = make_output_dir(tmp_path, 'local-lead-finder')
+    result = run_cleanup(
+        built_pack, 'leads', FIXTURES / 'real_maps_leads.json', out, tmp_path
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+
+    csv_rows = load_csv(out)
+    assert csv_rows[0]['phone'] == '1 512-555-0101'
+    assert not csv_rows[0]['phone'].startswith("'")
+
+    rows = load_results(out)
+    assert rows[0]['phone'] == '+1 512-555-0101'
+
+
 def test_meta_only_stopped_row_is_skipped_but_marks_partial(built_pack, tmp_path):
     raw = write_json(
         tmp_path / 'raw.json',

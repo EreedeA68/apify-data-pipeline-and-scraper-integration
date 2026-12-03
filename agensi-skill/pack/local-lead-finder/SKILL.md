@@ -41,8 +41,13 @@ Required query parameters:
 
 - `memory`: `1024`
 - `timeout`: `90`
-- `maxTotalChargeUsd`: greater than 0 and at most 1
+- `maxTotalChargeUsd`: size this to the request, not the 1.00 maximum:
+  `min(1, 0.03 + 0.0078 * results)`. For 20 results that is 0.19 after
+  rounding.
 - `maxItems`: at most 20
+
+The quote holds this amount, so a tight cap keeps quotes realistic and avoids
+needless confirmation prompts.
 
 Cost: $0.0078 per result plus the actor start cost. A real 2-row test cost
 $0.0235.

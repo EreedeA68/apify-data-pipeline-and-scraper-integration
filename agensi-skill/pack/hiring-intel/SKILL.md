@@ -36,8 +36,12 @@ Body:
 Required query parameters:
 
 - `timeout`: at most 90
-- `maxTotalChargeUsd`: at most 1
+- `maxTotalChargeUsd`: size this to the request, not the 1.00 maximum:
+  `min(1, 0.01 + 0.0013 * results)`
 - `maxItems`: match the body cap, default 20
+
+The quote holds this amount, so a tight cap keeps quotes realistic and avoids
+needless confirmation prompts.
 
 Cost: $0.0013 per result.
 
