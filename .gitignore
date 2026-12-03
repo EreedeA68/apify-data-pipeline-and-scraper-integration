@@ -16,6 +16,9 @@ outputs/
 backups/
 results/
 
+# Agensi build output
+agensi-skill/dist/
+
 
 # Editor directories and files
 .vscode/

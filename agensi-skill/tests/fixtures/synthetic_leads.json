@@ -1,0 +1,18 @@
+[
+  {
+    "company_name": "Northfield Home Services",
+    "location": "Austin, TX",
+    "source": "google_maps",
+    "website_present": false,
+    "contact_signal": "social_profile_found",
+    "record_id": "lead_001"
+  },
+  {
+    "company_name": "Summit Interior Studio",
+    "location": "Denver, CO",
+    "source": "google_maps",
+    "website_present": false,
+    "contact_signal": "phone_listed",
+    "record_id": "lead_002"
+  }
+]
