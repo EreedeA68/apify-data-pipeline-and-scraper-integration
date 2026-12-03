@@ -1,0 +1,83 @@
+{
+  "count": 5,
+  "results": [
+    {
+      "id": "e3def8bee6550600",
+      "url": "https://www.indeed.com/viewjob?jk=e3def8bee6550600",
+      "text": "Data Analyst. PRIMARY PURPOSE To collect, analyze and report data; to be responsible for the data integrity...",
+      "title": "Data Analyst",
+      "company": "Sedgwick",
+      "job_type": ["Full-time"],
+      "location": "Austin, TX 78711",
+      "platform": "indeed",
+      "apply_url": "https://sedgwick.wd1.myworkdayjobs.com/Sedgwick/job/Telecommuter-TX/Data-Analyst_R79126",
+      "posted_at": "2026-12-02T19:05:29.432Z",
+      "is_expired": false,
+      "company_url": "https://www.indeed.com/cmp/Sedgwick",
+      "company_rating": 2.9,
+      "company_review_count": 3205
+    },
+    {
+      "id": "1d9d5ad6081ee5e0",
+      "url": "https://www.indeed.com/viewjob?jk=1d9d5ad6081ee5e0",
+      "text": "As a Data Analyst, you'll analyze user behavior and platform performance...",
+      "title": "Data Analyst",
+      "company": "Paywall Bypass",
+      "location": "Austin, TX 78702",
+      "platform": "indeed",
+      "apply_url": "https://paywallbypass.net/jobs/",
+      "posted_at": "2026-10-13T15:41:40.977Z",
+      "is_expired": false
+    },
+    {
+      "id": "884886e16b555736",
+      "url": "https://www.indeed.com/viewjob?jk=884886e16b555736",
+      "text": "As an Entry Level Business Analyst, you'll work with cross functional teams...",
+      "title": "Business Analyst – Entry Level",
+      "salary": "$46,400 - $85,100 a year",
+      "company": "CGI",
+      "job_type": ["Full-time"],
+      "location": "Austin, TX 78701",
+      "platform": "indeed",
+      "apply_url": "https://indeed.njoyn.com/corp/xweb/XWeb.asp?page=jobdetails&clid=21001&JobID=J0826-1502",
+      "posted_at": "2026-08-24T14:28:25.365Z",
+      "is_expired": false,
+      "company_url": "https://www.indeed.com/cmp/CGI",
+      "company_rating": 3.5,
+      "company_review_count": 4137
+    },
+    {
+      "id": "fcef1e4bbd72f87a",
+      "url": "https://www.indeed.com/viewjob?jk=fcef1e4bbd72f87a",
+      "text": "Vestwell is expanding and we're keen to find and hire a new analyst onto our data squad...",
+      "title": "Data Analyst",
+      "salary": "$70,000 - $80,000 a year",
+      "company": "Vestwell",
+      "job_type": ["Full-time"],
+      "location": "Austin, TX",
+      "platform": "indeed",
+      "apply_url": "https://grnh.se/kri33qzu3us",
+      "posted_at": "2026-11-03T16:32:06.609Z",
+      "is_expired": false,
+      "company_url": "https://www.indeed.com/cmp/Vestwell",
+      "company_rating": 3.3,
+      "company_review_count": 6
+    },
+    {
+      "id": "e91b1d83a1ae5bf9",
+      "url": "https://www.indeed.com/viewjob?jk=e91b1d83a1ae5bf9",
+      "text": "The Data Analyst keeps the core billing systems accurate, running and reportable...",
+      "title": "Data Analyst",
+      "company": "Mood Media",
+      "job_type": ["Full-time"],
+      "location": "Austin, TX 78744",
+      "platform": "indeed",
+      "apply_url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?jobId=595274",
+      "posted_at": "2026-10-09T00:06:34.929Z",
+      "is_expired": false,
+      "company_url": "https://www.indeed.com/cmp/Mood-Media",
+      "company_rating": 3.1,
+      "company_review_count": 174
+    }
+  ]
+}

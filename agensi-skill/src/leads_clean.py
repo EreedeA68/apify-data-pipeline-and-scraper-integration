@@ -1,34 +1,25 @@
 SKILL_NAME = 'local-lead-finder'
 DESCRIPTION = 'Normalize, deduplicate and filter local business leads.'
+SOURCE = 'google_maps'
 
-# =============================================================================
-# INPUT FIELD MAPPING (TODO(verify) against real Agensi tool output)
-# Change only these raw field names once the tool result shape is confirmed.
-# =============================================================================
+# Confirmed against apify.google.serp.maps. The first matching field wins.
 FIELD_MAP = {
-    'company_name': ('company_name',),
+    'company_name': ('name', 'title'),
     'address': ('address',),
-    'location': ('location',),
-    'source': ('source',),
+    'location': ('city',),
     'website': ('website',),
-    'website_present': ('website_present',),
-    'contact_signal': ('contact_signal',),
-    'record_id': ('record_id',),
+    'phone': ('phone',),
+    'rating': ('rating', 'totalScore'),
+    'review_count': ('reviewsCount', 'review_count'),
+    'categories': ('categories',),
+    'maps_url': ('google_maps_url', 'url'),
+    'record_id': ('place_id', 'placeId'),
 }
-# =============================================================================
 
-
-def _is_true(value):
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, str):
-        return value.strip().lower() in {'1', 'true', 'yes', 'y'}
-    return False
+REQUIRED = ('company_name',)
 
 
 def _has_website(row):
-    if row.get('website_present') is not None:
-        return _is_true(row.get('website_present'))
     return bool(str(row.get('website') or '').strip())
 
 
@@ -46,14 +37,16 @@ def process_records(records, args):
     unmapped = 0
 
     for record in records:
+        if is_meta_only(record):
+            continue
+
         row = map_record(record, FIELD_MAP)
-        if all(value is None for value in row.values()):
+        if missing_required(row, REQUIRED):
             unmapped += 1
             continue
 
+        row['source'] = SOURCE
         row['website_present'] = _has_website(row)
-        if not row.get('contact_signal'):
-            row['contact_signal'] = 'unknown'
 
         key = _lead_key(row)
         key_is_empty = key == ('', '')
@@ -81,7 +74,7 @@ def configure(parser):
     parser.add_argument(
         '--no-website',
         action='store_true',
-        help='Keep only leads that do not have a website',
+        help='Fallback filter for raw results that were not filtered at the source',
     )
 
 

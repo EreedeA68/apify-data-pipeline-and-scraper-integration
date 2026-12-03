@@ -1,0 +1,643 @@
+[
+  {
+    "id": "4393927869",
+    "title": "Research Scientist",
+    "linkedinUrl": "https://www.linkedin.com/jobs/view/4393927869/",
+    "jobState": "LISTED",
+    "postedDate": "2026-04-16T19:45:26.000Z",
+    "headerCaptionText": "The University of Texas at Austin\nAustin, TX\n7 months ago\nOver 200 applicants\nSee who The University of Texas at Austin has hired for this role",
+    "descriptionText": "Job Posting Title:\n\nResearch Scientist\n\n\n\n\nHiring Department:\n\nDepartment of Women's Health\n\n\n\n\nPosition Open To:\n\nAll Applicants\n\n\n\n\nWeekly Scheduled Hours:\n\n40\n\n\n\n\nFLSA Status:\n\nExempt\n\n\n\n\nEarliest ",
+    "location": {
+      "linkedinText": "Austin, TX",
+      "postalAddress": null,
+      "countryCode": "us",
+      "geoId": "104472865",
+      "parsed": {
+        "text": "Austin, TX, United States",
+        "countryCode": "US",
+        "regionCode": null,
+        "country": "United States",
+        "countryFull": "United States of America",
+        "state": "Texas",
+        "city": "Austin"
+      }
+    },
+    "employmentType": "full_time",
+    "workplaceType": null,
+    "workRemoteAllowed": false,
+    "easyApplyUrl": null,
+    "applyMethod": {
+      "companyApplyUrl": "https://utaustin.wd1.myworkdayjobs.com/UTstaff/job/AUSTIN-TX/Research-Scientist_R_00045350/apply?source=LinkedIn",
+      "applyStartersPreferenceVoid": false,
+      "inPageOffsiteApply": false,
+      "type": "OffsiteApply"
+    },
+    "applicants": 200,
+    "company": {
+      "id": "3162",
+      "universalName": "theuniversityoftexasataustin-",
+      "linkedinUrl": "https://www.linkedin.com/school/theuniversityoftexasataustin-/",
+      "name": "The University of Texas at Austin",
+      "website": "https://www.utexas.edu/",
+      "callToActionUrl": null,
+      "phone": null,
+      "employeeCount": 26964,
+      "employeeCountRange": {
+        "start": 10001
+      },
+      "followerCount": 855497,
+      "locations": [
+        {
+          "country": "US",
+          "geographicArea": "TX",
+          "city": "Austin",
+          "line1": "1 University Station",
+          "postalCode": "78712",
+          "headquarter": true,
+          "parsed": {
+            "text": "Austin, TX, United States",
+            "countryCode": "US",
+            "regionCode": null,
+            "country": "United States",
+            "countryFull": "United States of America",
+            "state": "Texas",
+            "city": "Austin"
+          }
+        }
+      ],
+      "specialities": [
+        "What Starts Here Changes the World"
+      ],
+      "industries": [
+        {
+          "id": null,
+          "name": "Higher Education",
+          "title": "Higher Education",
+          "hierarchy": null
+        }
+      ]
+    },
+    "salary": {
+      "text": null,
+      "min": null,
+      "max": null
+    },
+    "jobFunctions": [
+      "OTHR"
+    ],
+    "industries": [
+      "Higher Education"
+    ],
+    "experienceLevel": null,
+    "benefits": [],
+    "benefitsDataSource": "JOB_POSTER",
+    "views": 0,
+    "expireAt": "2026-12-19T16:58:02.000Z",
+    "new": false,
+    "closedAt": null,
+    "contentSource": "JOBS_PREMIUM_OFFLINE",
+    "jobApplicationLimitReached": false,
+    "applicantTrackingSystem": "Workday",
+    "query": {
+      "search": "data analyst",
+      "location": "Austin  Texas"
+    },
+    "_meta": {
+      "pagination": {
+        "totalElements": 248,
+        "totalPages": 10,
+        "pageNumber": 1,
+        "previousElements": 0,
+        "pageSize": 25
+      }
+    }
+  },
+  {
+    "id": "4486790538",
+    "title": "Data Analyst",
+    "linkedinUrl": "https://www.linkedin.com/jobs/view/4486790538/",
+    "jobState": "LISTED",
+    "postedDate": "2026-11-05T18:22:11.000Z",
+    "headerCaptionText": "Hirevantis LLC\nAustin, TX\n3 weeks ago\nOver 200 applicants\nSee who Hirevantis LLC has hired for this role",
+    "descriptionText": "Job Title: Data AnalystLocation: Texas, USAExperience: 2–4 YearsEmployment Type: Full-TimeJob SummaryWe are looking for a detail-oriented and analytical Data Analyst with 2–4 years of experience in co",
+    "location": {
+      "linkedinText": "Austin, TX",
+      "postalAddress": null,
+      "countryCode": "us",
+      "geoId": "104472865",
+      "parsed": {
+        "text": "Austin, TX, United States",
+        "countryCode": "US",
+        "regionCode": null,
+        "country": "United States",
+        "countryFull": "United States of America",
+        "state": "Texas",
+        "city": "Austin"
+      }
+    },
+    "employmentType": "full_time",
+    "workplaceType": "remote",
+    "workRemoteAllowed": true,
+    "easyApplyUrl": "https://www.linkedin.com/job-apply/4486790538",
+    "applyMethod": {
+      "unifyApplyEnabled": true,
+      "easyApplyUrl": "https://www.linkedin.com/job-apply/4486790538",
+      "type": "ComplexOnsiteApply"
+    },
+    "applicants": 200,
+    "company": {
+      "id": "110222511",
+      "universalName": "hirevantis-technologies",
+      "linkedinUrl": "https://www.linkedin.com/company/hirevantis-technologies",
+      "name": "Hirevantis LLC",
+      "website": "http://hirevantis.com",
+      "callToActionUrl": null,
+      "phone": null,
+      "employeeCount": 29,
+      "employeeCountRange": {
+        "start": 51,
+        "end": 200
+      },
+      "followerCount": 21184,
+      "locations": [
+        {
+          "country": "US",
+          "geographicArea": "",
+          "city": "",
+          "line1": "",
+          "line2": "",
+          "postalCode": "33702",
+          "headquarter": true,
+          "parsed": {
+            "text": "United States",
+            "countryCode": "US",
+            "regionCode": null,
+            "country": "United States",
+            "countryFull": "United States of America"
+          }
+        }
+      ],
+      "specialities": [
+        "Skill-Based Screening & Candidate Assessment",
+        "Industry-Specific Recruitment (IT & Non-IT)",
+        "End-to-End Hiring & Onboarding Support",
+        "Career Counseling & Guidance",
+        "Job Search Strategy & Placement Assistance",
+        "Freshers’ Career Development Programs"
+      ],
+      "industries": [
+        {
+          "id": null,
+          "name": "IT Services and IT Consulting",
+          "title": "IT Services and IT Consulting",
+          "hierarchy": null
+        }
+      ]
+    },
+    "salary": {
+      "text": "85,000 - 105,000 USD",
+      "min": 85000,
+      "max": 105000,
+      "currency": "USD",
+      "payPeriod": "YEARLY",
+      "compensationType": "BASE_SALARY",
+      "compensationSource": "JOB_POSTER_PROVIDED",
+      "providedByEmployer": true
+    },
+    "jobFunctions": [],
+    "industries": [
+      "IT Services and IT Consulting"
+    ],
+    "experienceLevel": "Associate",
+    "benefits": [
+      "Medical insurance",
+      "Vision insurance",
+      "Dental insurance",
+      "401(k)"
+    ],
+    "benefitsDataSource": "JOB_POSTER",
+    "views": 0,
+    "expireAt": "2026-12-05T18:22:11.000Z",
+    "new": false,
+    "closedAt": null,
+    "contentSource": "JOBS_PREMIUM_OFFLINE",
+    "jobApplicationLimitReached": false,
+    "applicantTrackingSystem": "LinkedIn",
+    "query": {
+      "search": "data analyst",
+      "location": "Austin  Texas"
+    },
+    "_meta": {
+      "pagination": {
+        "totalElements": 248,
+        "totalPages": 10,
+        "pageNumber": 1,
+        "previousElements": 0,
+        "pageSize": 25
+      }
+    }
+  },
+  {
+    "id": "4483026848",
+    "title": "Energy Analytics Manager, Clean Energy",
+    "linkedinUrl": "https://www.linkedin.com/jobs/view/4483026848/",
+    "jobState": "LISTED",
+    "postedDate": "2026-11-19T13:11:17.000Z",
+    "headerCaptionText": "Meta\nAustin, TX\n1 week ago\n60 applicants\nSee who Meta has hired for this role",
+    "descriptionText": "In this role, you will be a member of Meta’s Global Energy team. You will contribute to the deployment of Meta’s global energy strategy by actively participating in the effort to bring online and mana",
+    "location": {
+      "linkedinText": "Austin, TX",
+      "postalAddress": null,
+      "countryCode": "us",
+      "geoId": "104472865",
+      "parsed": {
+        "text": "Austin, TX, United States",
+        "countryCode": "US",
+        "regionCode": null,
+        "country": "United States",
+        "countryFull": "United States of America",
+        "state": "Texas",
+        "city": "Austin"
+      }
+    },
+    "employmentType": "full_time",
+    "workplaceType": null,
+    "workRemoteAllowed": false,
+    "easyApplyUrl": null,
+    "applyMethod": {
+      "companyApplyUrl": "https://jsv3.recruitics.com/redirect?rx_cid=3239&rx_jobId=a1KiE00000021xhUAA_1001&rx_url=https%3A%2F%2Fwww.metacareers.com%2Fjobs%2F1531892228645100%2F%3Frx_campaign%3DLinkedin1%26rx_ch%3Dconnector%26rx_group%3D126320%26rx_id%3Dbc2087b5-d8af-11f1-a524-75b03a4a5dc9%26rx_job%3Da1KiE00000021xhUAA_1001%26rx_medium%3Dpost%26rx_product%3Dslot-jobs%252Ccore%26rx_r%3Dnone%26rx_source%3DLinkedin%26rx_vp%3Dslots%26utm_campaign%3DJob%252Bboard%26utm_medium%3Djobs%26utm_source%3DLIpaid",
+      "applyStartersPreferenceVoid": true,
+      "inPageOffsiteApply": false,
+      "type": "OffsiteApply"
+    },
+    "applicants": 60,
+    "company": {
+      "id": "10667",
+      "universalName": "meta",
+      "linkedinUrl": "https://www.linkedin.com/company/meta",
+      "name": "Meta",
+      "website": "http://www.facebook.com/careers",
+      "callToActionUrl": null,
+      "phone": null,
+      "employeeCount": 166819,
+      "employeeCountRange": {
+        "start": 10001
+      },
+      "followerCount": 12483108,
+      "locations": [
+        {
+          "country": "US",
+          "geographicArea": "CA",
+          "city": "Menlo Park",
+          "line1": "1 Hacker Way",
+          "postalCode": "94025",
+          "headquarter": true,
+          "parsed": {
+            "text": "Menlo Park, CA, United States",
+            "countryCode": "US",
+            "regionCode": null,
+            "country": "United States",
+            "countryFull": "United States of America",
+            "state": "California",
+            "city": "Menlo Park"
+          }
+        }
+      ],
+      "specialities": [
+        "Connectivity",
+        "Artificial Intelligence",
+        "Virtual Reality",
+        "Machine Learning",
+        "Social Media",
+        "Augmented Reality",
+        "Marketing Science",
+        "Mobile Connectivity",
+        "Open Compute",
+        "Metaverse"
+      ],
+      "industries": [
+        {
+          "id": null,
+          "name": "Software Development",
+          "title": "Software Development",
+          "hierarchy": null
+        }
+      ]
+    },
+    "salary": {
+      "text": "104,000 - 155,000 USD",
+      "min": 104000,
+      "max": 155000,
+      "currency": "USD",
+      "payPeriod": "YEARLY",
+      "compensationType": "BASE_SALARY",
+      "compensationSource": "JOB_POSTER_PROVIDED",
+      "providedByEmployer": true
+    },
+    "jobFunctions": [
+      "MGMT",
+      "MNFC"
+    ],
+    "industries": [
+      "Technology, Information and Internet"
+    ],
+    "experienceLevel": null,
+    "benefits": [],
+    "benefitsDataSource": "JOB_POSTER",
+    "views": 0,
+    "expireAt": "2026-12-28T11:34:35.000Z",
+    "new": false,
+    "closedAt": null,
+    "contentSource": "JOBS_PREMIUM_OFFLINE",
+    "jobApplicationLimitReached": false,
+    "applicantTrackingSystem": null,
+    "query": {
+      "search": "data analyst",
+      "location": "Austin  Texas"
+    },
+    "_meta": {
+      "pagination": {
+        "totalElements": 248,
+        "totalPages": 10,
+        "pageNumber": 1,
+        "previousElements": 0,
+        "pageSize": 25
+      }
+    }
+  },
+  {
+    "id": "4492715080",
+    "title": "Data Analyst",
+    "linkedinUrl": "https://www.linkedin.com/jobs/view/4492715080/",
+    "jobState": "LISTED",
+    "postedDate": "2026-10-25T19:14:47.000Z",
+    "headerCaptionText": "ActivTrak\nAustin, TX\n1 month ago\n78 applicants\nSee who ActivTrak has hired for this role",
+    "descriptionText": "We're looking for a detail-oriented and strategic Data Analyst to join our data-driven team. You'll transform complex datasets into clear, actionable insights that drive performance improvements acros",
+    "location": {
+      "linkedinText": "Austin, TX",
+      "postalAddress": null,
+      "countryCode": "us",
+      "geoId": "104472865",
+      "parsed": {
+        "text": "Austin, TX, United States",
+        "countryCode": "US",
+        "regionCode": null,
+        "country": "United States",
+        "countryFull": "United States of America",
+        "state": "Texas",
+        "city": "Austin"
+      }
+    },
+    "employmentType": "full_time",
+    "workplaceType": "remote",
+    "workRemoteAllowed": true,
+    "easyApplyUrl": "https://www.linkedin.com/job-apply/4492715080",
+    "applyMethod": {
+      "easyApplyUrl": "https://www.linkedin.com/job-apply/4492715080",
+      "companyApplyUrl": "https://apply.workable.com/j/65576DA434",
+      "unifyApplyEnabled": true,
+      "type": "ComplexOnsiteApply"
+    },
+    "applicants": 78,
+    "company": {
+      "id": "3768148",
+      "universalName": "activtrak-com",
+      "linkedinUrl": "https://www.linkedin.com/company/activtrak-com",
+      "name": "ActivTrak",
+      "website": "https://www.activtrak.com/demo-experience/?utm_medium=social&utm_source=linkedin&utm_campaign=premium-upgrade",
+      "callToActionUrl": null,
+      "phone": null,
+      "employeeCount": 187,
+      "employeeCountRange": {
+        "start": 51,
+        "end": 200
+      },
+      "followerCount": 24180,
+      "locations": [
+        {
+          "country": "US",
+          "geographicArea": "Texas",
+          "city": "Austin",
+          "line1": "901 S Mopac Expy",
+          "line2": "Bldg 2, Suite 130",
+          "postalCode": "78746",
+          "headquarter": true,
+          "parsed": {
+            "text": "Austin, TX, United States",
+            "countryCode": "US",
+            "regionCode": null,
+            "country": "United States",
+            "countryFull": "United States of America",
+            "state": "Texas",
+            "city": "Austin"
+          }
+        }
+      ],
+      "specialities": [
+        "work intelligence",
+        "workforce analytics",
+        "AI insights",
+        "productivity optimization",
+        "workforce management",
+        "performance benchmarking",
+        "executive insights",
+        "AI usage measurement",
+        "AI governance & compliance",
+        "AI adoption & benchmarking",
+        "AI productivity impact",
+        "AI optimization",
+        "AI ROI tracking",
+        "behavioral data",
+        "capacity & headcount planning",
+        "technology utilization",
+        "hybrid & remote work",
+        "workforce planning",
+        "impact analysis",
+        "workforce productivity",
+        "AI adoption maturity",
+        "AI impact",
+        "workflow optimization",
+        "work observability"
+      ],
+      "industries": [
+        {
+          "id": null,
+          "name": "Software Development",
+          "title": "Software Development",
+          "hierarchy": null
+        }
+      ]
+    },
+    "salary": {
+      "text": null,
+      "min": null,
+      "max": null
+    },
+    "jobFunctions": [
+      "ANLS"
+    ],
+    "industries": [
+      "Software Development"
+    ],
+    "experienceLevel": "Mid-Senior level",
+    "benefits": [],
+    "benefitsDataSource": "JOB_POSTER",
+    "views": 0,
+    "expireAt": "2027-05-18T19:13:33.000Z",
+    "new": false,
+    "closedAt": null,
+    "contentSource": "JOBS_CREATE",
+    "jobApplicationLimitReached": false,
+    "applicantTrackingSystem": "Workable",
+    "query": {
+      "search": "data analyst",
+      "location": "Austin  Texas"
+    },
+    "_meta": {
+      "pagination": {
+        "totalElements": 248,
+        "totalPages": 10,
+        "pageNumber": 1,
+        "previousElements": 0,
+        "pageSize": 25
+      }
+    }
+  },
+  {
+    "id": "4481306895",
+    "title": "Data Analyst (Austin)",
+    "linkedinUrl": "https://www.linkedin.com/jobs/view/4481306895/",
+    "jobState": "LISTED",
+    "postedDate": "2026-10-22T09:24:12.000Z",
+    "headerCaptionText": "Texas Workforce Commission\nAustin, TX\n1 month ago\nOver 200 applicants\nSee who Texas Workforce Commission has hired for this role",
+    "descriptionText": "Who We Are\n\nThe Texas Workforce Commission (TWC) connects people with careers across the state. We're a Family Friendly Certified Workplace with a great work-life balance, competitive salaries, extens",
+    "location": {
+      "linkedinText": "Austin, TX",
+      "postalAddress": null,
+      "countryCode": "us",
+      "geoId": "104472865",
+      "parsed": {
+        "text": "Austin, TX, United States",
+        "countryCode": "US",
+        "regionCode": null,
+        "country": "United States",
+        "countryFull": "United States of America",
+        "state": "Texas",
+        "city": "Austin"
+      }
+    },
+    "employmentType": "full_time",
+    "workplaceType": null,
+    "workRemoteAllowed": false,
+    "easyApplyUrl": null,
+    "applyMethod": {
+      "companyApplyUrl": "https://aa270.taleo.net/careersection/ex/jobdetail.ftl?job=827473",
+      "applyStartersPreferenceVoid": false,
+      "inPageOffsiteApply": false,
+      "type": "OffsiteApply"
+    },
+    "applicants": 200,
+    "company": {
+      "id": "2958",
+      "universalName": "txworkforce",
+      "linkedinUrl": "https://www.linkedin.com/company/txworkforce",
+      "name": "Texas Workforce Commission",
+      "website": "http://www.twc.texas.gov",
+      "callToActionUrl": null,
+      "phone": null,
+      "employeeCount": 3766,
+      "employeeCountRange": {
+        "start": 1001,
+        "end": 5000
+      },
+      "followerCount": 92053,
+      "locations": [
+        {
+          "country": "US",
+          "geographicArea": "Texas",
+          "city": "Austin",
+          "line1": "101 E 15th St",
+          "headquarter": true,
+          "parsed": {
+            "text": "Austin, TX, United States",
+            "countryCode": "US",
+            "regionCode": null,
+            "country": "United States",
+            "countryFull": "United States of America",
+            "state": "Texas",
+            "city": "Austin"
+          }
+        }
+      ],
+      "specialities": [
+        "workforce development services",
+        "job search",
+        "recruitment",
+        "unemployment claims",
+        "unpaid wage claims",
+        "apprenticeships",
+        "unemployment rate",
+        "employment rate",
+        "childcare programs",
+        "unemployment benefits",
+        "career planning",
+        "unemployment taxes",
+        "job training",
+        "internships",
+        "vocational rehabilitation",
+        "veteran support",
+        "veteran employment",
+        "employee rights",
+        "employer rights",
+        "job training grants",
+        "skills grants",
+        "disabled persons",
+        "texas jobs",
+        "people with disabilities",
+        "autism-friendly jobs"
+      ],
+      "industries": [
+        {
+          "id": null,
+          "name": "Government Administration",
+          "title": "Government Administration",
+          "hierarchy": null
+        }
+      ]
+    },
+    "salary": {
+      "text": null,
+      "min": null,
+      "max": null
+    },
+    "jobFunctions": [
+      "IT"
+    ],
+    "industries": [
+      "Government Administration"
+    ],
+    "experienceLevel": null,
+    "benefits": [],
+    "benefitsDataSource": null,
+    "views": 0,
+    "expireAt": "2026-12-18T11:05:42.000Z",
+    "new": false,
+    "closedAt": null,
+    "contentSource": "JOBS_PREMIUM_OFFLINE",
+    "jobApplicationLimitReached": false,
+    "applicantTrackingSystem": "Taleo",
+    "query": {
+      "search": "data analyst",
+      "location": "Austin  Texas"
+    },
+    "_meta": {
+      "pagination": {
+        "totalElements": 248,
+        "totalPages": 10,
+        "pageNumber": 1,
+        "previousElements": 0,
+        "pageSize": 25
+      }
+    }
+  }
+]

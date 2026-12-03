@@ -3,35 +3,26 @@
 
 SKILL_NAME = 'local-lead-finder'
 DESCRIPTION = 'Normalize, deduplicate and filter local business leads.'
+SOURCE = 'google_maps'
 
-# =============================================================================
-# INPUT FIELD MAPPING (TODO(verify) against real Agensi tool output)
-# Change only these raw field names once the tool result shape is confirmed.
-# =============================================================================
+# Confirmed against apify.google.serp.maps. The first matching field wins.
 FIELD_MAP = {
-    'company_name': ('company_name',),
+    'company_name': ('name', 'title'),
     'address': ('address',),
-    'location': ('location',),
-    'source': ('source',),
+    'location': ('city',),
     'website': ('website',),
-    'website_present': ('website_present',),
-    'contact_signal': ('contact_signal',),
-    'record_id': ('record_id',),
+    'phone': ('phone',),
+    'rating': ('rating', 'totalScore'),
+    'review_count': ('reviewsCount', 'review_count'),
+    'categories': ('categories',),
+    'maps_url': ('google_maps_url', 'url'),
+    'record_id': ('place_id', 'placeId'),
 }
-# =============================================================================
 
-
-def _is_true(value):
-    if isinstance(value, bool):
-        return value
-    if isinstance(value, str):
-        return value.strip().lower() in {'1', 'true', 'yes', 'y'}
-    return False
+REQUIRED = ('company_name',)
 
 
 def _has_website(row):
-    if row.get('website_present') is not None:
-        return _is_true(row.get('website_present'))
     return bool(str(row.get('website') or '').strip())
 
 
@@ -49,14 +40,16 @@ def process_records(records, args):
     unmapped = 0
 
     for record in records:
+        if is_meta_only(record):
+            continue
+
         row = map_record(record, FIELD_MAP)
-        if all(value is None for value in row.values()):
+        if missing_required(row, REQUIRED):
             unmapped += 1
             continue
 
+        row['source'] = SOURCE
         row['website_present'] = _has_website(row)
-        if not row.get('contact_signal'):
-            row['contact_signal'] = 'unknown'
 
         key = _lead_key(row)
         key_is_empty = key == ('', '')
@@ -84,7 +77,7 @@ def configure(parser):
     parser.add_argument(
         '--no-website',
         action='store_true',
-        help='Keep only leads that do not have a website',
+        help='Fallback filter for raw results that were not filtered at the source',
     )
 
 
@@ -103,6 +96,7 @@ script under pack/<skill>/scripts/.
 import argparse
 import csv
 import json
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -173,10 +167,48 @@ def map_record(record, field_map):
             candidates = (candidates,)
         mapped[target] = None
         for key in candidates:
-            if key in record and record[key] not in (None, ''):
-                mapped[target] = record[key]
+            value = _get_path(record, key)
+            if value not in (None, ''):
+                mapped[target] = value
                 break
     return mapped
+
+
+def _get_path(record, path):
+    """Read a dotted path such as company.name from a record."""
+    current = record
+    for part in path.split('.'):
+        if not isinstance(current, dict) or part not in current:
+            return None
+        current = current[part]
+    return current
+
+
+def missing_required(row, required):
+    """Return True when any required target field is missing or blank."""
+    for field in required:
+        value = row.get(field)
+        if value is None:
+            return True
+        if isinstance(value, str) and not value.strip():
+            return True
+    return False
+
+
+def is_meta_only(record):
+    """Return True for a row that contains only the _meta object."""
+    return isinstance(record, dict) and set(record.keys()) == {'_meta'}
+
+
+def get_partial_status(records):
+    """Return (partial, message) when any row reports _meta.status == stopped."""
+    for record in records:
+        if not isinstance(record, dict):
+            continue
+        meta = record.get('_meta')
+        if isinstance(meta, dict) and meta.get('status') == 'stopped':
+            return True, meta.get('message') or 'Tool result was stopped.'
+    return False, None
 
 
 def text_key(value):
@@ -196,8 +228,9 @@ def raise_if_majority_unmapped(records, unmapped):
             raw_keys = sorted(str(key) for key in records[0].keys())
         listed = ', '.join(raw_keys) if raw_keys else '(no keys)'
         raise FieldMappingError(
-            f'{unmapped} of {len(records)} records had no mapped values. '
-            f'Raw keys in the first record: {listed}. Update FIELD_MAP.'
+            f'{unmapped} of {len(records)} records had no mapped values or '
+            f'were missing required fields. Raw keys in the first record: '
+            f'{listed}. Update FIELD_MAP or REQUIRED.'
         )
 
 
@@ -228,6 +261,8 @@ def flatten_record(record):
 
 
 CSV_FORMULA_PREFIXES = ('=', '+', '-', '@', '\t', '\r')
+EMAIL_PATTERN = re.compile(r'[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}')
+PHONE_PATTERN = re.compile(r'(?<!\w)(?:\+?\d[\d\s().\-]{7,}\d)(?!\w)')
 
 
 def _safe_csv_value(value):
@@ -235,6 +270,20 @@ def _safe_csv_value(value):
     if isinstance(value, str) and value.startswith(CSV_FORMULA_PREFIXES):
         return "'" + value
     return value
+
+
+def scrub_contact_info(value):
+    """Remove email addresses and phone numbers from social text."""
+    if not isinstance(value, str):
+        return value
+
+    cleaned = EMAIL_PATTERN.sub('[email removed]', value)
+
+    def replace_phone(match):
+        digits = re.sub(r'\D', '', match.group(0))
+        return '[phone removed]' if len(digits) >= 10 else match.group(0)
+
+    return PHONE_PATTERN.sub(replace_phone, cleaned)
 
 
 def write_outputs(
@@ -247,6 +296,8 @@ def write_outputs(
     input_count,
     extra_counts=None,
     history_path=None,
+    partial=False,
+    partial_message=None,
 ):
     """Write results.csv, results.json, manifest.json and append run history."""
     out_dir = Path(output_dir)
@@ -280,6 +331,8 @@ def write_outputs(
         'counts': counts,
         'timestamp': utc_now(),
         'cost_estimate': cost_estimate,
+        'partial': bool(partial),
+        'partial_message': partial_message,
         'results_json': str(results_json),
         'results_csv': str(results_csv),
     }
@@ -314,8 +367,15 @@ def parse_params(text):
 def build_parser(skill, description, configure=None):
     """Build the common CLI parser, optionally extended by a skill."""
     parser = argparse.ArgumentParser(prog=skill, description=description)
-    parser.add_argument('raw', help='Path to the raw JSON result, or - for stdin')
-    parser.add_argument('output_dir', help='Directory for results and manifest')
+    parser.add_argument(
+        'raw',
+        nargs='+',
+        help='Path(s) to raw JSON result(s), or - for stdin; several files need --merge',
+    )
+    parser.add_argument(
+        'output_dir',
+        help='Directory for results and manifest',
+    )
     parser.add_argument(
         '--tool-id',
         action='append',
@@ -355,8 +415,18 @@ def run_cli(skill, description, processor, configure=None, argv=None):
 
     try:
         params = parse_params(args.params)
-        data, _source = load_raw(args.raw)
-        records = extract_records(data, args.records_key)
+        raw_paths = args.raw if isinstance(args.raw, list) else [args.raw]
+        if len(raw_paths) > 1 and not getattr(args, 'merge', False):
+            raise ValueError('Multiple raw files require --merge.')
+
+        all_records = []
+        for raw_path in raw_paths:
+            data, _source = load_raw(raw_path)
+            all_records.extend(extract_records(data, args.records_key))
+
+        partial, partial_message = get_partial_status(all_records)
+        records = [record for record in all_records if not is_meta_only(record)]
+
         rows, extra_counts = processor(records, args)
         manifest = write_outputs(
             rows=rows,
@@ -368,6 +438,8 @@ def run_cli(skill, description, processor, configure=None, argv=None):
             input_count=len(records),
             extra_counts=extra_counts,
             history_path=args.history,
+            partial=partial,
+            partial_message=partial_message,
         )
     except FieldMappingError as exc:
         print(f'ERROR: {exc}', file=sys.stderr)
@@ -375,6 +447,12 @@ def run_cli(skill, description, processor, configure=None, argv=None):
     except Exception as exc:
         print(f'ERROR: {exc}', file=sys.stderr)
         return 2
+
+    if partial:
+        print(
+            f'WARNING: partial results: {partial_message}',
+            file=sys.stderr,
+        )
 
     print(f"Wrote {manifest['counts']['output']} rows to {args.output_dir}")
     return 0

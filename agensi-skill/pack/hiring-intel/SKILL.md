@@ -16,39 +16,93 @@ of open roles across companies or locations.
 
 ## Tools
 
-- TODO(verify): tool id for the LinkedIn jobs search tool.
-- TODO(verify): tool id for the Indeed jobs search tool, if the user wants a second source.
+- `apify.linkedin.search.jobs` — LinkedIn job search.
+- `everyinfra:indeed.search` — Indeed job search.
 
 Do not add any other tool. If the request needs a different tool, stop and ask
 the user before spending.
 
+### LinkedIn tool parameters
+
+Body:
+
+- `jobTitles` (list of strings, required): the roles to search for.
+- `locations` (list of strings): cities, regions or countries.
+- `maxItems` (integer): keep the request small, default 20.
+- `postedLimit` (string): `1h`, `24h`, `week` or `month`.
+- `workplaceType` (string): onsite, remote or hybrid, when the user asks.
+- `company` (list of strings): limit the search to named employers.
+
+Required query parameters:
+
+- `timeout`: at most 90
+- `maxTotalChargeUsd`: at most 1
+- `maxItems`: match the body cap, default 20
+
+Cost: $0.0013 per result.
+
+### Indeed tool parameters
+
+Body:
+
+- `keyword` (string, required): the role or search phrase.
+- `location` (string): city, region or country.
+- `country` (string): default `US`.
+- `limit` (integer): 1 to 50.
+
+The result is an object with a count and a results list. The cleanup script
+reads the results list automatically; use `--records-key results` only if a
+result contains several lists.
+
+No extra query parameters are required by the connector for this tool. The
+`limit` body field controls spend.
+
+Cost: $0.0181 per 10 results.
+
+### Partial results
+
+LinkedIn includes pagination details in `_meta`. If a run stops early or returns
+fewer rows than requested, the cleanup script marks the manifest partial and
+prints a warning. Report the actual count and say what was not retrieved.
+
 ## Workflow
 
-1. Turn the user's request into tool parameters. TODO(verify): confirm the
-   parameter names for job title, location, result limit and posting age.
-   Default to 20 results unless the user asks for another cap.
+1. Turn the user's request into tool parameters. Use `jobTitles`, `locations`,
+   `maxItems`, `postedLimit`, `workplaceType` and `company` for LinkedIn. Use
+   `keyword`, `location`, `country` and `limit` for Indeed. Default to 20
+   results unless the user asks for another cap.
 2. Plan and quote, the replacement for dry-run. Call `quote_tool` and show the
    user the calls, result caps and estimated cost.
 3. Ask for confirmation whenever the estimate is over $0.25 or there is more
    than one paged call. Default cap: 20 results.
 4. Call `run_tool`, then use `check_job` and `read_result` for large or slow
    results.
-5. Save the raw result to `./agensi-results/hiring-intel/<ts>/raw.json`.
+5. Save each raw result under `./agensi-results/hiring-intel/<ts>/`, for example
+   raw-linkedin.json and raw-indeed.json.
 6. Run the bundled script `jobs_clean.py` with arguments:
 
-   `<raw result path> <output directory>`
+   `<raw result path> <output directory> [--source linkedin|indeed]`
 
-   TODO(verify): confirm how the agent invokes bundled scripts and passes data (Step 0).
+   To combine sources, add `--merge` and pass several raw paths before the
+   output directory:
 
-7. Summarize the results. TODO(verify): confirm the raw result field names
-   before stating that a posting is missing a field. Use the printed company and
-   title counts plus `results.csv` and `results.json`.
+   `--merge <raw result path 1> <raw result path 2> <output directory>`
+
+   Agensi runs bundled scripts exactly as shipped, from a temporary file. The
+   script detects the source from the result shape, or `--source` forces one.
+   Duplicate locations are matched without trailing ZIP codes.
+7. Summarize the results using the printed company and title counts plus the
+   normalized fields in results.csv and results.json: job_title, company,
+   location, posted_date, url, salary, workplace, record_id and source. Mention
+   partial results when the manifest says partial is true.
 
 ## Error handling
 
 - A failed use costs nothing. Retry once with smaller limits.
 - Handle empty results by saying no postings were found; do not invent jobs.
 - Stop if a tool limit is hit and explain what remains to be done.
+- If the manifest says partial is true, report the rows that were returned and
+  explain that the run stopped early.
 
 ## Data rules
 
