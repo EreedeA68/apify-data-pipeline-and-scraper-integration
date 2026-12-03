@@ -34,9 +34,11 @@ the user before spending.
 4. Call `run_tool`, then use `check_job` and `read_result` for large or slow
    results.
 5. Save the raw result to `./agensi-results/local-lead-finder/<ts>/raw.json`.
-6. Run the cleanup script:
+6. Run the bundled script `leads_clean.py` with arguments:
 
-   `python scripts/leads_clean.py ./agensi-results/local-lead-finder/<ts>/raw.json ./agensi-results/local-lead-finder/<ts> --no-website`
+   `<raw result path> <output directory> [--no-website]`
+
+   TODO(verify): confirm how the agent invokes bundled scripts and passes data (Step 0).
 
    Omit `--no-website` unless the user asked to filter for businesses without a
    website.

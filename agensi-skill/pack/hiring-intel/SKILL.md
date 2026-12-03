@@ -34,9 +34,11 @@ the user before spending.
 4. Call `run_tool`, then use `check_job` and `read_result` for large or slow
    results.
 5. Save the raw result to `./agensi-results/hiring-intel/<ts>/raw.json`.
-6. Run the cleanup script:
+6. Run the bundled script `jobs_clean.py` with arguments:
 
-   `python scripts/jobs_clean.py ./agensi-results/hiring-intel/<ts>/raw.json ./agensi-results/hiring-intel/<ts>`
+   `<raw result path> <output directory>`
+
+   TODO(verify): confirm how the agent invokes bundled scripts and passes data (Step 0).
 
 7. Summarize the results. TODO(verify): confirm the raw result field names
    before stating that a posting is missing a field. Use the printed company and

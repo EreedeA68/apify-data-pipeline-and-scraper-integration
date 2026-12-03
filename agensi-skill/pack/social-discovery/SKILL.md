@@ -34,9 +34,11 @@ the user before spending.
 4. Call `run_tool`, then use `check_job` and `read_result` for large or slow
    results.
 5. Save the raw result to `./agensi-results/social-discovery/<ts>/raw.json`.
-6. Run the cleanup script:
+6. Run the bundled script `social_clean.py` with arguments:
 
-   `python scripts/social_clean.py ./agensi-results/social-discovery/<ts>/raw.json ./agensi-results/social-discovery/<ts> --top 10`
+   `<raw result path> <output directory> [--top 10]`
+
+   TODO(verify): confirm how the agent invokes bundled scripts and passes data (Step 0).
 
 7. Summarize the results. TODO(verify): confirm the raw result field names
    before stating that a post is missing a metric. Use the sorted

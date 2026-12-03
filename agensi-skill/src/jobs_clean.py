@@ -36,15 +36,24 @@ def process_records(records, args):
     rows = []
     seen = set()
     duplicates = 0
+    unmapped = 0
 
     for record in records:
         row = map_record(record, FIELD_MAP)
+        if all(value is None for value in row.values()):
+            unmapped += 1
+            continue
+
         key = _job_key(row)
-        if key in seen:
+        key_is_empty = key == ('', '', '')
+        if not key_is_empty and key in seen:
             duplicates += 1
             continue
-        seen.add(key)
+        if not key_is_empty:
+            seen.add(key)
         rows.append(row)
+
+    raise_if_majority_unmapped(records, unmapped)
 
     by_company = _count_by(rows, 'company')
     by_title = _count_by(rows, 'job_title')
@@ -58,6 +67,7 @@ def process_records(records, args):
 
     return rows, {
         'duplicates_removed': duplicates,
+        'unmapped': unmapped,
         'by_company': by_company,
         'by_title': by_title,
     }

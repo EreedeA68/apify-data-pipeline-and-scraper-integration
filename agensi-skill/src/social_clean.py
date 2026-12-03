@@ -33,10 +33,16 @@ def compute_engagement_score(row):
 
 def process_records(records, args):
     rows = []
+    unmapped = 0
     for record in records:
         row = map_record(record, FIELD_MAP)
+        if all(value is None for value in row.values()):
+            unmapped += 1
+            continue
         row['engagement_score'] = compute_engagement_score(row)
         rows.append(row)
+
+    raise_if_majority_unmapped(records, unmapped)
 
     rows.sort(key=lambda row: row.get('engagement_score') or 0, reverse=True)
     top = rows[: max(0, args.top)]
@@ -47,7 +53,11 @@ def process_records(records, args):
         url = row.get('post_url') or ''
         print(f"  {row.get('engagement_score')}: {account} {url}".rstrip())
 
-    return rows, {'top': len(top), 'requested_top': args.top}
+    return rows, {
+        'top': len(top),
+        'requested_top': args.top,
+        'unmapped': unmapped,
+    }
 
 
 def configure(parser):

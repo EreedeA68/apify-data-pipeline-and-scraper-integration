@@ -39,15 +39,24 @@ def process_records(records, args):
     rows = []
     seen = set()
     duplicates = 0
+    unmapped = 0
 
     for record in records:
         row = map_record(record, FIELD_MAP)
+        if all(value is None for value in row.values()):
+            unmapped += 1
+            continue
+
         key = _job_key(row)
-        if key in seen:
+        key_is_empty = key == ('', '', '')
+        if not key_is_empty and key in seen:
             duplicates += 1
             continue
-        seen.add(key)
+        if not key_is_empty:
+            seen.add(key)
         rows.append(row)
+
+    raise_if_majority_unmapped(records, unmapped)
 
     by_company = _count_by(rows, 'company')
     by_title = _count_by(rows, 'job_title')
@@ -61,6 +70,7 @@ def process_records(records, args):
 
     return rows, {
         'duplicates_removed': duplicates,
+        'unmapped': unmapped,
         'by_company': by_company,
         'by_title': by_title,
     }
@@ -120,8 +130,14 @@ def load_raw(path):
     return data, source
 
 
-def extract_records(data):
+def extract_records(data, records_key=None):
     """Return the record list from a JSON array or a single-array envelope."""
+    if records_key:
+        if isinstance(data, dict) and isinstance(data.get(records_key), list):
+            return data[records_key]
+        raise ValueError(
+            f'--records-key {records_key!r} was not found as a JSON array.'
+        )
     if isinstance(data, list):
         return data
     if isinstance(data, dict):
@@ -129,7 +145,8 @@ def extract_records(data):
         if len(list_values) == 1:
             return list_values[0]
     raise ValueError(
-        'Expected a JSON array or an object containing exactly one array of records.'
+        'Expected a JSON array or an object containing exactly one array of records. '
+        'Use --records-key NAME when the result contains more than one list.'
     )
 
 
@@ -155,6 +172,23 @@ def text_key(value):
     return ' '.join(str(value or '').strip().lower().split())
 
 
+class FieldMappingError(Exception):
+    """Raised when too many records have no mapped values."""
+
+
+def raise_if_majority_unmapped(records, unmapped):
+    """Fail with a helpful message when most records could not be mapped."""
+    if unmapped > len(records) / 2:
+        raw_keys = []
+        if records and isinstance(records[0], dict):
+            raw_keys = sorted(str(key) for key in records[0].keys())
+        listed = ', '.join(raw_keys) if raw_keys else '(no keys)'
+        raise FieldMappingError(
+            f'{unmapped} of {len(records)} records had no mapped values. '
+            f'Raw keys in the first record: {listed}. Update FIELD_MAP.'
+        )
+
+
 def as_number(value):
     """Best-effort numeric conversion; non-numeric values become 0."""
     if isinstance(value, bool):
@@ -175,7 +209,20 @@ def flatten_record(record):
             flattened[key] = json.dumps(value, ensure_ascii=False, sort_keys=True)
         else:
             flattened[key] = value
-    return flattened
+    return {
+        key: _safe_csv_value(value)
+        for key, value in flattened.items()
+    }
+
+
+CSV_FORMULA_PREFIXES = ('=', '+', '-', '@', '\t', '\r')
+
+
+def _safe_csv_value(value):
+    """Prefix spreadsheet formula triggers so CSV cells stay literal text."""
+    if isinstance(value, str) and value.startswith(CSV_FORMULA_PREFIXES):
+        return "'" + value
+    return value
 
 
 def write_outputs(
@@ -187,6 +234,7 @@ def write_outputs(
     cost_estimate,
     input_count,
     extra_counts=None,
+    history_path=None,
 ):
     """Write results.csv, results.json, manifest.json and append run history."""
     out_dir = Path(output_dir)
@@ -229,9 +277,12 @@ def write_outputs(
         encoding='utf-8',
     )
 
-    history_path = Path('agensi-results') / 'history.jsonl'
-    history_path.parent.mkdir(parents=True, exist_ok=True)
-    with history_path.open('a', encoding='utf-8') as handle:
+    if history_path:
+        history_file = Path(history_path)
+    else:
+        history_file = out_dir.parent.parent / 'history.jsonl'
+    history_file.parent.mkdir(parents=True, exist_ok=True)
+    with history_file.open('a', encoding='utf-8') as handle:
         handle.write(json.dumps(manifest, ensure_ascii=False) + '\n')
 
     return manifest
@@ -270,6 +321,16 @@ def build_parser(skill, description, configure=None):
         default=None,
         help='Estimated tool cost in USD, if known',
     )
+    parser.add_argument(
+        '--records-key',
+        default=None,
+        help='Key for the record list when the result contains more than one list',
+    )
+    parser.add_argument(
+        '--history',
+        default=None,
+        help='Path for the run history JSONL file (default: output_dir/../..)',
+    )
     if configure is not None:
         configure(parser)
     return parser
@@ -283,7 +344,7 @@ def run_cli(skill, description, processor, configure=None, argv=None):
     try:
         params = parse_params(args.params)
         data, _source = load_raw(args.raw)
-        records = extract_records(data)
+        records = extract_records(data, args.records_key)
         rows, extra_counts = processor(records, args)
         manifest = write_outputs(
             rows=rows,
@@ -294,7 +355,11 @@ def run_cli(skill, description, processor, configure=None, argv=None):
             cost_estimate=args.cost_estimate,
             input_count=len(records),
             extra_counts=extra_counts,
+            history_path=args.history,
         )
+    except FieldMappingError as exc:
+        print(f'ERROR: {exc}', file=sys.stderr)
+        return 3
     except Exception as exc:
         print(f'ERROR: {exc}', file=sys.stderr)
         return 2

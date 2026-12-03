@@ -43,18 +43,25 @@ def process_records(records, args):
     seen = set()
     duplicates = 0
     filtered = 0
+    unmapped = 0
 
     for record in records:
         row = map_record(record, FIELD_MAP)
+        if all(value is None for value in row.values()):
+            unmapped += 1
+            continue
+
         row['website_present'] = _has_website(row)
         if not row.get('contact_signal'):
             row['contact_signal'] = 'unknown'
 
         key = _lead_key(row)
-        if key in seen:
+        key_is_empty = key == ('', '')
+        if not key_is_empty and key in seen:
             duplicates += 1
             continue
-        seen.add(key)
+        if not key_is_empty:
+            seen.add(key)
 
         if getattr(args, 'no_website', False) and row['website_present']:
             filtered += 1
@@ -62,9 +69,11 @@ def process_records(records, args):
 
         rows.append(row)
 
+    raise_if_majority_unmapped(records, unmapped)
     return rows, {
         'duplicates_removed': duplicates,
         'filtered_out': filtered,
+        'unmapped': unmapped,
     }
 
 

@@ -174,9 +174,15 @@ def check_tool_ids(pack_dir):
 def check_no_outside_links(pack_dir):
     errors = []
     pattern = re.compile(r'https?://|www\.', re.IGNORECASE)
-    for skill_file in sorted(pack_dir.glob('*/SKILL.md')):
-        if pattern.search(_read(skill_file)):
-            errors.append(f'{skill_file}: contains an outside link.')
+    for path in sorted(pack_dir.rglob('*')):
+        if not path.is_file():
+            continue
+        try:
+            text = _read(path)
+        except (OSError, UnicodeDecodeError):
+            continue
+        if pattern.search(text):
+            errors.append(f'{path}: contains an outside link.')
     return errors
 
 
