@@ -555,26 +555,14 @@ if __name__ == "__main__":
                 if getattr(args, 'overwrite', False):
                     try:
                         # Instead of deleting prior run dirs, archive them to a backups location
-                        from tools.cli import archive_matching_run_dirs
+                        from tools.cli import archive_matching_run_dirs, _run_dir_matches
 
                         archive_matching_run_dirs(dest_dir, ex_part, actor_slug, backups_root=RESULTS_ROOT / 'backups_auto')
                     except Exception:
                         # fallback: try best-effort removal
                         try:
                             for r in dest_dir.iterdir():
-                                if not r.is_dir():
-                                    continue
-                                matches = ex_part in r.name
-                                manifest_path = r / 'manifest.json'
-                                if manifest_path.exists():
-                                    try:
-                                        with manifest_path.open('r', encoding='utf-8') as mf:
-                                            example = json.load(mf).get('example')
-                                        run_tag = f"example-{example}" if example is not None else 'live'
-                                        matches = run_tag == ex_part
-                                    except Exception:
-                                        pass
-                                if matches:
+                                if r.is_dir() and _run_dir_matches(r, ex_part):
                                     for p in r.glob('*'):
                                         try:
                                             p.unlink()

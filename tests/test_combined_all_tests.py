@@ -419,7 +419,7 @@ def test_all_inputs(monkeypatch, mock_apify_client, input_file, tmp_path):
         wrapper.sync_client._dataset_items = [{'id': 1, 'title': 'item1'}]
     # use a placeholder actor id; tasks.json maps actual actor ids, but here we test run logic
     actor_id = 'test/test-actor'
-    result = wrapper.run_actor_and_get_results(actor_id, run_input)
+    result = wrapper.run_actor_and_get_results(actor_id, run_input, results_dir=str(tmp_path))
 
     assert result['status'] == 'success'
     # item_count should match our fake dataset
